@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContentPage } from "./ContentPage";
@@ -99,14 +100,17 @@ export function ServiceCard({ page }: { page: SourcePage }) {
             alt={img.alt || page.label}
             fill
             sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
-            className="object-cover [filter:saturate(0.88)_contrast(1.02)]"
+            className="object-cover [filter:saturate(0.88)_contrast(1.02)] transition-transform duration-[900ms] ease-[var(--ease-out-soft)] group-hover:scale-[1.05]"
           />
         ) : (
           <span className="grid h-full place-items-center px-4 text-center text-sm text-muted">Image to be supplied</span>
         )}
       </span>
       <span className="flex flex-1 flex-col px-3 pb-2 pt-5">
-        <h3 className="display text-[1.4rem] leading-snug transition-colors group-hover:text-terracotta">{page.label}</h3>
+        <span className="flex items-start justify-between gap-3">
+          <h3 className="display text-[1.4rem] leading-snug transition-colors group-hover:text-terracotta">{page.label}</h3>
+          <ArrowRight aria-hidden className="mt-1.5 size-4 shrink-0 -translate-x-1 text-terracotta opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
+        </span>
         {text && <p className="mt-2 line-clamp-3 text-[0.92rem] leading-relaxed text-muted">{text}</p>}
       </span>
     </Link>

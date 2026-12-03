@@ -96,6 +96,29 @@ Hero: line-mask heading reveal, rotating "Raise your Stars ! / Business ! / Care
 | Real online payment | BLOCKED (no gateway confirmed) |
 | Prediction-software login, store login, blog | BLOCKED (no backend; not migrated) |
 
+## 6b. Enhancement pass against the deployed site (3 Dec 2026)
+
+Audited live at https://astro-rajcom.vercel.app in a real browser. Checklist of findings and fixes:
+[`AUDIT-2026-12-03.md`](AUDIT-2026-12-03.md).
+
+| Feature | Result |
+|---|---|
+| Premium visual design | PASS |
+| Hero motion | PASS |
+| Scroll animations | PASS |
+| Service cards | PASS |
+| Navigation | PASS |
+| Footer links | PASS |
+| Forms | PASS (validation, focus, loading and error states; delivery NOT TESTED — no webhook configured) |
+| Shop | BLOCKED — astro-raj.com publishes no products or prices |
+| Payment page | PASS (checkout, validation, bank details; real payment BLOCKED — no gateway confirmed) |
+| Mobile responsiveness | PASS |
+| SEO | PASS |
+| Build | PASS |
+
+Measured on the deployment: TTFB 108 ms, load 1.2 s, 423–484 KB total transfer, 11 images at 69 KB
+served as AVIF/WebP, **CLS 0**, no console errors. 26 automated functional checks pass.
+
 ## 7. SEO and responsive QA
 
 | Check | Result |

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Phone } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
 import { Ornament } from "@/components/decor/Ornament";
 import { SITE } from "@/lib/site";
 
@@ -75,7 +75,10 @@ export function Hero({ words, intro }: { words: string[]; intro: string }) {
             {intro}
           </motion.p>
           <motion.div data-motion className="mt-9 flex flex-wrap gap-3" {...fade(0.5)}>
-            <Link href="/services" className="btn-primary">See the services</Link>
+            <Link href="/services" className="btn-primary group">
+              See the services
+              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+            </Link>
             <a href={`tel:${SITE.primaryTel}`} className="btn-ghost">
               <Phone className="size-4" aria-hidden /> {SITE.primaryDisplay}
             </a>

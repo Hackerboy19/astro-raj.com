@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, Mail, MessageCircle, Phone } from "lucide-react";
 import { Hero } from "@/components/home/Hero";
 import { CardGrid } from "@/components/content/SectionRoutes";
 import { TestimonialCarousel } from "@/components/content/Testimonials";
@@ -62,6 +62,7 @@ export default function HomePage() {
                 <h3 className="display text-[1.55rem] capitalize leading-snug transition-colors group-hover:text-terracotta">{t.title.toLowerCase()}</h3>
                 <span aria-hidden className="mt-4 block h-px w-10 bg-gold/60 transition-all duration-300 group-hover:w-20" />
                 <p className="mt-4 text-[0.95rem] leading-relaxed text-muted">{t.text}</p>
+                <ArrowRight aria-hidden className="mt-6 size-5 self-start text-terracotta opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100" />
               </Link>
             </StaggerItem>
           ))}
@@ -69,12 +70,20 @@ export default function HomePage() {
       </section>
 
       {/* Founder */}
-      <section className="relative overflow-hidden bg-sand py-24" aria-labelledby="founder">
+      <section className="relative overflow-hidden bg-gradient-to-b from-sand/0 via-sand to-sand/0 py-28" aria-labelledby="founder">
         <Ornament className="pointer-events-none absolute -left-40 top-1/2 size-[520px] -translate-y-1/2 text-gold/20" />
         <div className="container-x relative grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal className="relative mx-auto w-full max-w-md">
-            <figure className="plate mx-auto max-w-[380px] shadow-soft">
-              <Image src="/media/about-us-7894e9.png" alt="astrologer in jaipur" width={475} height={772} sizes="(min-width: 1024px) 380px, 80vw" className="plate-img" />
+            <figure className="relative mx-auto w-full max-w-[420px]">
+              <Ornament className="pointer-events-none absolute -inset-[9%] text-gold/35" />
+              <Image
+                src="/media/astro-raj-portrait-phone.png"
+                alt="Mr. Rajesh Agarwal, founder of Astro Raj"
+                width={760}
+                height={760}
+                sizes="(min-width: 1024px) 420px, 80vw"
+                className="relative h-auto w-full"
+              />
             </figure>
           </Reveal>
           <Reveal delay={0.1}>
@@ -83,7 +92,7 @@ export default function HomePage() {
               <span className="mt-2 block font-sans text-sm font-medium tracking-normal text-muted">Founder of Astro Raj Group</span>
             </h2>
             <p className="mt-7 max-w-[58ch] text-[1.05rem] leading-[1.8] text-brown/85">{founderPara}</p>
-            <Link href="/about" className="btn-ghost mt-9">About Astro-Raj</Link>
+            <Link href="/about" className="btn-ghost group mt-9">About Astro-Raj<ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden /></Link>
           </Reveal>
         </div>
       </section>
@@ -92,7 +101,7 @@ export default function HomePage() {
       <section className="container-x py-24" aria-labelledby="services">
         <Reveal className="flex flex-wrap items-end justify-between gap-6 border-t border-line pt-9">
           <h2 id="services" className="display text-[2.6rem] sm:text-5xl">Our services</h2>
-          <Link href="/services" className="btn-ghost">All 14 services</Link>
+          <Link href="/services" className="btn-ghost group">All 14 services<ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden /></Link>
         </Reveal>
         <div className="mt-12">
           <CardGrid pages={services.slice(0, 6)} />
@@ -100,7 +109,7 @@ export default function HomePage() {
       </section>
 
       {/* Free services */}
-      <section className="bg-brown py-24 text-warm" aria-labelledby="free">
+      <section className="relative bg-brown py-24 text-warm before:absolute before:inset-x-0 before:-top-16 before:h-16 before:bg-gradient-to-b before:from-transparent before:to-brown before:content-['']" aria-labelledby="free">
         <div className="container-x">
           <Reveal className="max-w-2xl">
             <h2 id="free" className="font-display text-[2.6rem] font-semibold leading-tight sm:text-5xl">
@@ -118,7 +127,7 @@ export default function HomePage() {
                     <span className="mt-3 block max-w-[34ch] text-sm leading-relaxed text-warm/60">{excerpt(p, 110)}</span>
                     {img && (
                       <span className="mt-6 block overflow-hidden rounded-[2px] border border-warm/15">
-                        <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(min-width: 768px) 33vw, 100vw" className="aspect-[16/9] w-full object-cover opacity-65 [filter:saturate(0.65)_contrast(0.95)] transition-opacity duration-500 group-hover:opacity-95" />
+                        <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(min-width: 768px) 33vw, 100vw" className="aspect-[16/9] w-full object-cover opacity-65 [filter:saturate(0.65)_contrast(0.95)] transition-[opacity,scale] duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.04] group-hover:opacity-95" />
                       </span>
                     )}
                   </Link>
@@ -134,7 +143,7 @@ export default function HomePage() {
       <section className="container-x py-24" aria-labelledby="concerns">
         <Reveal className="flex flex-wrap items-end justify-between gap-6 border-t border-line pt-9">
           <h2 id="concerns" className="display text-[2.6rem] sm:text-5xl">Start with your concern</h2>
-          <Link href="/remedies" className="btn-ghost">All remedies</Link>
+          <Link href="/remedies" className="btn-ghost group">All remedies<ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden /></Link>
         </Reveal>
         <ConcernIndex items={orderConcerns([...remedies, ...services.filter((p) => /solution|advice/i.test(p.label))])} />
       </section>
@@ -143,13 +152,14 @@ export default function HomePage() {
       <section className="container-x pb-24" aria-labelledby="prediction">
         <Reveal className="flex flex-wrap items-end justify-between gap-6 border-t border-line pt-9">
           <h2 id="prediction" className="display text-[2.6rem] sm:text-5xl">Prediction</h2>
-          <Link href="/predictions" className="btn-ghost">All prediction pages</Link>
+          <Link href="/predictions" className="btn-ghost group">All prediction pages<ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden /></Link>
         </Reveal>
         <Stagger as="ul" className="mt-9 grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
           {ongoing.map((p) => (
             <StaggerItem as="li" key={p.route}>
               <Link href={p.route} className="group flex items-baseline justify-between gap-4 border-b border-line py-3.5 transition-colors hover:border-gold">
                 <span className="font-display text-[1.25rem] leading-snug text-brown transition-colors group-hover:text-terracotta">{p.label}</span>
+                <ArrowRight aria-hidden className="size-4 shrink-0 -translate-x-1 text-terracotta opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
               </Link>
             </StaggerItem>
           ))}
@@ -165,7 +175,7 @@ export default function HomePage() {
           <TestimonialCarousel items={testimonials} />
         </div>
         <div className="container-x mt-8">
-          <Link href="/reviews" className="btn-ghost">Read all feedback</Link>
+          <Link href="/reviews" className="btn-ghost group">Read all feedback<ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden /></Link>
         </div>
       </section>
 
@@ -219,7 +229,10 @@ function ConcernIndex({ items }: { items: SourcePage[] }) {
         return (
           <StaggerItem as="li" key={p.route}>
             <Link href={p.route} className="group block border-b border-line py-4 transition-colors hover:border-gold">
-              <span className="block font-display text-[1.45rem] leading-tight text-brown transition-colors group-hover:text-terracotta">{head}</span>
+              <span className="flex items-baseline justify-between gap-3">
+                <span className="font-display text-[1.45rem] leading-tight text-brown transition-colors group-hover:text-terracotta">{head}</span>
+                <ArrowRight aria-hidden className="size-4 shrink-0 -translate-x-1 text-terracotta opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
+              </span>
               {tail && <span className="mt-1 block text-[0.78rem] text-muted">{tail}</span>}
             </Link>
           </StaggerItem>

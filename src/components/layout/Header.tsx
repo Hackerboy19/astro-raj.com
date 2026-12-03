@@ -5,7 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ChevronDown, Menu, Phone, X } from "lucide-react";
+import { ChevronDown, Phone, X } from "lucide-react";
 import clsx from "clsx";
 import type { NavGroup } from "@/lib/nav";
 import { SITE } from "@/lib/site";
@@ -22,6 +22,18 @@ export function BrandMark({ compact = false }: { compact?: boolean }) {
           <span className="mt-1 hidden text-[0.72rem] font-medium text-muted sm:block">{SITE.tagline}</span>
         )}
       </span>
+    </span>
+  );
+}
+
+/** Three bars that morph into a cross. Transforms only, so reduced motion simply snaps. */
+function MenuIcon({ open }: { open: boolean }) {
+  const bar = "absolute left-1/2 h-px w-5 -translate-x-1/2 bg-current transition-[translate,rotate,opacity,top] duration-300 ease-[var(--ease-out-soft)]";
+  return (
+    <span aria-hidden className="relative block size-5">
+      <span className={clsx(bar, open ? "top-1/2 rotate-45" : "top-[6px]")} />
+      <span className={clsx(bar, "top-1/2", open && "opacity-0")} />
+      <span className={clsx(bar, open ? "top-1/2 -rotate-45" : "top-[13px]")} />
     </span>
   );
 }
@@ -125,12 +137,12 @@ export function Header({ nav }: { nav: NavGroup[] }) {
           <button
             type="button"
             className="grid size-11 place-items-center rounded-full border border-brown/15 bg-warm text-brown xl:hidden"
-            aria-label="Open menu"
+            aria-label="Menu"
             aria-expanded={drawer}
             aria-controls="mobile-drawer"
-            onClick={() => setDrawer(true)}
+            onClick={() => setDrawer((d) => !d)}
           >
-            <Menu className="size-5" />
+            <MenuIcon open={drawer} />
           </button>
         </div>
       </div>

@@ -3,12 +3,13 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { FOOTER_FREE, FOOTER_MORE, FOOTER_QUICK, FOOTER_SERVICES } from "@/lib/nav";
 import { SITE } from "@/lib/site";
 import { BrandMark } from "./Header";
+import { Reveal } from "@/components/motion/Motion";
 import { LeadForm } from "@/components/forms/LeadForm";
 
 export function Footer() {
   return (
     <footer className="relative mt-24 border-t border-line bg-sand">
-      <div className="container-x grid grid-cols-1 gap-x-8 gap-y-12 py-16 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+      <Reveal y={16} className="container-x grid grid-cols-1 gap-x-8 gap-y-12 py-16 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         <div className="sm:col-span-2 xl:col-span-2">
           <Link href="/" aria-label={`${SITE.name} — home`} className="inline-block rounded-lg">
             <BrandMark />
@@ -57,7 +58,7 @@ export function Footer() {
             ))}
           </ul>
         </div>
-      </div>
+      </Reveal>
       <div className="border-t border-line">
         <div className="container-x flex flex-col gap-2 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()}, All rights reserved by: {SITE.copyright}</p>

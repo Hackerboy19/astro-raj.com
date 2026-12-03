@@ -40,7 +40,7 @@ export function LeadForm({ kind, className }: { kind: Kind; className?: string }
 
   return (
     <form onSubmit={onSubmit} noValidate className={clsx("w-full", className)}>
-      <div className="flex gap-2 rounded-full border border-brown/15 bg-warm p-1.5 transition-colors focus-within:border-terracotta/60">
+      <div className="flex gap-2 rounded-full border border-brown/15 bg-warm p-1.5 transition-[border-color,box-shadow] duration-300 focus-within:border-terracotta/60 focus-within:shadow-[0_0_0_3px_rgb(169_87_50/0.12)]">
         <label className="sr-only" htmlFor={`lead-${kind}`}>{c.label}</label>
         <input
           id={`lead-${kind}`}
@@ -54,8 +54,8 @@ export function LeadForm({ kind, className }: { kind: Kind; className?: string }
           placeholder={c.placeholder}
           className="min-w-0 flex-1 bg-transparent px-4 text-sm text-brown placeholder:text-muted/80 focus:outline-none"
         />
-        <button type="submit" disabled={status.state === "loading"} className="btn-primary !px-4 !py-2.5 disabled:opacity-70">
-          {status.state === "loading" ? <Loader2 className="size-4 animate-spin" aria-hidden /> : status.state === "ok" ? <Check className="size-4" aria-hidden /> : <ArrowRight className="size-4" aria-hidden />}
+        <button type="submit" disabled={status.state === "loading"} className="btn-primary group !px-4 !py-2.5 disabled:opacity-70">
+          {status.state === "loading" ? <Loader2 className="size-4 animate-spin" aria-hidden /> : status.state === "ok" ? <Check className="size-4" aria-hidden /> : <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden />}
           <span>{c.button}</span>
         </button>
       </div>
