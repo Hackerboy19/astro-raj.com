@@ -4,13 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Phone } from "lucide-react";
+import { ArrowRight, MessageCircle, Phone } from "lucide-react";
 import { Ornament } from "@/components/decor/Ornament";
-import { SITE } from "@/lib/site";
+import { SITE, whatsappLink } from "@/lib/site";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function Hero({ words, intro }: { words: string[]; intro: string }) {
+export function Hero({ words }: { words: string[] }) {
   const reduce = useReducedMotion();
   const [i, setI] = useState(0);
   const media = useRef<HTMLDivElement>(null);
@@ -71,16 +71,26 @@ export function Hero({ words, intro }: { words: string[]; intro: string }) {
               </AnimatePresence>
             </span>
           </h1>
-          <motion.p data-motion className="mt-8 max-w-[46ch] text-[1.06rem] leading-[1.7] text-muted" {...fade(0.35)}>
-            {intro}
+          <motion.p data-motion className="mt-7 font-display text-[1.6rem] leading-snug text-terracotta-dark sm:text-[1.8rem]" {...fade(0.3)}>
+            On-Call Astrology Consultation
           </motion.p>
-          <motion.div data-motion className="mt-9 flex flex-wrap gap-3" {...fade(0.5)}>
-            <Link href="/services" className="btn-primary group">
-              See the services
+          <motion.p data-motion className="mt-4 max-w-[46ch] text-[1.02rem] leading-[1.75] text-muted" {...fade(0.4)}>
+            Request a personal consultation for whatever you need guidance on, at a time you prefer. Astro Raj will
+            contact you to confirm availability.
+          </motion.p>
+          <motion.div data-motion className="mt-8 flex flex-wrap gap-3" {...fade(0.5)}>
+            <Link href="/request-consultation" className="btn-primary group">
+              Request an On-Call Consultation
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
             </Link>
-            <a href={`tel:${SITE.primaryTel}`} className="btn-ghost">
-              <Phone className="size-4" aria-hidden /> {SITE.primaryDisplay}
+            <Link href="/services" className="btn-ghost">Explore Our Services</Link>
+          </motion.div>
+          <motion.div data-motion className="mt-4 flex flex-wrap gap-x-6 gap-y-2" {...fade(0.6)}>
+            <a href={`tel:${SITE.primaryTel}`} className="inline-flex items-center gap-2 py-1 text-sm font-medium text-brown transition-colors hover:text-terracotta">
+              <Phone className="size-4 text-terracotta" aria-hidden /> Call Now · {SITE.primaryDisplay}
+            </a>
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 py-1 text-sm font-medium text-brown transition-colors hover:text-olive">
+              <MessageCircle className="size-4 text-olive" aria-hidden /> WhatsApp Now
             </a>
           </motion.div>
         </div>

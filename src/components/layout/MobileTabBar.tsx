@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, LayoutGrid, Mail, Phone, User } from "lucide-react";
+import { CalendarPlus, Home, LayoutGrid, Mail, Phone } from "lucide-react";
 import clsx from "clsx";
 import { SITE } from "@/lib/site";
 import { useMobileNav } from "./MobileNavContext";
@@ -17,7 +17,7 @@ export function MobileTabBar() {
   const { open, toggle } = useMobileNav();
 
   const isHome = pathname === "/";
-  const isAbout = pathname === "/about";
+  const isRequest = pathname === "/request-consultation";
   const isContact = pathname === "/contact";
 
   const tab = "flex min-h-[56px] flex-1 flex-col items-center justify-center gap-1 px-1 pt-1.5 text-[0.68rem] font-medium transition-colors";
@@ -38,9 +38,9 @@ export function MobileTabBar() {
           </Link>
         </li>
         <li className="flex flex-1">
-          <Link href="/about" aria-current={isAbout ? "page" : undefined} className={clsx(tab, isAbout ? on : off)}>
-            <User className="size-[22px]" aria-hidden />
-            About
+          <Link href="/request-consultation" aria-current={isRequest ? "page" : undefined} className={clsx(tab, isRequest ? on : off)}>
+            <CalendarPlus className="size-[22px]" aria-hidden />
+            Request
           </Link>
         </li>
         <li className="flex flex-1">

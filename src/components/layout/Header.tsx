@@ -132,8 +132,8 @@ export function Header({ nav }: { nav: NavGroup[] }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/contact" className="btn-primary hidden !px-5 !py-2.5 sm:inline-flex">
-            <Phone className="size-4" aria-hidden /> Contact
+          <Link href="/request-consultation" className="btn-primary hidden !px-5 !py-2.5 text-[0.84rem] sm:inline-flex">
+            <Phone className="size-4" aria-hidden /> Request Consultation
           </Link>
           <button
             type="button"
@@ -247,7 +247,10 @@ function MobileDrawer({ nav, pathname, onClose }: { nav: NavGroup[]; pathname: s
               </li>
             ))}
             <li className="border-t border-line">
-              <Link href="/contact" className="block rounded-lg px-3 py-3 text-base font-medium text-brown">Contact</Link>
+              <Link href="/payment" className="block rounded-lg px-3 py-3 text-base font-medium text-brown">Payment</Link>
+            </li>
+            <li className="border-t border-line">
+              <Link href="/request-consultation" className="block rounded-lg px-3 py-3 text-base font-semibold text-terracotta">Request Consultation</Link>
             </li>
           </ul>
         </nav>

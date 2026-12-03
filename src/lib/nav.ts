@@ -23,11 +23,12 @@ export const NAV: NavGroup[] = [
   },
   { label: "Remedies", href: "/remedies", columns: [{ links: links("remedies") }] },
   { label: "Shop", href: "/store" },
-  { label: "Payment", href: "/payment" },
+  { label: "Contact", href: "/contact" },
 ];
 
 // Footer columns. "Quick Links" follows astro-raj.com; the rest expose every section of the site.
 export const FOOTER_QUICK: NavLink[] = [
+  { label: "Request a consultation", href: "/request-consultation" },
   { label: "About us", href: "/about" },
   { label: "Contact", href: "/contact" },
   { label: "Payment", href: "/payment" },

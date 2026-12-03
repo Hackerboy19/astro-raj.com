@@ -1,8 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Archive, Clock3, Mail, MessageCircle, Phone, ShieldAlert, Stethoscope } from "lucide-react";
 import { BlockRenderer } from "./BlockRenderer";
 import { PageHero, type Crumb } from "./PageHero";
 import { LeadForm } from "@/components/forms/LeadForm";
+import { EnquiryForm } from "@/components/enquiry/EnquiryForm";
 import { Reveal } from "@/components/motion/Motion";
 import type { SourcePage } from "@/lib/content";
 import { predictionNotices } from "@/lib/content";
@@ -13,8 +15,11 @@ import { JsonLd, breadcrumbSchema } from "@/lib/seo";
 const HEALTH_SLUGS = /health-problem-solutions|back-pain|blood-pressure|pregnancy|constipation|improper-sleep|mental-relaxation|psychology|stress|sex-problem/;
 const showHealthNotice = (page: SourcePage) => page.section === "remedies" || HEALTH_SLUGS.test(page.slug);
 
-export function ContentPage({ page, crumbs, related }: { page: SourcePage; crumbs: Crumb[]; related?: { label: string; href: string }[] }) {
+export function ContentPage({ page, crumbs, related, portrait }: { page: SourcePage; crumbs: Crumb[]; related?: { label: string; href: string }[]; portrait?: { src: string; alt: string } }) {
   const empty = page.blocks.filter((b) => b.type !== "img").length === 0;
+  // Services, free services and remedies take a booking/enquiry form. Prediction pages keep the
+  // simple call-back request, since the source sells those over call and WhatsApp only.
+  const enquirable = page.section === "services" || page.section === "free" || page.section === "remedies";
   return (
     <>
       <PageHero title={page.h1} crumbs={crumbs} />
@@ -29,6 +34,11 @@ export function ContentPage({ page, crumbs, related }: { page: SourcePage; crumb
                 current matches, please call or WhatsApp us.
               </p>
             </aside>
+          )}
+          {portrait && (
+            <figure className="mb-10 w-[min(100%,260px)] sm:float-right sm:ml-8 sm:mb-6">
+              <Image src={portrait.src} alt={portrait.alt} width={760} height={760} sizes="260px" className="h-auto w-full" />
+            </figure>
           )}
           {empty ? <PendingContent /> : <BlockRenderer blocks={page.blocks} />}
           {showHealthNotice(page) && (
@@ -64,10 +74,20 @@ export function ContentPage({ page, crumbs, related }: { page: SourcePage; crumb
               <ContactRow href={whatsappLink()} external icon={<MessageCircle className="size-4" />} label="WhatsApp" value={SITE.primaryDisplay} />
               <ContactRow href={`mailto:${SITE.email}`} icon={<Mail className="size-4" />} label="Mail" value={SITE.email} />
             </div>
-            <div className="border-t border-line p-5">
-              <p className="text-sm font-semibold text-brown">Submit Your Phone No. and We will Call You</p>
-              <LeadForm kind="callback" className="mt-3" />
-            </div>
+            {enquirable ? (
+              <div className="border-t border-line p-5">
+                <p className="text-sm font-semibold text-brown">Book / Enquire</p>
+                <p className="mt-1 text-xs leading-relaxed text-muted">Send your details and Astro Raj will call you back.</p>
+                <div className="mt-4">
+                  <EnquiryForm service={page.label} compact submitLabel="Send enquiry" concernLabel="Your enquiry" />
+                </div>
+              </div>
+            ) : (
+              <div className="border-t border-line p-5">
+                <p className="text-sm font-semibold text-brown">Submit Your Phone No. and We will Call You</p>
+                <LeadForm kind="callback" className="mt-3" />
+              </div>
+            )}
           </Reveal>
 
           {related && related.length > 0 && (
