@@ -2,6 +2,11 @@
 
 Date: 3 Dec 2026 · Repository: https://github.com/Hackerboy19/astro-raj.com (branch `main`)
 
+**Live preview: https://astro-rajcom.vercel.app** — Vercel project `astro-raj.com`, auto-deploys from `main`.
+Deployment protection (Vercel SSO) is on, so the link asks for a Vercel login; turn it off in
+Project → Settings → Deployment Protection to share it with the client. The old `astro-raj` Vercel project
+was not touched, and astro-raj.com DNS is unchanged.
+
 ## 1. Official website audit
 
 - Source: **https://www.astro-raj.com/** only. astro-raj.com shows the real Astro Raj business (Mr. Rajesh Agarwal, Jaipur), confirmed by the client.
@@ -27,6 +32,11 @@ See [`CONTENT-INVENTORY.md`](CONTENT-INVENTORY.md). It has the old URL → new r
 ## 4. Features implemented
 
 - Content pipeline that renders the source text directly, so no business copy was typed by hand.
+- **Compliance filtering (brief §9/§13):** feedback containing financial-profit, guaranteed-win,
+  loss-recovery or match-fixing claims, and customer enquiries that are not feedback, are withheld from
+  published sections (4 of 23 items published, 19 documented and withheld); tournament pages covering only
+  past seasons are marked as archive and are not promoted as current; betting-tip pages stay in the menu
+  but are not promoted; remedy and health pages carry a "not medical advice" notice.
 - Sticky header with dropdowns and a grouped Prediction mega-menu, plus a mobile drawer with accordions, Escape-to-close and a skip link.
 - Sidebar on every content page with call/WhatsApp/mail buttons and a call-back form. Floating call and WhatsApp buttons.
 - 3-step checkout: choose (INR 500 consultation, INR 500 per tarot card, or a custom amount as on payment.php), billing details (the source's fields), then payment (online or bank transfer/NEFT/Paytm).
@@ -56,6 +66,12 @@ Hero: line-mask heading reveal, rotating "Raise your Stars ! / Business ! / Care
 | Mobile drawer: open, expand, navigate, auto-close | PASS |
 | Mobile drawer closes on Escape | PASS |
 | Reduced motion: no hidden or moving content | PASS |
+| No profit / loss-recovery / fixing claims published on `/` or `/reviews` | PASS |
+| Reviews show distinct feedback, no duplicates | PASS |
+| Reviews carousel: next scrolls, pagination present, no duplicated slides | PASS |
+| Medical notice on remedy and health pages | PASS |
+| Archive tournaments marked, not promoted as current; betting tips not promoted | PASS |
+| Footer covers every section and all footer links resolve | PASS |
 | Lead delivery to a real CRM/email | NOT TESTED (no `LEADS_WEBHOOK_URL`) |
 | Real online payment | BLOCKED (no gateway confirmed) |
 | Prediction-software login, store login, blog | BLOCKED (no backend; not migrated) |
@@ -86,6 +102,7 @@ Hero: line-mask heading reveal, rotating "Raise your Stars ! / Business ! / Care
 ## 9. Git commits
 
 ```
+feat: compliance filtering, accessible reviews carousel, fuller footer
 docs: final report
 docs: README, content inventory and environment template
 feat: SEO — sitemap, robots, legacy .php 301 redirects, security headers
@@ -100,12 +117,18 @@ Pushed to the empty repository with no force push. No secrets or bank account nu
 
 ## 10. Vercel preview URL
 
-**Not created yet: BLOCKED.** The Vercel connector in this workspace is not connected and can only read projects, not create them. Next step: create a new Vercel project from `Hackerboy19/astro-raj.com` (or connect the Vercel connector and allow it). The old Vercel project and the astro-raj.com DNS were not touched.
+**https://astro-rajcom.vercel.app** — PASS. New Vercel project `astro-raj.com`
+(`prj_BvWGGmcvcKfCcfcpo3dQ359ijo1x`), linked to `Hackerboy19/astro-raj.com`, framework auto-detected as
+Next.js, building `main` on every push. Latest deployment: commit `4544ba3`, state READY, build ~45s.
+Verified after deploy: homepage, a remedy page (medical notice present), and no withheld claims in the
+published HTML. Vercel SSO deployment protection is enabled by the team default, so the URL prompts for a
+Vercel login — turn it off under Project → Settings → Deployment Protection to share it. The previous
+`astro-raj` project was not reused or modified, and astro-raj.com DNS is unchanged pending client approval.
 
 ## 11. Missing information and client decisions
 
-1. **Legal/reputational risk (decision needed):** the client chose to carry over everything, including *Cricket Betting Tips*, *IPL Tips*, "jackpot"/"rates"/"fixing" match updates, and remedy pages for medical conditions (blood pressure, pregnancy/infertility, psychology, etc.). Betting is illegal in most Indian states, and health-cure claims can attract advertising-standards complaints. Recommend legal review before launch.
-2. Customer feedback quotes refer to recovering betting losses and match fixing. Confirm they should be published.
+1. **Legal/reputational risk (decision needed):** the pages themselves still carry the source's *Cricket Betting Tips*, *IPL Tips* and "jackpot"/"rates"/"fixing" match text, plus remedy pages for medical conditions. Promotion of these is now suppressed and health pages carry a disclaimer, but the underlying page content is unchanged, as the content rule requires. Betting is illegal in most Indian states. Recommend legal review of these pages before launch, and a decision on whether to keep them at all.
+2. **19 withheld feedback items** (profit, loss-recovery, match-fixing claims and customer enquiries) are listed in the content inventory. Decide with legal whether any may be published.
 3. Confirm the primary phone/WhatsApp number (several conflicting numbers on the source) and the USA fax number.
 4. Confirm years of experience (13 / 14 / 15+ / 18 on different pages).
 5. Bank account numbers, IFSC and Paytm details to publish (set via environment variables).
