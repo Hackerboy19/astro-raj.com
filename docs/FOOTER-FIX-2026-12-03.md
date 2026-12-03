@@ -81,15 +81,45 @@ respected: entrance animations resolve to their final state with no movement.
 Smallest footer font size is 13.1px. All 26 internal footer links return 200; all 5 social links open
 in a new tab with `rel="noopener noreferrer"`.
 
+## 5b. Mobile bottom navigation bar
+
+Added a fixed bottom tab bar on phones (under 768px), in the style of the reference site.
+Five tabs, each at least 44px tall, with the current page marked `aria-current="page"` and set in
+terracotta:
+
+| Tab | Destination |
+|---|---|
+| Home | `/` |
+| About | `/about` |
+| Categories | opens the existing menu drawer |
+| Contact | `/contact` |
+| Call Us | `tel:+91-9772013999` |
+
+Calling is how this business actually takes bookings, so the number is a permanent tab rather than
+something to scroll for. "Categories" and the header menu button share one piece of state through a
+small React context, so either one opens and closes the same drawer and both report the same
+`aria-expanded`. The floating call button is now desktop-only — the bar carries it on phones — and the
+WhatsApp button sits above the bar. Page content and the footer's bottom row are padded clear of it,
+with `env(safe-area-inset-bottom)` respected on notched phones. Hidden from 768px up, where the
+hamburger and the header Contact button are already available.
+
+Eleven automated checks cover it: position and width, touch targets, staying fixed while scrolling,
+the drawer opening and closing from either control, state sync between the two controls, active-page
+marking, destinations resolving, no overlap with the footer or the WhatsApp button, no duplicate call
+button, and correct hiding at tablet and desktop.
+
 ## 6. Files modified
 
 `src/components/layout/Footer.tsx` (rebuilt), `src/components/layout/FooterNav.tsx` (new),
-`src/app/globals.css` (container width).
+`src/app/globals.css` (container width), `src/components/layout/MobileTabBar.tsx` (new),
+`src/components/layout/MobileNavContext.tsx` (new), `src/components/layout/Header.tsx`,
+`src/components/layout/FloatingContact.tsx`, `src/app/layout.tsx`.
 
 ## 7. Build and test results
 
-Lint PASS · TypeScript PASS · production build PASS · 26 functional checks PASS · 71 routes, 70
-internal links, six viewports with no horizontal overflow and no console errors · CLS 0 · 413 KB total.
+Lint PASS · TypeScript PASS · production build PASS · 26 functional checks PASS · 11 tab-bar checks
+PASS · 6 footer-width checks PASS · 71 routes, 70 internal links, six viewports with no horizontal
+overflow and no console errors · CLS 0 · 418 KB total.
 
 ## 8. Remaining issues
 

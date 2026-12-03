@@ -7,6 +7,8 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingContact } from "@/components/layout/FloatingContact";
+import { MobileTabBar } from "@/components/layout/MobileTabBar";
+import { MobileNavProvider } from "@/components/layout/MobileNavContext";
 import { ScrollProgress } from "@/components/motion/Motion";
 import { SITE } from "@/lib/site";
 import { pageByRoute } from "@/lib/content";
@@ -35,12 +37,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <ScrollProgress />
-        <Header nav={NAV} />
-        <main id="main" className="pt-[var(--header-h)]">
-          {children}
-        </main>
-        <Footer />
-        <FloatingContact />
+        <MobileNavProvider>
+          <Header nav={NAV} />
+          <main id="main" className="pt-[var(--header-h)]">
+            {children}
+          </main>
+          <Footer />
+          <FloatingContact />
+          <MobileTabBar />
+        </MobileNavProvider>
         <JsonLd data={organizationSchema()} />
       </body>
     </html>

@@ -1,0 +1,67 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Home, LayoutGrid, Mail, Phone, User } from "lucide-react";
+import clsx from "clsx";
+import { SITE } from "@/lib/site";
+import { useMobileNav } from "./MobileNavContext";
+
+/**
+ * Fixed bottom navigation for phones. Calling is how this business actually takes bookings,
+ * so the phone number is a permanent tab rather than something to scroll for. "Categories"
+ * opens the same drawer as the header button.
+ */
+export function MobileTabBar() {
+  const pathname = usePathname();
+  const { open, toggle } = useMobileNav();
+
+  const isHome = pathname === "/";
+  const isAbout = pathname === "/about";
+  const isContact = pathname === "/contact";
+
+  const tab = "flex min-h-[56px] flex-1 flex-col items-center justify-center gap-1 px-1 pt-1.5 text-[0.68rem] font-medium transition-colors";
+  const on = "text-terracotta";
+  const off = "text-muted hover:text-brown";
+
+  return (
+    <nav
+      aria-label="Quick navigation"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-warm/95 backdrop-blur-md shadow-[0_-6px_24px_-12px_rgb(56_41_31/0.3)] md:hidden"
+      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+    >
+      <ul className="flex items-stretch">
+        <li className="flex flex-1">
+          <Link href="/" aria-current={isHome ? "page" : undefined} className={clsx(tab, isHome ? on : off)}>
+            <Home className="size-[22px]" aria-hidden />
+            Home
+          </Link>
+        </li>
+        <li className="flex flex-1">
+          <Link href="/about" aria-current={isAbout ? "page" : undefined} className={clsx(tab, isAbout ? on : off)}>
+            <User className="size-[22px]" aria-hidden />
+            About
+          </Link>
+        </li>
+        <li className="flex flex-1">
+          <button type="button" onClick={toggle} aria-expanded={open} className={clsx(tab, open ? on : off)}>
+            <LayoutGrid className="size-[22px]" aria-hidden />
+            Categories
+          </button>
+        </li>
+        <li className="flex flex-1">
+          <Link href="/contact" aria-current={isContact ? "page" : undefined} className={clsx(tab, isContact ? on : off)}>
+            <Mail className="size-[22px]" aria-hidden />
+            Contact
+          </Link>
+        </li>
+        <li className="flex flex-1">
+          <a href={`tel:${SITE.primaryTel}`} className={clsx(tab, off)}>
+            <Phone className="size-[22px]" aria-hidden />
+            Call Us
+          </a>
+        </li>
+      </ul>
+    </nav>
+  );
+}

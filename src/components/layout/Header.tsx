@@ -9,6 +9,7 @@ import { ChevronDown, Phone, X } from "lucide-react";
 import clsx from "clsx";
 import type { NavGroup } from "@/lib/nav";
 import { SITE } from "@/lib/site";
+import { useMobileNav } from "./MobileNavContext";
 
 export function BrandMark({ compact = false }: { compact?: boolean }) {
   return (
@@ -44,7 +45,7 @@ export function Header({ nav }: { nav: NavGroup[] }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
-  const [drawer, setDrawer] = useState(false);
+  const { open: drawer, setOpen: setDrawer, toggle: toggleDrawer } = useMobileNav();
   const reduce = useReducedMotion();
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -58,7 +59,7 @@ export function Header({ nav }: { nav: NavGroup[] }) {
   useEffect(() => {
     setOpen(null);
     setDrawer(false);
-  }, [pathname]);
+  }, [pathname, setDrawer]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -69,7 +70,7 @@ export function Header({ nav }: { nav: NavGroup[] }) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [setDrawer]);
 
   useEffect(() => {
     document.body.style.overflow = drawer ? "hidden" : "";
@@ -140,7 +141,7 @@ export function Header({ nav }: { nav: NavGroup[] }) {
             aria-label="Menu"
             aria-expanded={drawer}
             aria-controls="mobile-drawer"
-            onClick={() => setDrawer((d) => !d)}
+            onClick={toggleDrawer}
           >
             <MenuIcon open={drawer} />
           </button>
