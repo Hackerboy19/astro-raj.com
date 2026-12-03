@@ -234,7 +234,7 @@ export function Checkout() {
       <aside className="lg:sticky lg:top-[calc(var(--header-h)+24px)] lg:self-start">
         <div className="card overflow-hidden">
           <div className="bg-brown p-6 text-warm">
-            <p className="text-xs uppercase tracking-[0.18em] text-warm/60">Total</p>
+            <p className="text-sm text-warm/60">Total</p>
             <p className="mt-1 font-display text-5xl"><AnimatedPrice value={total} /></p>
           </div>
           <dl className="space-y-3 p-6 text-sm">
@@ -255,7 +255,7 @@ export function Checkout() {
 function BankDetails() {
   return (
     <div className="mt-6 space-y-4">
-      <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-muted">Our Bank Account Details</h3>
+      <h3 className="text-sm font-semibold text-brown">Our bank account details</h3>
       {BANK_ACCOUNTS.map((b, i) => (
         <div key={b.bank} className="rounded-2xl border border-brown/10 bg-warm p-5">
           <p className="font-semibold text-brown">Bank Account Details ({i + 1})</p>

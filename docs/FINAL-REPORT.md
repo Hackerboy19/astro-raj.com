@@ -45,6 +45,26 @@ See [`CONTENT-INVENTORY.md`](CONTENT-INVENTORY.md). It has the old URL → new r
 - Permanent redirects from every old `.php` URL.
 - Store page with the source's categories and an honest empty state (the source has no products).
 
+## 4b. Design pass
+
+The palette and typefaces are fixed by the brief and unchanged. The pass removed treatments that read as
+stock template chrome and replaced them with structure drawn from this site's own material:
+
+- **Dropped:** tracked-out ALL-CAPS eyebrow labels above every heading, the `→` appended to every link and
+  button, 01/02/03 numbering on content that is not a sequence, and a single identical card style used for
+  every kind of content.
+- **Source images are framed as artefacts.** The legacy banners are 2010s stock and neon graphics that fight
+  the warm palette. They now sit in a sandstone mat with a hairline and a slight desaturation, so they read
+  as material carried over from the old site rather than as this site's art direction.
+- **"Start with your concern".** Most services and remedies on astro-raj.com are named "<trouble> Solutions".
+  The homepage now sets the trouble large and the repeated words small underneath, as a scannable directory,
+  in place of two panels of identical chips. Presentation order only; nothing added or removed.
+- **The source's own questions carry the content pages.** Lines like "Confused To Choose Right Career Path?"
+  are set in display italic against a gold rule, so each page reads in the client's voice.
+- **Reading measure** capped at 66 characters (it was ~95), with hairline-ruled section headings.
+- Paper grain on the background, a lighter card radius, the brief's #E6DCCB used as the border token
+  throughout, and sentence-case labels.
+
 ## 5. Animations implemented
 
 Hero: line-mask heading reveal, rotating "Raise your Stars ! / Business ! / Career ! / Love !" (wording from index.php), arched clip-path image reveal, GSAP scroll parallax and scale, and a zodiac-wheel SVG that draws in and turns with scroll. Elsewhere: word-by-word page titles, scroll-triggered reveals, staggered cards, image zoom with card lift and border transition, animated arrows, a scroll progress bar, the sticky-header transition, a spring-animated active-nav underline, dropdown and drawer transitions, an animated checkout progress bar, step transitions, an animated price total, and a testimonial marquee that pauses on hover. With **prefers-reduced-motion**, everything shows immediately with no movement (CSS `[data-motion]` override, verified).

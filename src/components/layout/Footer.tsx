@@ -15,19 +15,19 @@ export function Footer() {
           </Link>
           <div className="mt-8">
             {/* Newsletter, as offered on astro-raj.com */}
-            <p className="display text-xl">Sign up to our newsletter</p>
+            <p className="font-display text-[1.45rem] text-brown">Sign up to our newsletter</p>
             <p className="mt-1 text-sm text-muted">Can&apos;t get enough? Just subscribe to our newsletter</p>
             <LeadForm kind="newsletter" className="mt-4" />
           </div>
         </div>
 
-        <FooterList title="Quick Links" links={FOOTER_QUICK} />
+        <FooterList title="Quick links" links={FOOTER_QUICK} />
         <FooterList title="Services" links={FOOTER_SERVICES} />
-        <FooterList title="Free Services" links={FOOTER_FREE} />
-        <FooterList title="Prediction & Remedies" links={FOOTER_MORE} />
+        <FooterList title="Free services" links={FOOTER_FREE} />
+        <FooterList title="Prediction and remedies" links={FOOTER_MORE} />
 
         <div className="sm:col-span-2 xl:col-span-1">
-          <h2 className="eyebrow mb-4">Get in touch</h2>
+          <h2 className="mb-4 text-sm font-semibold text-brown">Get in touch</h2>
           <ul className="space-y-3 text-sm text-brown/85">
             <li className="flex gap-3">
               <MapPin className="mt-0.5 size-4 shrink-0 text-terracotta" aria-hidden />
@@ -75,7 +75,7 @@ export function Footer() {
 function FooterList({ title, links }: { title: string; links: { label: string; href: string }[] }) {
   return (
     <div>
-      <h2 className="eyebrow mb-4">{title}</h2>
+      <h2 className="mb-4 text-sm font-semibold text-brown">{title}</h2>
       <ul className="space-y-2.5">
         {links.map((l) => (
           <li key={l.href}>

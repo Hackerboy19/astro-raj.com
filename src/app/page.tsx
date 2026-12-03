@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Mail, MessageCircle, Phone } from "lucide-react";
+import { Mail, MessageCircle, Phone } from "lucide-react";
 import { Hero } from "@/components/home/Hero";
 import { CardGrid } from "@/components/content/SectionRoutes";
 import { TestimonialCarousel } from "@/components/content/Testimonials";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Motion";
 import { Ornament } from "@/components/decor/Ornament";
-import { firstImage, pageByRoute, pagesIn, testimonials, type Block } from "@/lib/content";
+import { excerpt, firstImage, pageByRoute, pagesIn, testimonials, type Block, type SourcePage } from "@/lib/content";
 import { SITE, whatsappLink } from "@/lib/site";
 
 const home = pageByRoute("/")!;
@@ -46,26 +46,22 @@ export default function HomePage() {
 
   return (
     <>
-      <Hero words={heroWords} intro={heroIntro} eyebrow="Online Astrology Services" />
+      <Hero words={heroWords} intro={heroIntro} />
 
       {/* Teasers */}
       <section className="container-x py-20" aria-labelledby="teasers">
         <Reveal className="max-w-2xl">
-          <p className="eyebrow">Astro Raj</p>
-          <h2 id="teasers" className="display mt-3 text-4xl leading-tight sm:text-5xl">
-            Online Astrology Services
+          <h2 id="teasers" className="display text-[2.6rem] leading-tight sm:text-5xl">
+            Online astrology services
           </h2>
         </Reveal>
         <Stagger as="ul" className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {teasers.map((t, i) => (
+          {teasers.map((t) => (
             <StaggerItem as="li" key={t.title}>
-              <Link href={t.href} className="card group relative flex h-full flex-col overflow-hidden p-7 transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1 hover:border-gold/40 hover:shadow-lift">
-                <span className="font-display text-sm text-gold">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="display mt-3 text-[1.6rem] capitalize leading-snug transition-colors group-hover:text-terracotta">{t.title.toLowerCase()}</h3>
-                <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{t.text}</p>
-                <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-terracotta">
-                  Check out more <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
-                </span>
+              <Link href={t.href} className="card group flex h-full flex-col p-7 transition-[border-color,box-shadow] duration-300 hover:border-gold/55 hover:shadow-lift">
+                <h3 className="display text-[1.55rem] capitalize leading-snug transition-colors group-hover:text-terracotta">{t.title.toLowerCase()}</h3>
+                <span aria-hidden className="mt-4 block h-px w-10 bg-gold/60 transition-all duration-300 group-hover:w-20" />
+                <p className="mt-4 text-[0.95rem] leading-relaxed text-muted">{t.text}</p>
               </Link>
             </StaggerItem>
           ))}
@@ -77,31 +73,26 @@ export default function HomePage() {
         <Ornament className="pointer-events-none absolute -left-40 top-1/2 size-[520px] -translate-y-1/2 text-gold/20" />
         <div className="container-x relative grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal className="relative mx-auto w-full max-w-md">
-            <div className="group overflow-hidden rounded-[28px] border border-gold/30 shadow-lift">
-              <Image src="/media/about-us-7894e9.png" alt="astrologer in jaipur" width={475} height={772} sizes="(min-width: 1024px) 420px, 90vw" className="h-auto w-full transition-transform duration-[1.4s] ease-[var(--ease-out-soft)] group-hover:scale-[1.04]" />
-            </div>
+            <figure className="plate mx-auto max-w-[380px] shadow-soft">
+              <Image src="/media/about-us-7894e9.png" alt="astrologer in jaipur" width={475} height={772} sizes="(min-width: 1024px) 380px, 80vw" className="plate-img" />
+            </figure>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="eyebrow">Founder of Astro Raj Group</p>
-            <h2 id="founder" className="display mt-3 text-4xl leading-tight sm:text-5xl">{SITE.founder}</h2>
-            <p className="mt-6 text-[1.05rem] leading-[1.85] text-brown/85">{founderPara}</p>
-            <Link href="/about" className="btn-ghost mt-8">
-              About Astro-Raj <ArrowRight className="size-4" aria-hidden />
-            </Link>
+            <h2 id="founder" className="display text-[2.6rem] leading-[1.05] sm:text-5xl">
+              {SITE.founder}
+              <span className="mt-2 block font-sans text-sm font-medium tracking-normal text-muted">Founder of Astro Raj Group</span>
+            </h2>
+            <p className="mt-7 max-w-[58ch] text-[1.05rem] leading-[1.8] text-brown/85">{founderPara}</p>
+            <Link href="/about" className="btn-ghost mt-9">About Astro-Raj</Link>
           </Reveal>
         </div>
       </section>
 
       {/* Services */}
       <section className="container-x py-24" aria-labelledby="services">
-        <Reveal className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="eyebrow">Services</p>
-            <h2 id="services" className="display mt-3 text-4xl sm:text-5xl">Our Services</h2>
-          </div>
-          <Link href="/services" className="btn-ghost">
-            View all services <ArrowRight className="size-4" aria-hidden />
-          </Link>
+        <Reveal className="flex flex-wrap items-end justify-between gap-6 border-t border-line pt-9">
+          <h2 id="services" className="display text-[2.6rem] sm:text-5xl">Our services</h2>
+          <Link href="/services" className="btn-ghost">All 14 services</Link>
         </Reveal>
         <div className="mt-12">
           <CardGrid pages={services.slice(0, 6)} />
@@ -111,23 +102,25 @@ export default function HomePage() {
       {/* Free services */}
       <section className="bg-brown py-24 text-warm" aria-labelledby="free">
         <div className="container-x">
-          <Reveal>
-            <p className="eyebrow !text-gold">Free Services</p>
-            <h2 id="free" className="mt-3 font-display text-4xl font-semibold sm:text-5xl">Our Free Astrology Services</h2>
+          <Reveal className="max-w-2xl">
+            <h2 id="free" className="font-display text-[2.6rem] font-semibold leading-tight sm:text-5xl">
+              Three things you can ask for free
+            </h2>
+            <p className="mt-4 text-warm/70">One Prashna Kundali question a day, a tarot card reading and the daily horoscope.</p>
           </Reveal>
           <Stagger as="ul" className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
             {free.map((p) => {
               const img = firstImage(p);
               return (
                 <StaggerItem as="li" key={p.route}>
-                  <Link href={p.route} className="group block overflow-hidden rounded-2xl border border-warm/10 bg-warm/[0.04] transition-colors hover:border-gold/50">
-                    <div className="relative aspect-[16/9] overflow-hidden">
-                      {img && <Image src={img.src} alt={img.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover opacity-90 transition-transform duration-[1.2s] ease-[var(--ease-out-soft)] group-hover:scale-[1.06]" />}
-                    </div>
-                    <div className="flex items-center justify-between p-6">
-                      <span className="font-display text-2xl">{p.label}</span>
-                      <ArrowRight className="size-5 text-gold transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
-                    </div>
+                  <Link href={p.route} className="group block border-t border-warm/20 pt-6 transition-colors hover:border-gold">
+                    <span className="block font-display text-[2rem] leading-tight transition-colors group-hover:text-gold">{p.label}</span>
+                    <span className="mt-3 block max-w-[34ch] text-sm leading-relaxed text-warm/60">{excerpt(p, 110)}</span>
+                    {img && (
+                      <span className="mt-6 block overflow-hidden rounded-[2px] border border-warm/15">
+                        <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(min-width: 768px) 33vw, 100vw" className="aspect-[16/9] w-full object-cover opacity-65 [filter:saturate(0.65)_contrast(0.95)] transition-opacity duration-500 group-hover:opacity-95" />
+                      </span>
+                    )}
                   </Link>
                 </StaggerItem>
               );
@@ -136,23 +129,43 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Predictions & remedies */}
-      <section className="container-x grid grid-cols-1 gap-6 py-24 lg:grid-cols-2" aria-label="Predictions and remedies">
-        <LinkPanel title="Prediction" href="/predictions" groups={[{ title: "Prediction services", links: ongoing }]} />
-        <LinkPanel title="Remedies" href="/remedies" groups={[{ title: "", links: remedies }]} />
+      {/* The services and remedies are named after the trouble people arrive with, so the index is
+          set as a directory of concerns rather than another card grid. */}
+      <section className="container-x py-24" aria-labelledby="concerns">
+        <Reveal className="flex flex-wrap items-end justify-between gap-6 border-t border-line pt-9">
+          <h2 id="concerns" className="display text-[2.6rem] sm:text-5xl">Start with your concern</h2>
+          <Link href="/remedies" className="btn-ghost">All remedies</Link>
+        </Reveal>
+        <ConcernIndex items={orderConcerns([...remedies, ...services.filter((p) => /solution|advice/i.test(p.label))])} />
+      </section>
+
+      {/* Prediction */}
+      <section className="container-x pb-24" aria-labelledby="prediction">
+        <Reveal className="flex flex-wrap items-end justify-between gap-6 border-t border-line pt-9">
+          <h2 id="prediction" className="display text-[2.6rem] sm:text-5xl">Prediction</h2>
+          <Link href="/predictions" className="btn-ghost">All prediction pages</Link>
+        </Reveal>
+        <Stagger as="ul" className="mt-9 grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+          {ongoing.map((p) => (
+            <StaggerItem as="li" key={p.route}>
+              <Link href={p.route} className="group flex items-baseline justify-between gap-4 border-b border-line py-3.5 transition-colors hover:border-gold">
+                <span className="font-display text-[1.25rem] leading-snug text-brown transition-colors group-hover:text-terracotta">{p.label}</span>
+              </Link>
+            </StaggerItem>
+          ))}
+        </Stagger>
       </section>
 
       {/* Testimonials */}
       <section className="py-20" aria-labelledby="feedback">
-        <Reveal className="container-x mb-10">
-          <p className="eyebrow">Reviews</p>
-          <h2 id="feedback" className="display mt-3 text-4xl sm:text-5xl">Customer Feedback</h2>
+        <Reveal className="container-x mb-10 border-t border-line pt-9">
+          <h2 id="feedback" className="display text-[2.6rem] sm:text-5xl">Customer feedback</h2>
         </Reveal>
         <div className="container-x">
           <TestimonialCarousel items={testimonials} />
         </div>
         <div className="container-x mt-8">
-          <Link href="/reviews" className="text-sm font-semibold text-terracotta hover:underline">View all reviews →</Link>
+          <Link href="/reviews" className="btn-ghost">Read all feedback</Link>
         </div>
       </section>
 
@@ -161,8 +174,8 @@ export default function HomePage() {
         <Reveal className="relative overflow-hidden rounded-[32px] bg-terracotta px-7 py-14 text-warm sm:px-14">
           <Ornament className="pointer-events-none absolute -right-20 -top-20 size-[360px] text-warm/15" />
           <div className="relative max-w-2xl">
-            <h2 id="cta" className="font-display text-4xl font-semibold leading-tight sm:text-5xl">Book your Appointment Now</h2>
-            <p className="mt-3 text-warm/80">For any other queries, call or WhatsApp us.</p>
+            <h2 id="cta" className="font-display text-[2.6rem] font-semibold leading-tight sm:text-5xl">Book your appointment</h2>
+            <p className="mt-3 max-w-md text-warm/80">Astro Raj takes consultations on the phone, on WhatsApp and by e-mail.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={`tel:${SITE.primaryTel}`} className="btn bg-warm text-terracotta-dark hover:bg-ivory"><Phone className="size-4" aria-hidden /> {SITE.primaryDisplay}</a>
               <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn border border-warm/40 text-warm hover:bg-warm/10"><MessageCircle className="size-4" aria-hidden /> WhatsApp</a>
@@ -175,27 +188,43 @@ export default function HomePage() {
   );
 }
 
-function LinkPanel({ title, href, groups }: { title: string; href: string; groups: { title: string; links: { label: string; route: string }[] }[] }) {
+// Presentation order only: the concerns people most often open with first. Nothing is added or dropped.
+const CONCERN_ORDER = [
+  "relationship-solutions", "marriage-problem-solutions", "divorce-problem-solution", "health-problem-solutions",
+  "stress-problem-solutions", "mental-relaxation-problem-solutions", "improper-sleep-solutions", "back-pain-problem-solutions",
+  "blood-pressure-problem-solutions", "pregnancy-problem-remedies", "psychology-problem-solutions",
+  "constipation-problem-solutions", "personal-advice", "sex-problem-solutions",
+];
+const orderConcerns = (items: SourcePage[]) =>
+  [...items].sort((a, b) => {
+    const ia = CONCERN_ORDER.indexOf(a.slug);
+    const ib = CONCERN_ORDER.indexOf(b.slug);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  });
+
+/**
+ * Directory of concerns. The source names most of these pages "<trouble> Solutions", so the
+ * trouble is set large and the repeated words are dropped to the line underneath, making the
+ * list scannable by what the reader actually came for.
+ */
+function ConcernIndex({ items }: { items: SourcePage[] }) {
+  const split = (label: string) => {
+    const m = label.match(/^(.*?)\s+(Problem Solutions|Problem Remedies|Problem Solution|Solutions|Solution|Remedies|Advice)$/i);
+    return m ? { head: m[1], tail: m[2] } : { head: label, tail: "" };
+  };
   return (
-    <Reveal className="card p-7 sm:p-9">
-      <div className="flex items-center justify-between gap-4">
-        <h2 className="display text-3xl">{title}</h2>
-        <Link href={href} className="text-sm font-semibold text-terracotta hover:underline">View all →</Link>
-      </div>
-      {groups.map((g) => (
-        <div key={g.title || title} className="mt-6">
-          {g.title && <p className="eyebrow mb-3">{g.title}</p>}
-          <ul className="flex flex-wrap gap-2">
-            {g.links.map((l) => (
-              <li key={l.route}>
-                <Link href={l.route} className="inline-block rounded-full border border-brown/10 bg-ivory px-3.5 py-1.5 text-sm text-brown transition-colors hover:border-terracotta/50 hover:text-terracotta">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </Reveal>
+    <Stagger as="ul" className="mt-9 grid grid-cols-1 gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((p) => {
+        const { head, tail } = split(p.label);
+        return (
+          <StaggerItem as="li" key={p.route}>
+            <Link href={p.route} className="group block border-b border-line py-4 transition-colors hover:border-gold">
+              <span className="block font-display text-[1.45rem] leading-tight text-brown transition-colors group-hover:text-terracotta">{head}</span>
+              {tail && <span className="mt-1 block text-[0.78rem] text-muted">{tail}</span>}
+            </Link>
+          </StaggerItem>
+        );
+      })}
+    </Stagger>
   );
 }

@@ -86,13 +86,13 @@ export function TestimonialCarousel({ items }: { items: string[] }) {
         onScroll={onScroll}
         tabIndex={0}
         aria-label="Customer feedback"
-        className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto scroll-smooth pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {items.map((t, i) => (
           <li key={i} className="w-[min(86vw,360px)] shrink-0 snap-start">
-            <figure className="card flex h-full flex-col p-6">
+            <figure className="card flex h-full min-h-[11rem] flex-col p-7">
               <Quote className="size-5 text-gold" aria-hidden />
-              <blockquote className="mt-3 text-[0.98rem] leading-relaxed text-brown/90">{t}</blockquote>
+              <blockquote className="mt-4 font-display text-[1.25rem] leading-[1.45] text-brown">{t}</blockquote>
             </figure>
           </li>
         ))}
@@ -122,7 +122,7 @@ export function TestimonialGrid({ items }: { items: string[] }) {
       {items.map((t, i) => (
         <li key={i} className="card mb-5 break-inside-avoid p-6">
           <Quote className="size-5 text-gold" aria-hidden />
-          <blockquote className="mt-3 leading-relaxed text-brown/90">{t}</blockquote>
+          <blockquote className="mt-4 font-display text-[1.3rem] leading-[1.45] text-brown">{t}</blockquote>
         </li>
       ))}
     </ul>

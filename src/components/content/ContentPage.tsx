@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Archive, ArrowUpRight, Clock3, Mail, MessageCircle, Phone, ShieldAlert, Stethoscope } from "lucide-react";
+import { Archive, Clock3, Mail, MessageCircle, Phone, ShieldAlert, Stethoscope } from "lucide-react";
 import { BlockRenderer } from "./BlockRenderer";
 import { PageHero, type Crumb } from "./PageHero";
 import { LeadForm } from "@/components/forms/LeadForm";
@@ -13,11 +13,11 @@ import { JsonLd, breadcrumbSchema } from "@/lib/seo";
 const HEALTH_SLUGS = /health-problem-solutions|back-pain|blood-pressure|pregnancy|constipation|improper-sleep|mental-relaxation|psychology|stress|sex-problem/;
 const showHealthNotice = (page: SourcePage) => page.section === "remedies" || HEALTH_SLUGS.test(page.slug);
 
-export function ContentPage({ page, crumbs, related, eyebrow }: { page: SourcePage; crumbs: Crumb[]; related?: { label: string; href: string }[]; eyebrow?: string }) {
+export function ContentPage({ page, crumbs, related }: { page: SourcePage; crumbs: Crumb[]; related?: { label: string; href: string }[] }) {
   const empty = page.blocks.filter((b) => b.type !== "img").length === 0;
   return (
     <>
-      <PageHero title={page.h1} crumbs={crumbs} eyebrow={eyebrow} />
+      <PageHero title={page.h1} crumbs={crumbs} />
       <div className="container-x grid grid-cols-1 gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16">
         <article className="min-w-0">
           {page.archive && (
@@ -56,8 +56,8 @@ export function ContentPage({ page, crumbs, related, eyebrow }: { page: SourcePa
         <aside className="lg:sticky lg:top-[calc(var(--header-h)+24px)] lg:self-start">
           <Reveal className="card overflow-hidden">
             <div className="bg-brown px-6 py-5 text-warm">
-              <p className="font-display text-2xl">Book your Appointment</p>
-              <p className="mt-1 text-sm text-warm/70">Call, WhatsApp or e-mail Astro Raj</p>
+              <p className="font-display text-[1.7rem] leading-tight">Book your appointment</p>
+              <p className="mt-1.5 text-sm text-warm/70">Astro Raj answers on the phone and on WhatsApp.</p>
             </div>
             <div className="space-y-2 p-4">
               <ContactRow href={`tel:${SITE.primaryTel}`} icon={<Phone className="size-4" />} label="Call" value={SITE.primaryDisplay} />
@@ -72,13 +72,13 @@ export function ContentPage({ page, crumbs, related, eyebrow }: { page: SourcePa
 
           {related && related.length > 0 && (
             <Reveal delay={0.1} className="card mt-6 p-5">
-              <p className="eyebrow mb-3">Explore more</p>
+              <p className="mb-3 text-sm font-semibold text-brown">More in this section</p>
               <ul className="space-y-1">
                 {related.map((r) => (
                   <li key={r.href}>
-                    <Link href={r.href} className="group flex items-center justify-between rounded-lg px-2 py-2 text-sm text-brown transition-colors hover:bg-sand hover:text-terracotta">
+                    <Link href={r.href} className="block rounded-lg px-2 py-2 text-sm text-brown transition-colors hover:bg-sand hover:text-terracotta">
                       {r.label}
-                      <ArrowUpRight className="size-4 opacity-0 transition-all group-hover:opacity-100" aria-hidden />
+
                     </Link>
                   </li>
                 ))}
@@ -101,7 +101,7 @@ function ContactRow({ href, icon, label, value, external }: { href: string; icon
     >
       <span className="grid grid-cols-1 size-9 place-items-center rounded-full bg-sand text-terracotta transition-colors group-hover:bg-terracotta group-hover:text-warm">{icon}</span>
       <span className="min-w-0">
-        <span className="block text-[0.7rem] uppercase tracking-[0.16em] text-muted">{label}</span>
+        <span className="block text-xs text-muted">{label}</span>
         <span className="block truncate text-sm font-medium text-brown">{value}</span>
       </span>
     </a>

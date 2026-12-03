@@ -19,7 +19,7 @@ export function BrandMark({ compact = false }: { compact?: boolean }) {
       <span className="leading-none">
         <span className="block font-display text-[1.55rem] font-semibold tracking-tight text-brown">{SITE.name}</span>
         {!compact && (
-          <span className="mt-1 hidden text-[0.62rem] font-medium uppercase tracking-[0.2em] text-muted sm:block">{SITE.tagline}</span>
+          <span className="mt-1 hidden text-[0.72rem] font-medium text-muted sm:block">{SITE.tagline}</span>
         )}
       </span>
     </span>
@@ -153,17 +153,16 @@ function Dropdown({ item, reduce }: { item: NavGroup; reduce: boolean }) {
       <div className={clsx("card origin-top p-3", wide ? "grid w-[min(92vw,640px)] gap-x-4" : "w-72", item.columns && item.columns.length > 1 ? "grid-cols-2" : wide ? "grid-cols-2" : "")}>
         {item.columns!.map((col, i) => (
           <div key={i} className={clsx(!col.title && wide && "contents")}>
-            {col.title && <p className="eyebrow px-3 pb-1 pt-2">{col.title}</p>}
+            {col.title && <p className="px-3 pb-1 pt-2 text-xs font-semibold text-muted">{col.title}</p>}
             {col.links.map((l) => (
-              <Link key={l.href} href={l.href} className="group flex items-center justify-between rounded-lg px-3 py-2 text-sm text-brown transition-colors hover:bg-sand hover:text-terracotta">
+              <Link key={l.href} href={l.href} className="block rounded-lg px-3 py-2 text-sm text-brown transition-colors hover:bg-sand hover:text-terracotta">
                 {l.label}
-                <span aria-hidden className="translate-x-[-4px] opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100">→</span>
               </Link>
             ))}
           </div>
         ))}
-        <Link href={item.href} className="col-span-full mt-1 block rounded-lg border-t border-line px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-[0.16em] text-terracotta">
-          View all {item.label} →
+        <Link href={item.href} className="col-span-full mt-1 block rounded-lg border-t border-line px-3 pb-1 pt-3 text-sm font-semibold text-terracotta">
+          All {item.label.toLowerCase()}
         </Link>
       </div>
     </motion.div>
@@ -221,7 +220,7 @@ function MobileDrawer({ nav, pathname, onClose }: { nav: NavGroup[]; pathname: s
                     <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
                       {item.columns.map((col, i) => (
                         <div key={i} className="pb-2 pl-3">
-                          {col.title && <p className="eyebrow px-3 pt-2">{col.title}</p>}
+                          {col.title && <p className="px-3 pt-2 text-xs font-semibold text-muted">{col.title}</p>}
                           {col.links.map((l) => (
                             <Link key={l.href} href={l.href} className={clsx("block rounded-lg px-3 py-2 text-sm", pathname === l.href ? "bg-sand text-terracotta" : "text-brown/85")}>
                               {l.label}

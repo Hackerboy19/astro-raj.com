@@ -4,13 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import { Ornament } from "@/components/decor/Ornament";
 import { SITE } from "@/lib/site";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function Hero({ words, intro, eyebrow }: { words: string[]; intro: string; eyebrow: string }) {
+export function Hero({ words, intro }: { words: string[]; intro: string }) {
   const reduce = useReducedMotion();
   const [i, setI] = useState(0);
   const media = useRef<HTMLDivElement>(null);
@@ -48,10 +48,7 @@ export function Hero({ words, intro, eyebrow }: { words: string[]; intro: string
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_60%_at_85%_20%,rgb(243_235_221)_0%,transparent_70%)]" />
       <div className="container-x relative grid grid-cols-1 items-center gap-12 pb-20 pt-10 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-28">
         <div>
-          <motion.p data-motion className="eyebrow" {...fade(0.05)}>
-            {eyebrow}
-          </motion.p>
-          <h1 className="display mt-5 text-[3.1rem] leading-[0.98] sm:text-[4.4rem] lg:text-[5.4rem]">
+          <h1 className="display text-[3.1rem] leading-[0.98] sm:text-[4.4rem] lg:text-[5.4rem]">
             <span className="block overflow-hidden pb-1">
               <motion.span data-motion className="block" initial={reduce ? false : { y: "100%" }} animate={{ y: 0 }} transition={{ duration: 1, delay: 0.1, ease: EASE }}>
                 Raise your
@@ -74,14 +71,11 @@ export function Hero({ words, intro, eyebrow }: { words: string[]; intro: string
               </AnimatePresence>
             </span>
           </h1>
-          <motion.p data-motion className="mt-7 max-w-xl text-[1.06rem] leading-relaxed text-muted" {...fade(0.35)}>
+          <motion.p data-motion className="mt-8 max-w-[46ch] text-[1.06rem] leading-[1.7] text-muted" {...fade(0.35)}>
             {intro}
           </motion.p>
           <motion.div data-motion className="mt-9 flex flex-wrap gap-3" {...fade(0.5)}>
-            <Link href="/services" className="btn-primary group">
-              Explore services
-              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
-            </Link>
+            <Link href="/services" className="btn-primary">See the services</Link>
             <a href={`tel:${SITE.primaryTel}`} className="btn-ghost">
               <Phone className="size-4" aria-hidden /> {SITE.primaryDisplay}
             </a>
@@ -110,7 +104,7 @@ export function Hero({ words, intro, eyebrow }: { words: string[]; intro: string
           >
             <span className="grid grid-cols-1 size-11 shrink-0 place-items-center rounded-full bg-sand font-display text-xl text-terracotta" aria-hidden>✦</span>
             <span>
-              <span className="block font-display text-lg leading-tight">{SITE.founder}</span>
+              <span className="block font-display text-[1.25rem] leading-tight">{SITE.founder}</span>
               <span className="text-xs text-muted">Renowned as Astro-Raj</span>
             </span>
           </motion.div>

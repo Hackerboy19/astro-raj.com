@@ -25,7 +25,7 @@ const CATEGORIES = [
 export default function StorePage() {
   return (
     <>
-      <PageHero title="Astro-Raj Shopping" eyebrow="Religious and Fashion Products" crumbs={crumbs} />
+      <PageHero title="Astro-Raj Shopping" crumbs={crumbs} />
       <div className="container-x py-14">
         <Stagger as="ul" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {CATEGORIES.map(({ name, icon: Icon }) => (
@@ -34,7 +34,7 @@ export default function StorePage() {
                 <Icon className="size-5" />
               </span>
               <p className="display text-xl capitalize leading-snug">{name}</p>
-              <span className="mt-auto rounded-full bg-sand px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted">No products listed yet</span>
+              <span className="mt-auto text-xs text-muted">No products listed yet</span>
             </StaggerItem>
           ))}
         </Stagger>

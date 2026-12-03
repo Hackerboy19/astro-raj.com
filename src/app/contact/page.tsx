@@ -22,8 +22,8 @@ export default function ContactPage() {
       <div className="container-x py-14">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Reveal className="card p-7 sm:p-9">
-            <p className="eyebrow">{india.label}</p>
-            <h2 className="display mt-2 text-3xl">{SITE.name}</h2>
+            <p className="text-sm font-semibold text-terracotta">{india.label}</p>
+            <h2 className="display mt-2 text-[2rem]">{SITE.name}</h2>
             <dl className="mt-6 space-y-4 text-[0.95rem]">
               <Row icon={<MapPin className="size-4" />} label="Contact Person">{india.contactPerson}</Row>
               <Row icon={<MapPin className="size-4" />} label="Address">
@@ -45,8 +45,8 @@ export default function ContactPage() {
           </Reveal>
 
           <Reveal delay={0.1} className="card p-7 sm:p-9">
-            <p className="eyebrow">{usa.label}</p>
-            <h2 className="display mt-2 text-3xl">{SITE.name}</h2>
+            <p className="text-sm font-semibold text-terracotta">{usa.label}</p>
+            <h2 className="display mt-2 text-[2rem]">{SITE.name}</h2>
             <dl className="mt-6 space-y-4 text-[0.95rem]">
               <Row icon={<MapPin className="size-4" />} label="Contact Person">{usa.contactPerson}</Row>
               <Row icon={<MapPin className="size-4" />} label="Address">
@@ -91,7 +91,7 @@ function Row({ icon, label, children }: { icon: React.ReactNode; label: string; 
     <div className="flex gap-3">
       <span className="mt-0.5 grid grid-cols-1 size-8 shrink-0 place-items-center rounded-full bg-sand text-terracotta" aria-hidden>{icon}</span>
       <div>
-        <dt className="text-[0.7rem] uppercase tracking-[0.16em] text-muted">{label}</dt>
+        <dt className="text-xs text-muted">{label}</dt>
         <dd className="text-brown">{children}</dd>
       </div>
     </div>

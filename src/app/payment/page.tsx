@@ -13,7 +13,7 @@ const crumbs = [
 export default function PaymentPage() {
   return (
     <>
-      <PageHero title="Payment" eyebrow="Online Payment Mode" crumbs={crumbs} intro="We accept NEFT, direct bank transfer, payment gateway and Paytm." />
+      <PageHero title="Payment" crumbs={crumbs} intro="We accept NEFT, direct bank transfer, payment gateway and Paytm." />
       <div className="container-x py-14">
         <Checkout />
       </div>

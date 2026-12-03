@@ -6,7 +6,7 @@ export default function NotFound() {
     <section className="container-x relative grid min-h-[60vh] place-items-center overflow-hidden py-24 text-center">
       <Ornament className="pointer-events-none absolute size-[480px] text-gold/20" />
       <div className="relative">
-        <p className="eyebrow">Error 404</p>
+        <p className="text-sm font-semibold text-terracotta">Error 404</p>
         <h1 className="display mt-4 text-5xl sm:text-6xl">Page not found</h1>
         <p className="mx-auto mt-4 max-w-md text-muted">The page you are looking for does not exist or has moved.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">

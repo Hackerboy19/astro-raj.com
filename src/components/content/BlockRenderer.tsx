@@ -55,31 +55,36 @@ function toNodes(blocks: Block[]): { body: Node[]; topics: string[] } {
   return { body: out, topics };
 }
 
-function Gallery({ images, eager }: { images: Img[]; eager?: boolean }) {
+/**
+ * Source images are 2010s web banners with text baked in, in colours that fight the page.
+ * A sandstone mat and hairline present them as material carried over from the original site
+ * rather than as this page's art direction; the filter in globals.css takes the edge off the neon.
+ */
+function Plate({ images, eager }: { images: Img[]; eager?: boolean }) {
   if (images.length === 1) {
     const im = images[0];
     const small = im.width < 560;
     return (
-      <figure className={small ? "mx-auto my-8 max-w-md" : "my-10"}>
-        <div className="group overflow-hidden rounded-2xl border border-line bg-sand shadow-soft">
+      <figure className={small ? "my-9 max-w-sm" : "my-10 max-w-[min(100%,46rem)]"}>
+        <span className="plate block">
           <Image
             src={im.src}
             alt={im.alt}
             width={im.width}
             height={im.height}
-            sizes={small ? "(min-width: 768px) 448px, 100vw" : "(min-width: 1024px) 760px, 100vw"}
-            className="h-auto w-full transition-transform duration-[1.2s] ease-[var(--ease-out-soft)] group-hover:scale-[1.03]"
+            sizes={small ? "(min-width: 768px) 384px, 100vw" : "(min-width: 1024px) 736px, 100vw"}
+            className="plate-img"
             priority={eager}
           />
-        </div>
+        </span>
       </figure>
     );
   }
   return (
-    <div className="my-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
+    <div className="my-10 grid max-w-[min(100%,46rem)] grid-cols-2 gap-3 sm:grid-cols-3">
       {images.map((im) => (
-        <figure key={im.src} className="group overflow-hidden rounded-xl border border-line bg-sand shadow-soft">
-          <Image src={im.src} alt={im.alt} width={im.width} height={im.height} sizes="(min-width: 768px) 250px, 50vw" className="h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-out-soft)] group-hover:scale-[1.05]" />
+        <figure key={im.src} className="plate">
+          <Image src={im.src} alt={im.alt} width={im.width} height={im.height} sizes="(min-width: 768px) 230px, 45vw" className="plate-img aspect-[4/3] object-cover" />
         </figure>
       ))}
     </div>
@@ -95,33 +100,38 @@ export function BlockRenderer({ blocks }: { blocks: Block[] }) {
           case "gallery":
             return (
               <Reveal key={i}>
-                <Gallery images={n.images} eager={i === 0} />
+                <Plate images={n.images} eager={i === 0} />
               </Reveal>
             );
           case "heading": {
-            const cls = n.level === 2 ? "display mt-14 text-[2rem] leading-tight sm:text-[2.35rem]" : n.level === 3 ? "display mt-10 text-[1.6rem] leading-snug" : "mt-8 text-lg font-semibold text-brown";
-            const Tag = (`h${n.level}` as "h2" | "h3" | "h4");
+            if (n.level === 2) {
+              return (
+                <h2 key={i} className="display mt-16 border-t border-line pt-7 text-[2.1rem] leading-[1.15]">
+                  {n.text}
+                </h2>
+              );
+            }
+            const cls = n.level === 3 ? "display mt-11 text-[1.55rem] leading-snug" : "mt-8 text-[1.05rem] font-semibold text-brown";
+            const Tag = `h${n.level}` as "h3" | "h4";
             return (
-              <Reveal key={i}>
-                <Tag className={cls}>{n.text}</Tag>
-              </Reveal>
+              <Tag key={i} className={cls}>
+                {n.text}
+              </Tag>
             );
           }
           case "lead":
+            // The source writes these as the reader's own question or worry, so set them apart.
             return (
-              <Reveal key={i}>
-                <h3 className="display mt-10 flex items-baseline gap-3 text-[1.5rem] leading-snug text-terracotta-dark">
-                  <span aria-hidden className="translate-y-[-0.15em] text-sm text-gold">✦</span>
-                  {n.text}
-                </h3>
-              </Reveal>
+              <h3 key={i} className="mt-12 border-l-2 border-gold pl-5 font-display text-[1.6rem] italic leading-snug text-terracotta-dark">
+                {n.text}
+              </h3>
             );
           case "list":
             return (
-              <ul key={i} className="my-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <ul key={i} className="my-7 grid grid-cols-1 gap-x-10 sm:grid-cols-2">
                 {n.items.map((it, j) => (
-                  <li key={j} className="flex gap-3 rounded-xl border border-line bg-warm px-4 py-3 text-[0.95rem] leading-relaxed">
-                    <span aria-hidden className="mt-2 size-1.5 shrink-0 rotate-45 bg-gold" />
+                  <li key={j} className="flex gap-3 border-b border-line py-2.5 text-[0.97rem] leading-relaxed">
+                    <span aria-hidden className="mt-[0.62em] size-1 shrink-0 rotate-45 bg-gold" />
                     <span>{it}</span>
                   </li>
                 ))}
@@ -129,7 +139,7 @@ export function BlockRenderer({ blocks }: { blocks: Block[] }) {
             );
           case "quote":
             return (
-              <blockquote key={i} className="my-8 border-l-2 border-gold pl-6 font-display text-xl italic text-brown">
+              <blockquote key={i} className="my-9 border-l-2 border-gold pl-6 font-display text-xl italic text-brown">
                 {n.text}
               </blockquote>
             );
@@ -142,13 +152,11 @@ export function BlockRenderer({ blocks }: { blocks: Block[] }) {
         }
       })}
       {topics.length > 0 && (
-        <div className="mt-14 border-t border-line pt-8">
-          <p className="eyebrow mb-4">Topics on this page</p>
-          <ul className="flex flex-wrap gap-2">
+        <div className="mt-16 border-t border-line pt-7">
+          <p className="mb-4 text-sm font-semibold text-brown">Also covered on this page</p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
             {topics.map((t) => (
-              <li key={t} className="rounded-full border border-brown/10 bg-warm px-3.5 py-1.5 text-xs font-medium text-muted">
-                {t}
-              </li>
+              <li key={t}>{t}</li>
             ))}
           </ul>
         </div>

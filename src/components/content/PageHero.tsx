@@ -5,7 +5,7 @@ import { Ornament } from "@/components/decor/Ornament";
 
 export type Crumb = { name: string; path: string };
 
-export function PageHero({ title, crumbs, intro, eyebrow }: { title: string; crumbs: Crumb[]; intro?: string; eyebrow?: string }) {
+export function PageHero({ title, crumbs, intro }: { title: string; crumbs: Crumb[]; intro?: string }) {
   return (
     <section className="relative overflow-hidden border-b border-line bg-gradient-to-b from-sand/70 to-ivory">
       <Ornament className="pointer-events-none absolute -right-24 -top-24 size-[420px] text-gold/25" />
@@ -24,13 +24,13 @@ export function PageHero({ title, crumbs, intro, eyebrow }: { title: string; cru
             ))}
           </ol>
         </nav>
-        {eyebrow && <p className="eyebrow mt-8">{eyebrow}</p>}
-        <SplitHeading text={title} className="display mt-3 max-w-4xl text-[2.5rem] leading-[1.05] sm:text-[3.4rem] lg:text-[4rem]" />
+        <SplitHeading text={title} className="display mt-7 max-w-4xl text-[2.6rem] leading-[1.02] sm:text-[3.5rem] lg:text-[4.1rem]" />
         {intro && (
           <Reveal delay={0.25}>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{intro}</p>
+            <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-muted">{intro}</p>
           </Reveal>
         )}
+        <div className="mt-10 h-px w-24 bg-gold/55" aria-hidden />
       </div>
     </section>
   );

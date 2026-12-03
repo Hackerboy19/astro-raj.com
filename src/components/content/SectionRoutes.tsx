@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
 import { ContentPage } from "./ContentPage";
 import { PageHero } from "./PageHero";
 import { Stagger, StaggerItem } from "@/components/motion/Motion";
@@ -37,7 +36,6 @@ export async function SectionDetail({ section, params }: { section: S; params: P
   return (
     <ContentPage
       page={page}
-      eyebrow={page.group || meta.name}
       crumbs={[{ name: "Home", path: "/" }, { name: meta.name, path: meta.path }, { name: page.label, path: page.route }]}
       related={siblings.map((p) => ({ label: p.label, href: p.route }))}
     />
@@ -64,7 +62,7 @@ export function SectionIndex({ section, groups }: { section: S; groups?: string[
         {sets.map((set) => (
           <section key={set.title} className="mb-16 last:mb-0" aria-labelledby={set.title ? `g-${set.title}` : undefined}>
             {set.title && (
-              <h2 id={`g-${set.title}`} className="display mb-8 text-3xl">
+              <h2 id={`g-${set.title}`} className="display mb-8 border-t border-line pt-6 text-[1.9rem]">
                 {set.title}
               </h2>
             )}
@@ -93,24 +91,24 @@ export function ServiceCard({ page }: { page: SourcePage }) {
   const img = firstImage(page);
   const text = excerpt(page, 130);
   return (
-    <Link href={page.route} className="card group flex h-full flex-col overflow-hidden transition-[transform,box-shadow,border-color] duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-1 hover:border-gold/40 hover:shadow-lift">
-      <div className="relative aspect-[16/10] overflow-hidden bg-sand">
+    <Link href={page.route} className="card group flex h-full flex-col p-3 transition-[border-color,box-shadow] duration-300 hover:border-gold/55 hover:shadow-lift">
+      <span className="relative block aspect-[16/10] overflow-hidden rounded-[2px] bg-sand">
         {img ? (
-          <Image src={img.src} alt={img.alt || page.label} fill sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-out-soft)] group-hover:scale-[1.06]" />
+          <Image
+            src={img.src}
+            alt={img.alt || page.label}
+            fill
+            sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
+            className="object-cover [filter:saturate(0.88)_contrast(1.02)]"
+          />
         ) : (
-          <div className="grid grid-cols-1 h-full place-items-center font-display text-4xl text-gold/50" aria-hidden>
-            ✦
-          </div>
+          <span className="grid h-full place-items-center px-4 text-center text-sm text-muted">Image to be supplied</span>
         )}
-      </div>
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="display text-[1.45rem] leading-snug transition-colors group-hover:text-terracotta">{page.label}</h3>
-        {text && <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{text}</p>}
-        <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-terracotta">
-          Read more
-          <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
-        </span>
-      </div>
+      </span>
+      <span className="flex flex-1 flex-col px-3 pb-2 pt-5">
+        <h3 className="display text-[1.4rem] leading-snug transition-colors group-hover:text-terracotta">{page.label}</h3>
+        {text && <p className="mt-2 line-clamp-3 text-[0.92rem] leading-relaxed text-muted">{text}</p>}
+      </span>
     </Link>
   );
 }
