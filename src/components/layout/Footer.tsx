@@ -1,15 +1,15 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { FOOTER_QUICK, FOOTER_SERVICES } from "@/lib/nav";
+import { FOOTER_FREE, FOOTER_MORE, FOOTER_QUICK, FOOTER_SERVICES } from "@/lib/nav";
 import { SITE } from "@/lib/site";
 import { BrandMark } from "./Header";
 import { LeadForm } from "@/components/forms/LeadForm";
 
 export function Footer() {
   return (
-    <footer className="relative mt-24 border-t border-brown/[0.08] bg-sand">
-      <div className="container-x grid grid-cols-1 gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_0.9fr_1.2fr]">
-        <div>
+    <footer className="relative mt-24 border-t border-line bg-sand">
+      <div className="container-x grid grid-cols-1 gap-x-8 gap-y-12 py-16 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+        <div className="sm:col-span-2 xl:col-span-2">
           <Link href="/" aria-label={`${SITE.name} — home`} className="inline-block rounded-lg">
             <BrandMark />
           </Link>
@@ -23,8 +23,10 @@ export function Footer() {
 
         <FooterList title="Quick Links" links={FOOTER_QUICK} />
         <FooterList title="Services" links={FOOTER_SERVICES} />
+        <FooterList title="Free Services" links={FOOTER_FREE} />
+        <FooterList title="Prediction & Remedies" links={FOOTER_MORE} />
 
-        <div>
+        <div className="sm:col-span-2 xl:col-span-1">
           <h2 className="eyebrow mb-4">Get in touch</h2>
           <ul className="space-y-3 text-sm text-brown/85">
             <li className="flex gap-3">
@@ -56,7 +58,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-brown/[0.08]">
+      <div className="border-t border-line">
         <div className="container-x flex flex-col gap-2 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()}, All rights reserved by: {SITE.copyright}</p>
           <p>

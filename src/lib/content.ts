@@ -15,6 +15,8 @@ export type SourcePage = {
   label: string;
   group: string | null;
   hidden: boolean;
+  archive: boolean;
+  latestYear: number | null;
   title: string;
   description: string;
   h1: string;
@@ -25,6 +27,7 @@ const pages = data.pages as SourcePage[];
 
 export const allPages = pages;
 export const testimonials = data.testimonials as string[];
+export const testimonialsWithheld = data.testimonialsWithheld as { text: string; reason: string }[];
 export const predictionNotices = data.predictionNotices as string[];
 export const legacyRedirects = data.redirects as { source: string; destination: string }[];
 

@@ -61,7 +61,7 @@ function Gallery({ images, eager }: { images: Img[]; eager?: boolean }) {
     const small = im.width < 560;
     return (
       <figure className={small ? "mx-auto my-8 max-w-md" : "my-10"}>
-        <div className="group overflow-hidden rounded-2xl border border-brown/[0.08] bg-sand shadow-soft">
+        <div className="group overflow-hidden rounded-2xl border border-line bg-sand shadow-soft">
           <Image
             src={im.src}
             alt={im.alt}
@@ -78,7 +78,7 @@ function Gallery({ images, eager }: { images: Img[]; eager?: boolean }) {
   return (
     <div className="my-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
       {images.map((im) => (
-        <figure key={im.src} className="group overflow-hidden rounded-xl border border-brown/[0.08] bg-sand shadow-soft">
+        <figure key={im.src} className="group overflow-hidden rounded-xl border border-line bg-sand shadow-soft">
           <Image src={im.src} alt={im.alt} width={im.width} height={im.height} sizes="(min-width: 768px) 250px, 50vw" className="h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-out-soft)] group-hover:scale-[1.05]" />
         </figure>
       ))}
@@ -120,7 +120,7 @@ export function BlockRenderer({ blocks }: { blocks: Block[] }) {
             return (
               <ul key={i} className="my-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {n.items.map((it, j) => (
-                  <li key={j} className="flex gap-3 rounded-xl border border-brown/[0.06] bg-warm px-4 py-3 text-[0.95rem] leading-relaxed">
+                  <li key={j} className="flex gap-3 rounded-xl border border-line bg-warm px-4 py-3 text-[0.95rem] leading-relaxed">
                     <span aria-hidden className="mt-2 size-1.5 shrink-0 rotate-45 bg-gold" />
                     <span>{it}</span>
                   </li>
@@ -142,7 +142,7 @@ export function BlockRenderer({ blocks }: { blocks: Block[] }) {
         }
       })}
       {topics.length > 0 && (
-        <div className="mt-14 border-t border-brown/[0.08] pt-8">
+        <div className="mt-14 border-t border-line pt-8">
           <p className="eyebrow mb-4">Topics on this page</p>
           <ul className="flex flex-wrap gap-2">
             {topics.map((t) => (

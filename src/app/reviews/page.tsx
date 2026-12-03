@@ -1,5 +1,6 @@
 import { PageHero } from "@/components/content/PageHero";
 import { TestimonialGrid } from "@/components/content/Testimonials";
+import { testimonials } from "@/lib/content";
 import { Reveal } from "@/components/motion/Motion";
 import { pageByRoute } from "@/lib/content";
 import { pageMetadata, JsonLd, breadcrumbSchema } from "@/lib/seo";
@@ -20,7 +21,7 @@ export default function ReviewsPage() {
         <Reveal>
           <h2 className="display mb-8 text-3xl">Customer Feedback</h2>
         </Reveal>
-        <TestimonialGrid />
+        <TestimonialGrid items={testimonials} />
       </div>
       <JsonLd data={breadcrumbSchema(crumbs)} />
     </>

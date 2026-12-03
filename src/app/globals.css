@@ -12,6 +12,7 @@
   --color-brown: #38291f;
   --color-muted: #78685a;
   --color-olive: #68734f;
+  --color-line: #e6dccb;
 
   --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --font-sans: "Inter Variable", "Inter", "Lato", system-ui, sans-serif;
@@ -75,7 +76,7 @@ body {
   @apply btn border border-brown/15 bg-warm/70 text-brown hover:border-terracotta/50 hover:text-terracotta;
 }
 @utility card {
-  @apply rounded-2xl border border-brown/[0.08] bg-warm shadow-soft;
+  @apply rounded-xl border border-line bg-warm shadow-soft;
 }
 @utility prose-vedic {
   @apply max-w-none text-[1.02rem] leading-[1.8] text-brown/90;

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Clock3, Mail, MessageCircle, Phone, ShieldAlert } from "lucide-react";
+import { Archive, ArrowUpRight, Clock3, Mail, MessageCircle, Phone, ShieldAlert, Stethoscope } from "lucide-react";
 import { BlockRenderer } from "./BlockRenderer";
 import { PageHero, type Crumb } from "./PageHero";
 import { LeadForm } from "@/components/forms/LeadForm";
@@ -9,6 +9,10 @@ import { predictionNotices } from "@/lib/content";
 import { SITE, whatsappLink } from "@/lib/site";
 import { JsonLd, breadcrumbSchema } from "@/lib/seo";
 
+/** Brief §8/§13: remedy and health pages must not read as medical treatment. */
+const HEALTH_SLUGS = /health-problem-solutions|back-pain|blood-pressure|pregnancy|constipation|improper-sleep|mental-relaxation|psychology|stress|sex-problem/;
+const showHealthNotice = (page: SourcePage) => page.section === "remedies" || HEALTH_SLUGS.test(page.slug);
+
 export function ContentPage({ page, crumbs, related, eyebrow }: { page: SourcePage; crumbs: Crumb[]; related?: { label: string; href: string }[]; eyebrow?: string }) {
   const empty = page.blocks.filter((b) => b.type !== "img").length === 0;
   return (
@@ -16,7 +20,27 @@ export function ContentPage({ page, crumbs, related, eyebrow }: { page: SourcePa
       <PageHero title={page.h1} crumbs={crumbs} eyebrow={eyebrow} />
       <div className="container-x grid grid-cols-1 gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16">
         <article className="min-w-0">
+          {page.archive && (
+            <aside className="mb-10 flex gap-3 rounded-xl border border-line bg-sand/60 p-5 text-sm leading-relaxed text-brown/85">
+              <Archive className="mt-0.5 size-4 shrink-0 text-terracotta" aria-hidden />
+              <p>
+                Archive page. This content was published on astro-raj.com for a past tournament season
+                {page.latestYear ? ` (latest season referenced: ${page.latestYear})` : ""} and is kept for reference. For
+                current matches, please call or WhatsApp us.
+              </p>
+            </aside>
+          )}
           {empty ? <PendingContent /> : <BlockRenderer blocks={page.blocks} />}
+          {showHealthNotice(page) && (
+            <aside className="mt-14 flex gap-3 rounded-xl border border-olive/30 bg-olive/[0.06] p-6 text-sm leading-relaxed text-brown/85">
+              <Stethoscope className="mt-0.5 size-4 shrink-0 text-olive" aria-hidden />
+              <p>
+                Astro Raj offers astrological guidance and traditional remedies. This is not medical advice, diagnosis or
+                treatment, and it is not a substitute for care from a qualified doctor. Please consult a healthcare
+                professional about any medical condition.
+              </p>
+            </aside>
+          )}
           {page.section === "predictions" && predictionNotices.length > 0 && (
             <aside className="mt-14 space-y-3 rounded-2xl border border-gold/30 bg-sand/60 p-6 text-sm leading-relaxed text-brown/85">
               <p className="flex items-center gap-2 font-semibold text-brown">
@@ -40,7 +64,7 @@ export function ContentPage({ page, crumbs, related, eyebrow }: { page: SourcePa
               <ContactRow href={whatsappLink()} external icon={<MessageCircle className="size-4" />} label="WhatsApp" value={SITE.primaryDisplay} />
               <ContactRow href={`mailto:${SITE.email}`} icon={<Mail className="size-4" />} label="Mail" value={SITE.email} />
             </div>
-            <div className="border-t border-brown/[0.07] p-5">
+            <div className="border-t border-line p-5">
               <p className="text-sm font-semibold text-brown">Submit Your Phone No. and We will Call You</p>
               <LeadForm kind="callback" className="mt-3" />
             </div>

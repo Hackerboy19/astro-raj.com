@@ -95,7 +95,8 @@ Source: https://www.astro-raj.com/ (only source used). Extracted 2026-12-03 from
 
 ## Shared content
 
-- **Customer feedback** (23 items) shown site-wide on astro-raj.com under the *Customer-Feedback* image → used on `/` and `/reviews`, wording unchanged.
+- **Customer feedback** — see the compliance section below for what is published and what is withheld.
+- **Customer feedback (raw)** (23 items) shown site-wide on astro-raj.com under the *Customer-Feedback* image → used on `/` and `/reviews`, wording unchanged.
 - **Prediction notices** (3 items: betting warning, client confidentiality, disclaimer) → shown on every `/predictions/*` page.
 
 ## What was intentionally not carried over
@@ -112,7 +113,7 @@ Source: https://www.astro-raj.com/ (only source used). Extracted 2026-12-03 from
 
 ## Edits made to source wording (spelling only)
 
-uders → users · lifes interests → life's interests · Readaing → Reading · Regsiter → Register · getway → gateway · I'had → I had · olmost → almost.
+uders → users · lifes interests → life's interests · space before `!`/`?` removed (e.g. "Stars !" → "Stars!") · Readaing → Reading · Regsiter → Register · getway → gateway · I'had → I had · olmost → almost.
 Display-only: some ALL-CAPS headings are shown in title case.
 
 ## Gaps and inconsistencies on the source (client to confirm)
@@ -128,3 +129,41 @@ Display-only: some ALL-CAPS headings are shown in title case.
 - Reviews page category tabs contain **no reviews**.
 - Many prediction pages describe 2017–2021 tournaments.
 - Cricket "betting tips" and medical-remedy pages were carried over at the client's instruction ("Everything listed"); see risk note in the final report.
+
+
+## Compliance filtering applied to published sections
+
+Per the brief (§9, §13), the following source content is **preserved in this inventory and in the raw snapshot
+but is not displayed on the website** pending client and legal approval.
+
+### Customer feedback
+
+23 distinct feedback items appear on astro-raj.com. They are classified automatically in
+`scripts/build-content.mjs` (rules are in that file, so the split is reproducible and auditable):
+
+| Classification | Count | Published? |
+|---|---:|---|
+| Plain feedback, no financial or betting claim | 4 | Yes — homepage carousel and `/reviews` |
+| Financial-profit, guaranteed-win, loss-recovery or match-fixing claim | 11 | No |
+| Customer enquiry (price question, "please call me"), not feedback | 8 | No |
+
+Withheld items include claims of recovering losses, earning "huge profits", winning "almost all matches",
+and being saved from match fixing. Publishing these as endorsements would be a financial-inducement and
+gambling-promotion risk; they need client sign-off and legal review before they can go back.
+
+### Prediction pages
+
+- 16 tournament-specific pages reference only past seasons (2018–2024). They remain available and are listed
+  under **Past tournaments (archive)** on `/predictions`, each carrying an archive notice with the latest season
+  the page refers to. They are not promoted on the homepage as current events.
+- `Cricket Betting Tips` and `IPL Tips` remain in the menu and on the Prediction index (they exist on the source)
+  but are not promoted in homepage sections.
+- Accuracy figures on the source range from 92% to 100% and conflict between pages. They appear only inside the
+  original page text that states them; no accuracy, win or profit claim is used in headings, cards, metadata or
+  structured data.
+
+### Health and remedy pages
+
+All `/remedies/*` pages and the health-related service pages carry a notice stating that the content is
+astrological guidance, not medical advice, diagnosis or treatment, and not a substitute for a qualified doctor.
+No source wording was changed to make this point.

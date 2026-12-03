@@ -75,7 +75,7 @@ export function Header({ nav }: { nav: NavGroup[] }) {
     <header
       className={clsx(
         "fixed inset-x-0 top-0 z-50 transition-[background,box-shadow,border-color] duration-500",
-        scrolled ? "border-b border-brown/[0.07] bg-ivory/90 shadow-[0_10px_30px_-24px_rgb(56_41_31/0.5)] backdrop-blur-xl" : "border-b border-transparent bg-ivory/0",
+        scrolled ? "border-b border-line bg-ivory/90 shadow-[0_10px_30px_-24px_rgb(56_41_31/0.5)] backdrop-blur-xl" : "border-b border-transparent bg-ivory/0",
       )}
     >
       <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-6">
@@ -162,7 +162,7 @@ function Dropdown({ item, reduce }: { item: NavGroup; reduce: boolean }) {
             ))}
           </div>
         ))}
-        <Link href={item.href} className="col-span-full mt-1 block rounded-lg border-t border-brown/[0.06] px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-[0.16em] text-terracotta">
+        <Link href={item.href} className="col-span-full mt-1 block rounded-lg border-t border-line px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-[0.16em] text-terracotta">
           View all {item.label} →
         </Link>
       </div>
@@ -187,7 +187,7 @@ function MobileDrawer({ nav, pathname, onClose }: { nav: NavGroup[]; pathname: s
         exit={reduce ? { opacity: 0 } : { x: "100%" }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
       >
-        <div className="flex h-[var(--header-h)] items-center justify-between border-b border-brown/[0.07] px-5">
+        <div className="flex h-[var(--header-h)] items-center justify-between border-b border-line px-5">
           <BrandMark compact />
           <button type="button" onClick={onClose} aria-label="Close menu" className="grid size-11 place-items-center rounded-full border border-brown/15" autoFocus>
             <X className="size-5" />
@@ -199,7 +199,7 @@ function MobileDrawer({ nav, pathname, onClose }: { nav: NavGroup[]; pathname: s
               <Link href="/" className={clsx("block rounded-lg px-3 py-3 text-base font-medium", pathname === "/" ? "text-terracotta" : "text-brown")}>Home</Link>
             </li>
             {nav.map((item) => (
-              <li key={item.label} className="border-t border-brown/[0.05]">
+              <li key={item.label} className="border-t border-line">
                 <div className="flex items-center">
                   <Link href={item.href} className={clsx("flex-1 rounded-lg px-3 py-3 text-base font-medium", isActive(pathname, item.href) ? "text-terracotta" : "text-brown")}>
                     {item.label}
@@ -234,12 +234,12 @@ function MobileDrawer({ nav, pathname, onClose }: { nav: NavGroup[]; pathname: s
                 </AnimatePresence>
               </li>
             ))}
-            <li className="border-t border-brown/[0.05]">
+            <li className="border-t border-line">
               <Link href="/contact" className="block rounded-lg px-3 py-3 text-base font-medium text-brown">Contact</Link>
             </li>
           </ul>
         </nav>
-        <div className="border-t border-brown/[0.07] p-5">
+        <div className="border-t border-line p-5">
           <a href={`tel:${SITE.primaryTel}`} className="btn-primary w-full">
             <Phone className="size-4" aria-hidden /> Call {SITE.primaryDisplay}
           </a>

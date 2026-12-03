@@ -219,7 +219,7 @@ export function Checkout() {
           </motion.div>
         </AnimatePresence>
 
-        <div className="mt-10 flex items-center justify-between gap-3 border-t border-brown/[0.07] pt-6">
+        <div className="mt-10 flex items-center justify-between gap-3 border-t border-line pt-6">
           <button type="button" onClick={() => setStep((s) => Math.max(0, s - 1))} className={clsx("btn-ghost", step === 0 && "invisible")}>
             <ArrowLeft className="size-4" aria-hidden /> Back
           </button>
@@ -242,7 +242,7 @@ export function Checkout() {
             {item.maxQty && <div className="flex justify-between gap-4"><dt className="text-muted">Cards</dt><dd className="font-medium tabular-nums">{qty}</dd></div>}
             {billing.fullName && <div className="flex justify-between gap-4"><dt className="text-muted">Name</dt><dd className="truncate text-right font-medium">{billing.fullName}</dd></div>}
           </dl>
-          <p className="border-t border-brown/[0.07] p-6 text-xs leading-relaxed text-muted">
+          <p className="border-t border-line p-6 text-xs leading-relaxed text-muted">
             Note: If you have facing any difficulties on making payment call on our customer care number{" "}
             <a href={`tel:${SITE.primaryTel}`} className="font-medium text-terracotta">{SITE.primaryDisplay}</a>
           </p>

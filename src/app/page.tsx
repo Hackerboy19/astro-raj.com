@@ -3,10 +3,10 @@ import Link from "next/link";
 import { ArrowRight, Mail, MessageCircle, Phone } from "lucide-react";
 import { Hero } from "@/components/home/Hero";
 import { CardGrid } from "@/components/content/SectionRoutes";
-import { TestimonialMarquee } from "@/components/content/Testimonials";
+import { TestimonialCarousel } from "@/components/content/Testimonials";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Motion";
 import { Ornament } from "@/components/decor/Ornament";
-import { firstImage, pageByRoute, pagesIn, type Block } from "@/lib/content";
+import { firstImage, pageByRoute, pagesIn, testimonials, type Block } from "@/lib/content";
 import { SITE, whatsappLink } from "@/lib/site";
 
 const home = pageByRoute("/")!;
@@ -39,8 +39,9 @@ const founderPara = txt(about.blocks.find((b) => b.type === "p" && txt(b).starts
 export default function HomePage() {
   const services = pagesIn("services");
   const free = pagesIn("free");
-  const cricket = pagesIn("predictions").filter((p) => p.group === "Cricket Prediction");
-  const otherPred = pagesIn("predictions").filter((p) => p.group !== "Cricket Prediction");
+  // Promotional sections list ongoing prediction services only: past tournament pages are not
+  // presented as current, and betting-tip pages are not promoted (brief §7/§13).
+  const ongoing = pagesIn("predictions", { includeHidden: true }).filter((p) => !p.archive && !/betting/i.test(p.slug));
   const remedies = pagesIn("remedies");
 
   return (
@@ -137,17 +138,19 @@ export default function HomePage() {
 
       {/* Predictions & remedies */}
       <section className="container-x grid grid-cols-1 gap-6 py-24 lg:grid-cols-2" aria-label="Predictions and remedies">
-        <LinkPanel title="Prediction" href="/predictions" groups={[{ title: "Cricket Prediction", links: cricket }, { title: "More Predictions", links: otherPred }]} />
+        <LinkPanel title="Prediction" href="/predictions" groups={[{ title: "Prediction services", links: ongoing }]} />
         <LinkPanel title="Remedies" href="/remedies" groups={[{ title: "", links: remedies }]} />
       </section>
 
       {/* Testimonials */}
-      <section className="overflow-hidden py-20" aria-labelledby="feedback">
+      <section className="py-20" aria-labelledby="feedback">
         <Reveal className="container-x mb-10">
           <p className="eyebrow">Reviews</p>
           <h2 id="feedback" className="display mt-3 text-4xl sm:text-5xl">Customer Feedback</h2>
         </Reveal>
-        <TestimonialMarquee />
+        <div className="container-x">
+          <TestimonialCarousel items={testimonials} />
+        </div>
         <div className="container-x mt-8">
           <Link href="/reviews" className="text-sm font-semibold text-terracotta hover:underline">View all reviews →</Link>
         </div>

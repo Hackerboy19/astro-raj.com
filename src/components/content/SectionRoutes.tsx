@@ -53,7 +53,9 @@ export function sectionIndexMetadata(section: S): Metadata {
 export function SectionIndex({ section, groups }: { section: S; groups?: string[] }) {
   const meta = SECTION_META[section];
   const all = pagesIn(section, { includeHidden: true });
-  const sets = groups ? groups.map((g) => ({ title: g, pages: all.filter((p) => (p.group || "More") === g) })) : [{ title: "", pages: all }];
+  const sets = groups
+    ? groups.map((g) => ({ title: g, pages: all.filter((p) => (p.archive ? "Past tournaments (archive)" : p.group || "More") === g) }))
+    : [{ title: "", pages: all }];
   const crumbs = [{ name: "Home", path: "/" }, { name: meta.name, path: meta.path }];
   return (
     <>

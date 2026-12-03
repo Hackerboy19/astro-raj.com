@@ -26,22 +26,38 @@ export const NAV: NavGroup[] = [
   { label: "Payment", href: "/payment" },
 ];
 
-// Footer "Quick Links" as on astro-raj.com
+// Footer columns. "Quick Links" follows astro-raj.com; the rest expose every section of the site.
 export const FOOTER_QUICK: NavLink[] = [
   { label: "About us", href: "/about" },
+  { label: "Contact", href: "/contact" },
   { label: "Payment", href: "/payment" },
+  { label: "Shop", href: "/store" },
+  { label: "Reviews", href: "/reviews" },
   { label: "Disclaimer", href: "/disclaimer" },
   { label: "Privacy Policy", href: "/privacy-policy" },
-  { label: "Contact", href: "/contact" },
-  { label: "Reviews", href: "/reviews" },
 ];
 
 export const FOOTER_SERVICES: NavLink[] = [
-  { label: "Prashna Kundli", href: "/free-services/prashna-kundali" },
-  { label: "Cricket Prediction", href: "/predictions/cricket-prediction" },
-  { label: "Face Reading", href: "/services/face-reading" },
-  { label: "Love & Dating", href: "/services/love-dating-tips" },
-  { label: "Divorce Issues", href: "/remedies/divorce-problem-solution" },
+  { label: "All services", href: "/services" },
+  { label: "Indian Astrology Services", href: "/services/indian-astrology" },
+  { label: "Vastu Consultancy", href: "/services/vastu-consultancy" },
+  { label: "Career Astrology", href: "/services/career-astrology" },
+  { label: "Relationship Solutions", href: "/services/relationship-solutions" },
+  { label: "Health Problem Solutions", href: "/services/health-problem-solutions" },
   { label: "Online Match Making", href: "/services/match-making-astrology" },
-  { label: "Daily Horoscope", href: "/free-services/daily-horoscope" },
+  { label: "Face Reading", href: "/services/face-reading" },
+];
+
+export const FOOTER_FREE: NavLink[] = [
+  { label: "All free services", href: "/free-services" },
+  ...links("free"),
+];
+
+export const FOOTER_MORE: NavLink[] = [
+  { label: "All predictions", href: "/predictions" },
+  { label: "Cricket Prediction", href: "/predictions/cricket-prediction" },
+  { label: "Commodity Market Prediction", href: "/predictions/commodity-market" },
+  { label: "All remedies", href: "/remedies" },
+  { label: "Divorce Problem Solution", href: "/remedies/divorce-problem-solution" },
+  { label: "Marriage Problem Solutions", href: "/remedies/marriage-problem-solutions" },
 ];

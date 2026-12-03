@@ -33,24 +33,24 @@ const ROUTES = [
   ["tarot-card-readings.php", "free", "tarot-card-reading", "Tarot Card Reading"],
   ["daily-horoscope.php", "free", "daily-horoscope", "Daily Horoscope"],
   // Prediction menu
-  ["afghanistan-premier-league-t20-prediction.php", "predictions", "afghanistan-premier-league", "Afghanistan Premier League Prediction", { group: "Cricket Prediction" }],
-  ["icc-cricket-world-cup-2019-prediction.php", "predictions", "t20-world-cup", "T20 World Cup Prediction", { group: "Cricket Prediction" }],
-  ["natwest-t20-prediction.php", "predictions", "natwest-t20-blast", "NatWest T-20 Blast Prediction", { group: "Cricket Prediction" }],
-  ["cpl-t20-prediction.php", "predictions", "cpl-t20", "CPL T-20 Prediction", { group: "Cricket Prediction" }],
+  ["afghanistan-premier-league-t20-prediction.php", "predictions", "afghanistan-premier-league", "Afghanistan Premier League Prediction", { group: "Cricket Prediction" , archive: true }],
+  ["icc-cricket-world-cup-2019-prediction.php", "predictions", "t20-world-cup", "T20 World Cup Prediction", { group: "Cricket Prediction" , archive: true }],
+  ["natwest-t20-prediction.php", "predictions", "natwest-t20-blast", "NatWest T-20 Blast Prediction", { group: "Cricket Prediction" , archive: true }],
+  ["cpl-t20-prediction.php", "predictions", "cpl-t20", "CPL T-20 Prediction", { group: "Cricket Prediction" , archive: true }],
   ["ipl-t20-cricket-prediction-2017.php", "predictions", "ipl-t20", "IPL T20 Prediction", { group: "Cricket Prediction" }],
   ["ipl-toss-prediction-astrology.php", "predictions", "ipl-toss", "IPL Toss Predictions", { group: "Cricket Prediction" }],
-  ["tnpl-t20-prediction.php", "predictions", "tnpl-t20", "TNPL T20 Matches Prediction", { group: "Cricket Prediction" }],
-  ["kpl-t20-prediction.php", "predictions", "kpl-t20", "KPL T20 Matches Prediction", { group: "Cricket Prediction" }],
+  ["tnpl-t20-prediction.php", "predictions", "tnpl-t20", "TNPL T20 Matches Prediction", { group: "Cricket Prediction" , archive: true }],
+  ["kpl-t20-prediction.php", "predictions", "kpl-t20", "KPL T20 Matches Prediction", { group: "Cricket Prediction" , archive: true }],
   ["cricket-prediction.php", "predictions", "cricket-prediction", "Cricket Prediction", { group: "Cricket Prediction" }],
-  ["global-league-t20-prediction.php", "predictions", "global-t20", "Global League T20 Prediction", { group: "Cricket Prediction" }],
-  ["bangladesh-premier-league-prediction.php", "predictions", "bangladesh-premier-league", "Bangladesh Premier League Prediction", { group: "Cricket Prediction" }],
-  ["pakistan-super-league-prediction.php", "predictions", "pakistan-super-league", "Pakistan Super League Prediction", { group: "Cricket Prediction" }],
-  ["vitality-t20-blast-prediction.php", "predictions", "vitality-t20-blast", "Vitality T20 Blast Prediction", { group: "Cricket Prediction" }],
-  ["big-bash-t20-prediction.php", "predictions", "big-bash-t20", "Big Bash T20 Prediction", { group: "Cricket Prediction" }],
+  ["global-league-t20-prediction.php", "predictions", "global-t20", "Global League T20 Prediction", { group: "Cricket Prediction" , archive: true }],
+  ["bangladesh-premier-league-prediction.php", "predictions", "bangladesh-premier-league", "Bangladesh Premier League Prediction", { group: "Cricket Prediction" , archive: true }],
+  ["pakistan-super-league-prediction.php", "predictions", "pakistan-super-league", "Pakistan Super League Prediction", { group: "Cricket Prediction" , archive: true }],
+  ["vitality-t20-blast-prediction.php", "predictions", "vitality-t20-blast", "Vitality T20 Blast Prediction", { group: "Cricket Prediction" , archive: true }],
+  ["big-bash-t20-prediction.php", "predictions", "big-bash-t20", "Big Bash T20 Prediction", { group: "Cricket Prediction" , archive: true }],
   ["T-20-cricket-match-prediction.php", "predictions", "t20-cricket-match", "T20 Cricket Match Prediction", { group: "Cricket Prediction" }],
-  ["super-smash-t20-prediction.php", "predictions", "super-smash-t20", "Super Smash T20 Prediction", { group: "Cricket Prediction" }],
+  ["super-smash-t20-prediction.php", "predictions", "super-smash-t20", "Super Smash T20 Prediction", { group: "Cricket Prediction" , archive: true }],
   ["commodity-prediction.php", "predictions", "commodity-market", "Commodity Market Prediction", { group: "Market & Other" }],
-  ["fifa-world-cup-2018-predictions.php", "predictions", "fifa-world-cup-2018", "Fifa World Cup 2018 Predictions", { group: "Market & Other" }],
+  ["fifa-world-cup-2018-predictions.php", "predictions", "fifa-world-cup-2018", "Fifa World Cup 2018 Predictions", { group: "Market & Other" , archive: true }],
   ["cricket-betting-tips.php", "predictions", "cricket-betting-tips", "Cricket Betting Tips", { group: "Market & Other" }],
   ["ipl-tips.php", "predictions", "ipl-tips", "IPL Tips", { group: "Market & Other" }],
   // In sitemap, linked from within pages rather than the main menu
@@ -58,9 +58,9 @@ const ROUTES = [
   ["silver-prediction.php", "predictions", "silver", "Silver Predictions", { hidden: true }],
   ["crude-prediction.php", "predictions", "crude", "Crude Predictions", { hidden: true }],
   ["ipl-prediction.php", "predictions", "ipl-prediction", "IPL Prediction", { hidden: true }],
-  ["IPL-previous-match-prediction.php", "predictions", "ipl-previous-match", "IPL Previous Match Prediction", { hidden: true }],
-  ["IPL-current-match-prediction.php", "predictions", "ipl-current-match", "IPL Current Match Prediction", { hidden: true }],
-  ["KFC-T20-matches-prediction.php", "predictions", "kfc-t20", "KFC T20 Prediction", { hidden: true }],
+  ["IPL-previous-match-prediction.php", "predictions", "ipl-previous-match", "IPL Previous Match Prediction", { hidden: true , archive: true }],
+  ["IPL-current-match-prediction.php", "predictions", "ipl-current-match", "IPL Current Match Prediction", { hidden: true , archive: true }],
+  ["KFC-T20-matches-prediction.php", "predictions", "kfc-t20", "KFC T20 Prediction", { hidden: true , archive: true }],
   ["todays-match.php", "predictions", "todays-match", "Today's Match Prediction", { hidden: true }],
   ["preview-prediction.php", "predictions", "preview", "Today Match Prediction Preview", { hidden: true }],
   ["match-prediction.php", "predictions", "match-prediction", "Today Cricket Match Prediction", { hidden: true }],
@@ -100,12 +100,22 @@ const FIXES = [
   [/\bgetway\b/g, "gateway"],
   [/I'had\b/g, "I had"],
   [/\bolmost\b/g, "almost"],
+  [/ ([!?])/g, "$1"], // space before punctuation
 ];
 const fix = (t) => FIXES.reduce((s, [re, to]) => s.replace(re, to), t);
 
 // Shared blocks repeated across astro-raj.com pages
 const common = inv.common;
-const testimonials = common.slice(53, 76).filter((c) => c.startsWith("p|")).map((c) => fix(c.slice(2)));
+const rawTestimonials = [...new Set(common.slice(53, 76).filter((c) => c.startsWith("p|")).map((c) => fix(c.slice(2))))];
+
+// Brief §9/§13: financial-profit, guaranteed-win and loss-recovery claims must not be published as
+// endorsements without client/legal approval. Customer enquiries are not feedback. Both are kept here,
+// reported in docs/CONTENT-INVENTORY.md, and NOT rendered on the site.
+const FINANCIAL = /\b(loss|losses|profit|profits|earn|earning|money|fixing|bett?ing|jackpot|won)\b/i;
+const ENQUIRY = /\?|\b(please (call|share|tell)|i want|i need|kindly tell|do not increase|charges|prices?)\b/i;
+const classify = (t) => (FINANCIAL.test(t) ? "financial-or-betting claim" : ENQUIRY.test(t) ? "customer enquiry, not feedback" : null);
+const testimonials = rawTestimonials.filter((t) => !classify(t));
+const testimonialsWithheld = rawTestimonials.filter(classify).map((text) => ({ text, reason: classify(text) }));
 const predictionNotices = common.filter((c) => /^p\|(Warning :|Client confidentiality|Disclaimer : We provide)/.test(c)).map((c) => c.slice(2));
 
 
@@ -153,6 +163,8 @@ for (const [file, section, slug, label, opts = {}] of ROUTES) {
     label,
     group: opts.group || null,
     hidden: !!opts.hidden,
+    archive: !!opts.archive,
+    latestYear: Math.max(0, ...blocks.filter((b) => b.type !== "img").flatMap((b) => [...b.text.matchAll(/\b(20[0-2][0-9])\b/g)].map((m) => Number(m[1])))) || null,
     title: fix(src.title),
     description: fix(src.desc),
     h1,
@@ -165,9 +177,10 @@ const out = {
   sourceExtractedAt: inv.extractedAt,
   pages,
   testimonials,
+  testimonialsWithheld,
   predictionNotices,
   redirects: Object.entries(fileToRoute).map(([f, r]) => ({ source: `/${f}`, destination: r })),
   excluded,
 };
 fs.writeFileSync(path.join(root, "src/content/pages.json"), JSON.stringify(out, null, 1));
-console.log(`pages: ${pages.length}, testimonials: ${testimonials.length}, notices: ${predictionNotices.length}, excluded: ${excluded.length}`);
+console.log(`pages: ${pages.length}, testimonials: ${testimonials.length} (withheld ${testimonialsWithheld.length}), notices: ${predictionNotices.length}, excluded: ${excluded.length}`);
