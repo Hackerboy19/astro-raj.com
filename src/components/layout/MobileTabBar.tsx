@@ -27,8 +27,9 @@ export function MobileTabBar() {
     <nav
       aria-label="Quick navigation"
       data-track-location="mobile_bar"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-warm/95 backdrop-blur-md shadow-[0_-6px_24px_-12px_rgb(56_41_31/0.3)] md:hidden"
-      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+      className="tabbar fixed z-[45] border-t border-line bg-warm/95 backdrop-blur-md shadow-[0_-6px_24px_-12px_rgb(56_41_31/0.3)]"
+      // Plain left/right/bottom so older Android browser engines position it correctly.
+      style={{ left: 0, right: 0, bottom: 0, paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       <ul className="flex items-stretch">
         <li className="flex flex-1">

@@ -79,7 +79,7 @@ export function Footer() {
       </Reveal>
 
       <div className="border-t border-line">
-        <div className="container-x flex flex-col gap-2 py-6 pb-[calc(1.5rem+68px+env(safe-area-inset-bottom))] text-[0.82rem] text-muted sm:flex-row sm:items-center sm:justify-between md:pb-6">
+        <div className="container-x flex flex-col gap-2 py-6 pb-[calc(1.5rem+68px+env(safe-area-inset-bottom))] text-[0.82rem] text-muted sm:flex-row sm:items-center sm:justify-between tabbar-pad">
           <p>© {new Date().getFullYear()}, All rights reserved by: {SITE.copyright}</p>
           <p className="flex gap-5">
             <Link href="/disclaimer" className="transition-colors hover:text-terracotta">Disclaimer</Link>
