@@ -1,16 +1,30 @@
 import type { Metadata } from "next";
 import type { SourcePage } from "./content";
-import { firstImage } from "./content";
+import { allPages, excerpt, firstImage } from "./content";
 import { SITE } from "./site";
 
-/** Metadata built only from the source page's own <title> and meta description. */
+// A few astro-raj.com pages reuse another page's <title>/description (e.g. interior-designer.php copies the
+// Vastu page). The first page keeps the source text; later copies get a title from their own heading and a
+// description from their own first paragraph, so every URL has unique metadata without inventing copy.
+const firstWithTitle = new Map<string, string>();
+const firstWithDesc = new Map<string, string>();
+for (const p of allPages) {
+  if (p.title && !firstWithTitle.has(p.title)) firstWithTitle.set(p.title, p.route);
+  if (p.description && !firstWithDesc.has(p.description)) firstWithDesc.set(p.description, p.route);
+}
+
+/** Metadata built only from the source page's own <title>, meta description, heading and text. */
 export function pageMetadata(p: SourcePage): Metadata {
   const img = firstImage(p);
+  const title = firstWithTitle.get(p.title) === p.route ? p.title : `${p.h1 || p.label} | ${SITE.name}`;
+  const own = p.description && firstWithDesc.get(p.description) === p.route ? p.description : "";
+  // Pages without their own description fall back to their first paragraph, then to verified site facts.
+  const description = own || excerpt(p, 155) || `${p.h1 || p.label} — ${SITE.name}, ${SITE.tagline} in ${SITE.india.city}.`;
   return {
-    title: { absolute: p.title },
-    description: p.description || undefined,
+    title: { absolute: title },
+    description,
     alternates: { canonical: p.route },
-    openGraph: { title: p.title, description: p.description || undefined, url: p.route, images: img ? [img.src] : undefined },
+    openGraph: { title, description, url: p.route, images: img ? [img.src] : undefined },
   };
 }
 
@@ -46,5 +60,18 @@ export function breadcrumbSchema(items: { name: string; path: string }[]) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: `${SITE.url}${it.path}` })),
+  };
+}
+
+/** Service offered by Astro Raj — name and description taken from the service page itself. No prices or ratings. */
+export function serviceSchema(p: SourcePage) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: p.label,
+    ...(p.description ? { description: p.description } : {}),
+    url: `${SITE.url}${p.route}`,
+    areaServed: "IN",
+    provider: { "@type": "ProfessionalService", name: SITE.name, url: SITE.url, telephone: SITE.primaryDisplay },
   };
 }

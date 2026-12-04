@@ -1,14 +1,33 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import { ArrowLeft, ArrowRight, Building2, Check, CreditCard, Info, Loader2, Minus, Phone, Plus } from "lucide-react";
 import clsx from "clsx";
 import { BANK_ACCOUNTS, PAYTM_DETAILS, PAY_ITEMS, type PayItem } from "@/lib/payments/catalog";
 import type { BillingDetails } from "@/lib/payments/types";
 import { SITE } from "@/lib/site";
+import { track } from "@/lib/analytics/client";
 
-const STEPS = ["Choose", "Billing details", "Payment"] as const;
+declare global {
+  interface Window {
+    Razorpay?: new (opts: Record<string, unknown>) => { open: () => void; on: (e: string, cb: () => void) => void };
+  }
+}
+
+function loadScript(src: string) {
+  return new Promise<boolean>((resolve) => {
+    if (document.querySelector(`script[src="${src}"]`)) return resolve(true);
+    const el = document.createElement("script");
+    el.src = src;
+    el.onload = () => resolve(true);
+    el.onerror = () => resolve(false);
+    document.body.appendChild(el);
+  });
+}
+
+const STEPS = ["Choose", "Your details", "Review & pay"] as const;
 const FIELDS: { key: keyof BillingDetails; label: string; type?: string; auto: string; wide?: boolean }[] = [
   { key: "fullName", label: "Full Name", auto: "name", wide: true },
   { key: "address", label: "Address", auto: "street-address", wide: true },
@@ -38,9 +57,14 @@ function AnimatedPrice({ value }: { value: number }) {
 }
 
 export function Checkout() {
+  const params = useSearchParams();
+  const initialItem = PAY_ITEMS.find((i) => i.id === params.get("item")) ?? PAY_ITEMS[0];
+  const initialQty = Math.max(1, Math.min(initialItem.maxQty ?? 1, Number(params.get("qty")) || 1));
+  const ref = params.get("ref");
+  const enquiryId = ref && /^AR-[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(ref) ? ref : undefined;
   const [step, setStep] = useState(0);
-  const [item, setItem] = useState<PayItem>(PAY_ITEMS[0]);
-  const [qty, setQty] = useState(1);
+  const [item, setItem] = useState<PayItem>(initialItem);
+  const [qty, setQty] = useState(initialQty);
   const [custom, setCustom] = useState("");
   const [billing, setBilling] = useState<BillingDetails>({ fullName: "", address: "", city: "", zip: "", country: "India", state: "", mobile: "", email: "" });
   const [errors, setErrors] = useState<Partial<Record<keyof BillingDetails | "amount", string>>>({});
@@ -64,13 +88,34 @@ export function Checkout() {
   const next = () => validateStep(step) && setStep((s) => Math.min(2, s + 1));
 
   async function payOnline() {
+    if (submit.state === "loading") return;
     setSubmit({ state: "loading" });
+    track("begin_checkout", { value: total, currency: "INR", service: item.label });
     try {
-      const res = await fetch("/api/orders", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ itemId: item.id, qty, amount: Number(custom), billing }) });
+      const res = await fetch("/api/orders", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ itemId: item.id, qty, amount: Number(custom), billing, enquiryId }) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.message || "Payment could not be started.");
-      if (data.kind === "redirect" && data.url) window.location.assign(data.url);
-      else throw new Error("Payment could not be started.");
+      if (data.kind === "redirect" && data.url) {
+        window.location.assign(data.url);
+        return;
+      }
+      if (data.kind === "client" && data.provider === "razorpay") {
+        const ok = await loadScript("https://checkout.razorpay.com/v1/checkout.js");
+        if (!ok || !window.Razorpay) throw new Error("The payment window could not be opened.");
+        const rzp = new window.Razorpay({
+          ...data.payload,
+          // The browser only forwards the signature; the server verifies it before anything is marked paid.
+          handler: async (resp: Record<string, string>) => {
+            await fetch("/api/payments/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(resp) }).catch(() => null);
+            window.location.assign(data.statusUrl);
+          },
+          modal: { ondismiss: () => setSubmit({ state: "idle" }) },
+        });
+        rzp.on("payment.failed", () => window.location.assign(data.statusUrl));
+        rzp.open();
+        return;
+      }
+      throw new Error("Payment could not be started.");
     } catch (err) {
       setSubmit({ state: "error", message: err instanceof Error ? err.message : "Payment could not be started." });
     }
@@ -173,7 +218,25 @@ export function Checkout() {
 
             {step === 2 && (
               <div>
-                <h2 className="display text-2xl">How would you like to pay?</h2>
+                <h2 className="display text-2xl">Review your payment</h2>
+                <dl className="mt-5 divide-y divide-line rounded-2xl border border-brown/10 bg-warm text-sm" data-review>
+                  {[
+                    ["Paying for", `${item.label}${item.maxQty ? ` × ${qty}` : ""}`],
+                    ["Amount", inr(total)],
+                    ["Name", billing.fullName],
+                    ["Mobile", billing.mobile],
+                    ["Email", billing.email],
+                    ["Address", [billing.address, billing.city, billing.state, billing.zip, billing.country].filter(Boolean).join(", ")],
+                    ...(enquiryId ? [["Enquiry ID", enquiryId]] : []),
+                  ].map(([k, v]) => (
+                    <div key={k} className="grid grid-cols-[120px_1fr] gap-3 px-4 py-2.5">
+                      <dt className="text-muted">{k}</dt>
+                      <dd className="break-words text-brown">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <button type="button" onClick={() => setStep(1)} className="mt-2 text-xs text-terracotta underline underline-offset-2">Edit details</button>
+                <h3 className="mt-8 font-display text-xl text-brown">How would you like to pay?</h3>
                 <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {([
                     { id: "online", label: "Online payment", icon: CreditCard, note: "Payment gateway" },

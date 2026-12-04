@@ -5,7 +5,6 @@ import { NextResponse } from "next/server";
 // Without it, the API answers 503 honestly instead of pretending the request was saved.
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const PHONE = /^[+0-9][0-9\s-]{7,15}$/;
 
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
@@ -19,7 +18,8 @@ export async function POST(req: Request) {
   if (kind === "newsletter") {
     if (typeof body.email !== "string" || !EMAIL.test(body.email.trim())) return NextResponse.json({ message: "Please enter a valid email address." }, { status: 422 });
   } else if (kind === "callback") {
-    if (typeof body.phone !== "string" || !PHONE.test(body.phone.trim())) return NextResponse.json({ message: "Please enter a valid phone number." }, { status: 422 });
+    // Callback requests are stored as leads by /api/enquiries so every request reaches the admin dashboard.
+    return NextResponse.json({ message: "Please use the callback form." }, { status: 410 });
   } else {
     return NextResponse.json({ message: "Unknown form." }, { status: 400 });
   }
@@ -29,7 +29,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ message: "Online submissions are not connected yet." }, { status: 503 });
   }
 
-  const payload = kind === "newsletter" ? { kind, email: String(body.email).trim() } : { kind, phone: String(body.phone).trim() };
+  const payload = { kind, email: String(body.email).trim() };
   try {
     const res = await fetch(hook, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...payload, receivedAt: new Date().toISOString() }) });
     if (!res.ok) throw new Error(String(res.status));
@@ -37,5 +37,5 @@ export async function POST(req: Request) {
     return NextResponse.json({ message: "We couldn't send your request right now." }, { status: 502 });
   }
 
-  return NextResponse.json({ message: kind === "newsletter" ? "Thank you for subscribing." : "Thank you — we will call you." });
+  return NextResponse.json({ message: "Thank you for subscribing." });
 }

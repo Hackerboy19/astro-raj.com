@@ -80,12 +80,12 @@ export function Hero({ words }: { words: string[] }) {
           </motion.p>
           <motion.div data-motion className="mt-8 flex flex-wrap gap-3" {...fade(0.5)}>
             <Link href="/request-consultation" className="btn-primary group">
-              Request an On-Call Consultation
+              Request On-Call Consultation
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
             </Link>
-            <Link href="/services" className="btn-ghost">Explore Our Services</Link>
+            <Link href="/services" className="btn-ghost">Explore Services</Link>
           </motion.div>
-          <motion.div data-motion className="mt-4 flex flex-wrap gap-x-6 gap-y-2" {...fade(0.6)}>
+          <motion.div data-motion data-track-location="hero" className="mt-4 flex flex-wrap gap-x-6 gap-y-2" {...fade(0.6)}>
             <a href={`tel:${SITE.primaryTel}`} className="inline-flex items-center gap-2 py-1 text-sm font-medium text-brown transition-colors hover:text-terracotta">
               <Phone className="size-4 text-terracotta" aria-hidden /> Call Now · {SITE.primaryDisplay}
             </a>

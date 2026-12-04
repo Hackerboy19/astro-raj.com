@@ -14,6 +14,8 @@ import { SITE } from "@/lib/site";
 import { pageByRoute } from "@/lib/content";
 import { JsonLd, organizationSchema } from "@/lib/seo";
 import { NAV } from "@/lib/nav";
+import { enquirableServices } from "@/lib/forms/services";
+import { Analytics } from "@/components/analytics/Analytics";
 
 const home = pageByRoute("/")!;
 
@@ -43,9 +45,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             {children}
           </main>
           <Footer />
-          <FloatingContact />
+          <FloatingContact services={enquirableServices()} />
           <MobileTabBar />
         </MobileNavProvider>
+        <Analytics />
         <JsonLd data={organizationSchema()} />
       </body>
     </html>

@@ -3,13 +3,14 @@ import Link from "next/link";
 import { Archive, Clock3, Mail, MessageCircle, Phone, ShieldAlert, Stethoscope } from "lucide-react";
 import { BlockRenderer } from "./BlockRenderer";
 import { PageHero, type Crumb } from "./PageHero";
-import { LeadForm } from "@/components/forms/LeadForm";
 import { EnquiryForm } from "@/components/enquiry/EnquiryForm";
 import { Reveal } from "@/components/motion/Motion";
 import type { SourcePage } from "@/lib/content";
 import { predictionNotices } from "@/lib/content";
 import { SITE, whatsappLink } from "@/lib/site";
-import { JsonLd, breadcrumbSchema } from "@/lib/seo";
+import { enquirableServices } from "@/lib/forms/services";
+import { PRASHNA, TAROT } from "@/lib/forms/options";
+import { JsonLd, breadcrumbSchema, serviceSchema } from "@/lib/seo";
 
 /** Brief §8/§13: remedy and health pages must not read as medical treatment. */
 const HEALTH_SLUGS = /health-problem-solutions|back-pain|blood-pressure|pregnancy|constipation|improper-sleep|mental-relaxation|psychology|stress|sex-problem/;
@@ -64,28 +65,34 @@ export function ContentPage({ page, crumbs, related, portrait }: { page: SourceP
         </article>
 
         <aside className="lg:sticky lg:top-[calc(var(--header-h)+24px)] lg:self-start">
-          <Reveal className="card overflow-hidden">
+          <Reveal className="card overflow-hidden" data-track-location="page_sidebar" data-service={page.label}>
             <div className="bg-brown px-6 py-5 text-warm">
               <p className="font-display text-[1.7rem] leading-tight">Book your appointment</p>
               <p className="mt-1.5 text-sm text-warm/70">Astro Raj answers on the phone and on WhatsApp.</p>
             </div>
             <div className="space-y-2 p-4">
               <ContactRow href={`tel:${SITE.primaryTel}`} icon={<Phone className="size-4" />} label="Call" value={SITE.primaryDisplay} />
-              <ContactRow href={whatsappLink()} external icon={<MessageCircle className="size-4" />} label="WhatsApp" value={SITE.primaryDisplay} />
+              <ContactRow href={whatsappLink(`Hello Astro Raj, I would like to enquire about ${page.label}.`)} external icon={<MessageCircle className="size-4" />} label="WhatsApp" value={SITE.primaryDisplay} />
               <ContactRow href={`mailto:${SITE.email}`} icon={<Mail className="size-4" />} label="Mail" value={SITE.email} />
             </div>
-            {enquirable ? (
-              <div className="border-t border-line p-5">
+            {page.section === "free" ? (
+              <div id="enquire" className="scroll-mt-28 border-t border-line p-5">
+                <FreeServiceForm label={page.label} />
+              </div>
+            ) : enquirable ? (
+              <div id="enquire" className="scroll-mt-28 border-t border-line p-5">
                 <p className="text-sm font-semibold text-brown">Book / Enquire</p>
                 <p className="mt-1 text-xs leading-relaxed text-muted">Send your details and Astro Raj will call you back.</p>
                 <div className="mt-4">
-                  <EnquiryForm service={page.label} compact submitLabel="Send enquiry" concernLabel="Your enquiry" />
+                  <EnquiryForm kind="service" service={page.label} compact submitLabel="Send enquiry" concernLabel="Your enquiry" formName="service_page" />
                 </div>
               </div>
             ) : (
-              <div className="border-t border-line p-5">
+              <div id="enquire" className="scroll-mt-28 border-t border-line p-5">
                 <p className="text-sm font-semibold text-brown">Submit Your Phone No. and We will Call You</p>
-                <LeadForm kind="callback" className="mt-3" />
+                <div className="mt-3">
+                  <EnquiryForm kind="callback" compact idPrefix="cb" serviceOptions={enquirableServices()} concernLabel="What would you like guidance on?" concernRequired={false} withMessage={false} submitLabel="Request a call back" formName="prediction_callback" />
+                </div>
               </div>
             )}
           </Reveal>
@@ -108,6 +115,7 @@ export function ContentPage({ page, crumbs, related, portrait }: { page: SourceP
         </aside>
       </div>
       <JsonLd data={breadcrumbSchema(crumbs)} />
+      {(page.section === "services" || page.section === "free") && <JsonLd data={serviceSchema(page)} />}
     </>
   );
 }
@@ -139,5 +147,43 @@ export function PendingContent({ note }: { note?: string }) {
         <Phone className="size-4" aria-hidden /> {SITE.primaryDisplay}
       </a>
     </div>
+  );
+}
+
+/**
+ * Free-service request forms. Fields follow astro-raj.com: Prashna Kundali asks "Question related to ?"
+ * and replies by email; tarot is charged per card; Daily Horoscope is prepared on your zodiac sign.
+ */
+function FreeServiceForm({ label }: { label: string }) {
+  if (label === PRASHNA) {
+    return (
+      <>
+        <p className="text-sm font-semibold text-brown">Ask your free question</p>
+        <p className="mt-1 text-xs leading-relaxed text-muted">One free question a day. The reply is sent to your email address.</p>
+        <div className="mt-4">
+          <EnquiryForm kind="free_service" service={label} extra="prashna" email="required" compact concernLabel="Your question" withMessage={false} submitLabel="Send my question" formName="prashna_kundli" />
+        </div>
+      </>
+    );
+  }
+  if (label === TAROT) {
+    return (
+      <>
+        <p className="text-sm font-semibold text-brown">Request a tarot reading</p>
+        <p className="mt-1 text-xs leading-relaxed text-muted">astro-raj.com lists this reading at INR 500 per card. Astro Raj will confirm before any payment.</p>
+        <div className="mt-4">
+          <EnquiryForm kind="free_service" service={label} extra="tarot" email="required" compact concernLabel="Your question" withMessage={false} submitLabel="Send my request" formName="tarot" />
+        </div>
+      </>
+    );
+  }
+  return (
+    <>
+      <p className="text-sm font-semibold text-brown">Request your {label.toLowerCase()}</p>
+      <p className="mt-1 text-xs leading-relaxed text-muted">Prepared on your zodiac sign and sent to your email address.</p>
+      <div className="mt-4">
+        <EnquiryForm kind="free_service" service={label} email="required" compact concernLabel="Your zodiac sign and question" withMessage={false} submitLabel="Send my request" formName="daily_horoscope" />
+      </div>
+    </>
   );
 }

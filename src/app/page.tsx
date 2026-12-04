@@ -6,9 +6,10 @@ import { TestimonialCarousel } from "@/components/content/Testimonials";
 import { EnquiryForm } from "@/components/enquiry/EnquiryForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Motion";
 import { Ornament } from "@/components/decor/Ornament";
-import { STEPS } from "@/app/request-consultation/page";
+import { STEPS } from "@/lib/forms/steps";
 import { excerpt, firstImage, pageByRoute, testimonials, type Block } from "@/lib/content";
 import { SITE, whatsappLink } from "@/lib/site";
+import { enquirableServices } from "@/lib/forms/services";
 
 const home = pageByRoute("/")!;
 const txt = (b: Block) => ("text" in b ? b.text : "");
@@ -45,7 +46,7 @@ export default function HomePage() {
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/request-consultation" className="btn-primary group">
-                Request an On-Call Consultation
+                Request On-Call Consultation
                 <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
               </Link>
               <a href={`tel:${SITE.primaryTel}`} className="btn-ghost">
@@ -83,8 +84,8 @@ export default function HomePage() {
           {featured.map((p) => {
             const img = firstImage(p);
             return (
-              <StaggerItem as="li" key={p.route}>
-                <Link href={p.route} className="card group flex h-full flex-col p-3 transition-[border-color,box-shadow] duration-300 hover:border-gold/55 hover:shadow-lift">
+              <StaggerItem as="li" key={p.route} className="card group relative flex h-full flex-col p-3 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-gold/55 hover:shadow-lift">
+                <Link href={p.route} className="flex flex-1 flex-col" aria-label={`${p.label} — explore`}>
                   <span className="relative block aspect-[16/10] overflow-hidden rounded-[2px] bg-sand">
                     {img && (
                       <Image
@@ -99,12 +100,15 @@ export default function HomePage() {
                   <span className="flex flex-1 flex-col px-3 pb-2 pt-5">
                     <h3 className="display text-[1.35rem] leading-snug transition-colors group-hover:text-terracotta">{p.label}</h3>
                     <p className="mt-2 line-clamp-2 text-[0.9rem] leading-relaxed text-muted">{excerpt(p, 95)}</p>
-                    <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-terracotta">
-                      Book / Enquire
-                      <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
-                    </span>
                   </span>
                 </Link>
+                <span className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 px-3 pb-2 pt-5 text-sm font-semibold">
+                  <Link href={p.route} className="group/x inline-flex items-center gap-1.5 text-brown hover:text-terracotta">
+                    Explore Services
+                    <ArrowRight className="size-4 transition-transform duration-300 group-hover/x:translate-x-1" aria-hidden />
+                  </Link>
+                  <Link href={`${p.route}#enquire`} className="text-terracotta underline-offset-4 hover:underline">Enquire Now</Link>
+                </span>
               </StaggerItem>
             );
           })}
@@ -161,7 +165,7 @@ export default function HomePage() {
       </section>
 
       {/* 6 — Final contact */}
-      <section className="container-x pb-10" aria-labelledby="cta">
+      <section id="callback" className="container-x scroll-mt-28 pb-10" aria-labelledby="cta" data-track-location="home_callback">
         <Reveal className="card grid grid-cols-1 gap-10 overflow-hidden p-7 sm:p-12 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
           <div>
             <h2 id="cta" className="display text-[2.4rem] leading-tight sm:text-[2.9rem]">Request a call back</h2>
@@ -181,7 +185,7 @@ export default function HomePage() {
             </p>
           </div>
           <div className="lg:border-l lg:border-line lg:pl-14">
-            <EnquiryForm compact submitLabel="Request a call back" concernLabel="What would you like guidance on?" />
+            <EnquiryForm kind="callback" compact idPrefix="cb" serviceOptions={enquirableServices()} concernLabel="What would you like guidance on?" concernRequired={false} withMessage={false} submitLabel="Request a call back" formName="home_callback" />
           </div>
         </Reveal>
       </section>

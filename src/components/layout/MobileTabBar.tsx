@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarPlus, Home, LayoutGrid, Mail, Phone } from "lucide-react";
+import { CalendarPlus, Home, LayoutGrid, MessageCircle, Phone } from "lucide-react";
 import clsx from "clsx";
-import { SITE } from "@/lib/site";
+import { SITE, whatsappLink } from "@/lib/site";
 import { useMobileNav } from "./MobileNavContext";
 
 /**
@@ -18,7 +18,6 @@ export function MobileTabBar() {
 
   const isHome = pathname === "/";
   const isRequest = pathname === "/request-consultation";
-  const isContact = pathname === "/contact";
 
   const tab = "flex min-h-[56px] flex-1 flex-col items-center justify-center gap-1 px-1 pt-1.5 text-[0.68rem] font-medium transition-colors";
   const on = "text-terracotta";
@@ -27,6 +26,7 @@ export function MobileTabBar() {
   return (
     <nav
       aria-label="Quick navigation"
+      data-track-location="mobile_bar"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-warm/95 backdrop-blur-md shadow-[0_-6px_24px_-12px_rgb(56_41_31/0.3)] md:hidden"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
@@ -50,13 +50,13 @@ export function MobileTabBar() {
           </button>
         </li>
         <li className="flex flex-1">
-          <Link href="/contact" aria-current={isContact ? "page" : undefined} className={clsx(tab, isContact ? on : off)}>
-            <Mail className="size-[22px]" aria-hidden />
-            Contact
-          </Link>
+          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={clsx(tab, "text-olive hover:text-brown")}>
+            <MessageCircle className="size-[22px]" aria-hidden />
+            WhatsApp
+          </a>
         </li>
         <li className="flex flex-1">
-          <a href={`tel:${SITE.primaryTel}`} className={clsx(tab, off)}>
+          <a href={`tel:${SITE.primaryTel}`} className={clsx(tab, "text-terracotta hover:text-brown")}>
             <Phone className="size-[22px]" aria-hidden />
             Call Us
           </a>

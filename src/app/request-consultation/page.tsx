@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { CalendarClock, MessageCircle, Phone, PhoneCall, ShieldCheck } from "lucide-react";
+import { MessageCircle, Phone } from "lucide-react";
+import { STEPS } from "@/lib/forms/steps";
 import { PageHero } from "@/components/content/PageHero";
 import { EnquiryForm } from "@/components/enquiry/EnquiryForm";
 import { Reveal } from "@/components/motion/Motion";
 import { JsonLd, breadcrumbSchema } from "@/lib/seo";
 import { SITE, whatsappLink } from "@/lib/site";
+import { enquirableServices } from "@/lib/forms/services";
 
 export const metadata: Metadata = {
   title: "Request an On-Call Consultation",
@@ -17,13 +19,7 @@ const crumbs = [
   { name: "Request a Consultation", path: "/request-consultation" },
 ];
 
-export const STEPS = [
-  { icon: PhoneCall, title: "Request a consultation", text: "Send your details through the form, or call us directly." },
-  { icon: MessageCircle, title: "Share your concern", text: "Tell Astro Raj what you would like guidance on." },
-  { icon: CalendarClock, title: "Select a preferred time", text: "Suggest a date and time that suit you." },
-  { icon: ShieldCheck, title: "Receive availability confirmation", text: "Astro Raj contacts you to confirm whether that time is available." },
-  { icon: Phone, title: "Connect by phone", text: "Once confirmed, your consultation takes place on the call." },
-];
+
 
 export default function RequestConsultationPage() {
   return (
@@ -35,7 +31,7 @@ export default function RequestConsultationPage() {
       />
       <div className="container-x grid grid-cols-1 gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-16">
         <Reveal>
-          <EnquiryForm withSchedule submitLabel="Request a Consultation" />
+          <EnquiryForm kind="consultation" withSchedule email="optional" serviceOptions={enquirableServices()} serviceLabel="Consultation type" submitLabel="Request a Consultation" formName="consultation_page" />
         </Reveal>
 
         <aside className="lg:sticky lg:top-[calc(var(--header-h)+24px)] lg:self-start">

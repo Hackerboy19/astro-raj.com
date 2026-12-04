@@ -244,9 +244,9 @@ with sync_playwright() as p:
 
     def ctaarrow():
         d.goto(BASE + "/", wait_until="load"); d.wait_for_timeout(1200)
-        read = "() => { const a = [...document.querySelectorAll('main a')].find(x => x.textContent.trim().startsWith('Request an On-Call Consultation')); return getComputedStyle(a.querySelector('svg')).translate; }"
+        read = "() => { const a = [...document.querySelectorAll('main a')].find(x => x.textContent.trim().startsWith('Request On-Call Consultation')); return getComputedStyle(a.querySelector('svg')).translate; }"
         a = d.evaluate(read)
-        btn = d.get_by_role("link", name="Request an On-Call Consultation").first
+        btn = d.get_by_role("link", name="Request On-Call Consultation").first
         bx = btn.bounding_box(); d.mouse.move(bx["x"] + bx["width"] / 2, bx["y"] + bx["height"] / 2); d.wait_for_timeout(700)
         bb = d.evaluate(read)
         assert a != bb and bb not in ("none", ""), (a, bb)

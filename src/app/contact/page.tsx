@@ -1,6 +1,7 @@
 import { Mail, MapPin, MessageCircle, Phone, Printer } from "lucide-react";
 import { PageHero } from "@/components/content/PageHero";
-import { LeadForm } from "@/components/forms/LeadForm";
+import { EnquiryForm } from "@/components/enquiry/EnquiryForm";
+import { enquirableServices } from "@/lib/forms/services";
 import { Reveal } from "@/components/motion/Motion";
 import { pageByRoute } from "@/lib/content";
 import { pageMetadata, JsonLd, breadcrumbSchema } from "@/lib/seo";
@@ -76,8 +77,10 @@ export default function ContactPage() {
             />
           </Reveal>
           <Reveal delay={0.1} className="card flex flex-col justify-center p-7 sm:p-9">
-            <h2 className="display text-2xl">Submit Your Phone No. and We will Call You</h2>
-            <LeadForm kind="callback" className="mt-5" />
+            <h2 id="callback" className="display text-2xl">Submit Your Phone No. and We will Call You</h2>
+            <div className="mt-5">
+              <EnquiryForm kind="callback" compact idPrefix="cb" serviceOptions={enquirableServices()} concernLabel="What would you like guidance on?" concernRequired={false} withMessage={false} submitLabel="Request a call back" formName="contact_callback" />
+            </div>
           </Reveal>
         </div>
       </div>

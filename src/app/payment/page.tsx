@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { PageHero } from "@/components/content/PageHero";
 import { Checkout } from "@/components/checkout/Checkout";
 import { pageByRoute } from "@/lib/content";
@@ -15,7 +16,9 @@ export default function PaymentPage() {
     <>
       <PageHero title="Payment" crumbs={crumbs} intro="We accept NEFT, direct bank transfer, payment gateway and Paytm." />
       <div className="container-x py-14">
-        <Checkout />
+        <Suspense>
+          <Checkout />
+        </Suspense>
       </div>
       <JsonLd data={breadcrumbSchema(crumbs)} />
     </>

@@ -1,3 +1,5 @@
+> Updated 4 Dec 2026: lead capture, CRM, payments and analytics were extended — see `docs/GROWTH-REPORT.md`, which supersedes the admin and storage sections below.
+
 # On-call consultation and lead management
 
 ## Homepage
