@@ -68,9 +68,16 @@ transcript. Until it is set, the screen says so plainly instead of letting anyon
 
 ## Administrator notification
 
-Each saved enquiry is POSTed to `LEADS_WEBHOOK_URL` when set (CRM, Zapier, email service). A failed
-notification never reports failure to the customer, because the enquiry was already saved. Email
-notification needs a provider to be chosen — currently outstanding.
+Every saved enquiry notifies the administrator through either or both channels:
+
+- **Email** via Resend when `RESEND_API_KEY` and `LEADS_NOTIFY_EMAIL` are set: subject
+  `New enquiry AR-XXXX-XXXX — <service>`, with ID, type, service, name, mobile, concern, preferred date and
+  time, message, submission time and a link to Admin → Leads. All values are HTML-escaped.
+- **Webhook**: the full lead JSON is POSTed to `LEADS_WEBHOOK_URL` (CRM, Zapier).
+
+A failed notification never reports failure to the customer, because the enquiry was already saved.
+Verified on 4 Dec 2026 against a local mock of the Resend API: one email per enquiry, correct recipient,
+bearer key server-side only.
 
 ## Test results
 
@@ -90,5 +97,5 @@ six viewports with no horizontal overflow, CLS 0.
 ## Outstanding
 
 - `ADMIN_PASSWORD` to be set by the client.
-- Email notification provider not chosen; webhook delivery is ready.
+- Resend API key and the notification address to be added in Vercel; the code is ready.
 - Shop catalogue, bank details and payment gateway remain outstanding from earlier briefs.

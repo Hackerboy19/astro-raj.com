@@ -49,8 +49,8 @@ with sync_playwright() as p:
     c("Header button and Categories tab share one state", header_sync)
 
     def active():
-        m.goto(B+"/about",wait_until="load"); m.wait_for_timeout(900)
-        about=m.locator("nav[aria-label='Quick navigation'] a[href='/about']")
+        m.goto(B+"/request-consultation",wait_until="load"); m.wait_for_timeout(900)
+        about=m.locator("nav[aria-label='Quick navigation'] a[href='/request-consultation']")
         assert about.get_attribute("aria-current")=="page"
         assert "text-terracotta" in about.get_attribute("class")
         home=m.locator("nav[aria-label='Quick navigation'] a[href='/']")
@@ -60,7 +60,7 @@ with sync_playwright() as p:
     def links():
         m.goto(B+"/",wait_until="load"); m.wait_for_timeout(800)
         hrefs=m.eval_on_selector_all("nav[aria-label='Quick navigation'] a","e=>e.map(x=>x.getAttribute('href'))")
-        assert hrefs==["/","/about","/contact","tel:+919772013999"], hrefs
+        assert hrefs==["/","/request-consultation","/contact","tel:+919772013999"], hrefs
         for h in [x for x in hrefs if x.startswith("/")]:
             assert m.request.get(B+h).status==200, h
     c("Tab destinations are correct and resolve", links)

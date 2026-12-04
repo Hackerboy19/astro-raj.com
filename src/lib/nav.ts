@@ -10,7 +10,7 @@ const predictions = pagesIn("predictions");
 
 // Menu labels follow the astro-raj.com main menu.
 export const NAV: NavGroup[] = [
-  { label: "About us", href: "/about" },
+  { label: "About", href: "/about" },
   { label: "Services", href: "/services", columns: [{ links: links("services") }] },
   { label: "Free Services", href: "/free-services", columns: [{ links: links("free") }] },
   {

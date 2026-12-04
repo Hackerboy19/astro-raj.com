@@ -97,7 +97,18 @@ export function Header({ nav }: { nav: NavGroup[] }) {
         </Link>
 
         <nav aria-label="Main" className="hidden xl:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-0.5 2xl:gap-1">
+            <li className="flex items-center">
+              <Link
+                href="/"
+                className={clsx("relative whitespace-nowrap px-2.5 py-2 text-[0.88rem] font-medium transition-colors 2xl:px-3", pathname === "/" ? "text-terracotta" : "text-brown hover:text-terracotta")}
+              >
+                Home
+                {pathname === "/" && (
+                  <motion.span layoutId="nav-active" className="absolute inset-x-3 -bottom-0.5 h-px bg-terracotta" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
+                )}
+              </Link>
+            </li>
             {nav.map((item) => {
               const active = isActive(pathname, item.href);
               return (
@@ -105,7 +116,7 @@ export function Header({ nav }: { nav: NavGroup[] }) {
                   <div className="flex items-center">
                     <Link
                       href={item.href}
-                      className={clsx("relative px-3 py-2 text-[0.88rem] font-medium transition-colors", active ? "text-terracotta" : "text-brown hover:text-terracotta")}
+                      className={clsx("relative whitespace-nowrap px-2.5 py-2 text-[0.88rem] font-medium transition-colors 2xl:px-3", active ? "text-terracotta" : "text-brown hover:text-terracotta")}
                     >
                       {item.label}
                       {active && (
@@ -132,7 +143,7 @@ export function Header({ nav }: { nav: NavGroup[] }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/request-consultation" className="btn-primary hidden !px-5 !py-2.5 text-[0.84rem] sm:inline-flex">
+          <Link href="/request-consultation" className="btn-primary hidden whitespace-nowrap !px-5 !py-2.5 text-[0.84rem] sm:inline-flex">
             <Phone className="size-4" aria-hidden /> Request Consultation
           </Link>
           <button
