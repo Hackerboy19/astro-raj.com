@@ -84,7 +84,7 @@ with sync_playwright() as p:
         d.goto(B + "/?utm_source=google&utm_medium=cpc&utm_campaign=winter-vastu", wait_until="load"); d.wait_for_timeout(800)
         d.goto(B + "/request-consultation", wait_until="load"); d.wait_for_timeout(900)
         fill_consult(d, "Asha Test", "+91 9000000001", "Guidance about a career change")
-        d.select_option("#eq-service", "Career Astrology")
+        d.get_by_role("button", name="Career Astrology").click()
         d.fill("#eq-email", "asha@example.com")
         d.fill("#eq-date", "2027-01-15"); d.fill("#eq-time", "17:30")
         tick_consent(d.locator("form[data-form=consultation_page]"))
@@ -158,19 +158,22 @@ with sync_playwright() as p:
         d.goto(B + "/", wait_until="load"); d.wait_for_timeout(1000)
         sec = d.locator("#callback")
         sec.scroll_into_view_if_needed()
-        d.fill("#cb-name", "Callback Home"); d.fill("#cb-phone", "9000000003")
-        d.select_option("#cb-service", "Relationship Solutions")
+        d.fill("#cb-name", "Callback Home"); d.fill("#cb-phone", "9000000003"); d.fill("#cb-concern", "Marriage timing")
+        sec.get_by_role("button", name="Relationship Solutions").click()
+        sec.locator("#cb-calltime").select_option("Evening")
         tick_consent(sec)
-        sec.get_by_role("button", name="Request a call back").click()
+        sec.get_by_role("button", name="Request Callback").click()
         expect(sec.get_by_text("Request received", exact=True)).to_be_visible(timeout=10000)
         code = sec.locator("[data-enquiry-id]").inner_text(); ids["callback"] = code
         l = lead(code)
-        assert l["kind"] == "callback" and l["service"] == "Relationship Solutions"
+        assert l["kind"] == "callback" and l["service"] == "Relationship Solutions" and l["details"] == {"Preferred time to call": "Evening"}, l
         assert "callback_request" in [e["event"] for e in events(d)]
         return f"{code} stored as callback with service of interest"
     c("Homepage callback request", home_callback)
 
     def floating_callback():
+        # The floating callback button is a phone/tablet control (hidden on large desktop screens).
+        d.set_viewport_size({"width": 390, "height": 844})
         d.goto(B + "/about", wait_until="load"); d.wait_for_timeout(1000)
         d.get_by_role("button", name="Request a callback").click()
         dlg = d.get_by_role("dialog")
@@ -184,6 +187,7 @@ with sync_playwright() as p:
         expect(dlg.get_by_text("Request received", exact=True)).to_be_visible(timeout=10000)
         l = lead(dlg.locator("[data-enquiry-id]").inner_text())
         assert l["kind"] == "callback" and l["source"]["page"] == "/about"
+        d.set_viewport_size({"width": 1440, "height": 900})
         return "dialog opens, closes on Escape, submits a stored callback"
     c("Floating 'Request a callback' on every page", floating_callback)
 

@@ -83,6 +83,11 @@ export async function POST(req: Request) {
       break;
     case "callback":
       if (service && !SERVICE_NAMES.has(service) && !FREE_NAMES.has(service)) errors.service = "Please choose a service from the list.";
+      {
+        const t = clean(detailsIn.callTime, 20);
+        if (t && !["Any time", "Morning", "Afternoon", "Evening"].includes(t)) errors.callTime = "Please choose a time from the list.";
+        else if (t) details["Preferred time to call"] = t;
+      }
       if (!concern) concern = "Please call me back.";
       break;
     case "free_service": {

@@ -2,28 +2,25 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, MessageCircle, Phone } from "lucide-react";
-import { Ornament } from "@/components/decor/Ornament";
 import { SITE, whatsappLink } from "@/lib/site";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function Hero({ words }: { words: string[] }) {
+/**
+ * Editorial hero. Asymmetric: an oversized serif headline that runs over the edge of a framed
+ * arch portrait of the founder. Copy is limited to what astro-raj.com states: Astro Raj, the online
+ * astrology consultancy started by Mr. Rajesh Agarwal (renowned as Astro-Raj), in Jaipur.
+ */
+export function Hero() {
   const reduce = useReducedMotion();
-  const [i, setI] = useState(0);
   const media = useRef<HTMLDivElement>(null);
 
+  // Gentle image movement on scroll (GSAP ScrollTrigger, desktop pointer only).
   useEffect(() => {
-    if (reduce || words.length < 2) return;
-    const t = setInterval(() => setI((n) => (n + 1) % words.length), 2600);
-    return () => clearInterval(t);
-  }, [reduce, words.length]);
-
-  // Subtle parallax on the portrait (GSAP ScrollTrigger)
-  useEffect(() => {
-    if (reduce || !media.current) return;
+    if (reduce || !media.current || !window.matchMedia("(pointer: fine)").matches) return;
     let ctx: { revert: () => void } | undefined;
     let dead = false;
     (async () => {
@@ -32,7 +29,8 @@ export function Hero({ words }: { words: string[] }) {
       if (dead || !media.current) return;
       gsap.registerPlugin(ScrollTrigger);
       ctx = gsap.context(() => {
-        gsap.to(media.current!.querySelector("[data-parallax]"), { yPercent: 8, scale: 1.06, ease: "none", scrollTrigger: { trigger: media.current, start: "top top", end: "bottom top", scrub: true } });
+        gsap.to(media.current!.querySelector("[data-parallax]"), { yPercent: 7, ease: "none", scrollTrigger: { trigger: media.current, start: "top top", end: "bottom top", scrub: true } });
+        gsap.to(media.current!.querySelector("[data-frame]"), { yPercent: -6, ease: "none", scrollTrigger: { trigger: media.current, start: "top top", end: "bottom top", scrub: true } });
       });
     })();
     return () => {
@@ -41,86 +39,95 @@ export function Hero({ words }: { words: string[] }) {
     };
   }, [reduce]);
 
-  const fade = (d: number) => (reduce ? {} : { initial: { opacity: 0, y: 18 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, delay: d, ease: EASE } });
+  const up = (d: number) => (reduce ? {} : { initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, delay: d, ease: EASE } });
+  const line = (text: React.ReactNode, d: number, extra = "") => (
+    <span className="block overflow-hidden pb-[0.06em]">
+      <motion.span data-motion className={`block ${extra}`} initial={reduce ? false : { y: "108%" }} animate={{ y: 0 }} transition={{ duration: 1.05, delay: d, ease: EASE }}>
+        {text}
+      </motion.span>
+    </span>
+  );
 
   return (
-    <section className="relative overflow-hidden">
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_60%_at_85%_20%,rgb(243_235_221)_0%,transparent_70%)]" />
-      <div className="container-x relative grid grid-cols-1 items-center gap-12 pb-20 pt-10 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-28">
-        <div>
-          <h1 className="display text-[3.1rem] leading-[0.98] sm:text-[4.4rem] lg:text-[5.4rem]">
-            <span className="block overflow-hidden pb-1">
-              <motion.span data-motion className="block" initial={reduce ? false : { y: "100%" }} animate={{ y: 0 }} transition={{ duration: 1, delay: 0.1, ease: EASE }}>
-                Raise your
-              </motion.span>
-            </span>
-            <span className="relative block h-[1.08em] overflow-hidden italic text-terracotta">
-              <span className="sr-only">{words.join(" ")}</span>
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                  key={words[i]}
-                  aria-hidden
-                  className="absolute left-0 top-0 block"
-                  initial={reduce ? { opacity: 0 } : { y: "100%", opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={reduce ? { opacity: 0 } : { y: "-100%", opacity: 0 }}
-                  transition={{ duration: 0.7, ease: EASE }}
-                >
-                  {words[i]}
-                </motion.span>
-              </AnimatePresence>
-            </span>
+    <section className="relative overflow-hidden" aria-labelledby="hero-title">
+      {/* Paper texture + one soft light source; no gradients beyond this */}
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(48%_60%_at_78%_38%,rgb(243_235_221/0.9)_0%,transparent_72%)]" />
+
+      <div className="container-x relative grid grid-cols-12 items-end gap-y-12 pb-16 pt-8 sm:pt-14 lg:min-h-[calc(100svh-var(--header-h))] lg:pb-20">
+        {/* Text column */}
+        <div className="relative z-10 col-span-12 lg:col-span-7 lg:self-center">
+          <motion.p data-motion className="flex items-center gap-3 text-[0.8rem] font-medium uppercase tracking-[0.22em] text-muted" {...up(0)}>
+            <span className="h-px w-8 bg-gold" aria-hidden />
+            {SITE.name}<span className="hidden sm:inline"> · {SITE.tagline}</span> · {SITE.india.city}
+          </motion.p>
+
+          <h1 id="hero-title" className="display mt-7 text-[3.05rem] leading-[0.95] sm:text-[4.6rem] lg:text-[4.9rem] xl:text-[5.7rem]">
+            {line("Vedic astrology", 0.12)}
+            {line(<>guidance, <em className="font-medium italic text-terracotta">on a call.</em></>, 0.24)}
           </h1>
-          <motion.p data-motion className="mt-7 font-display text-[1.6rem] leading-snug text-terracotta-dark sm:text-[1.8rem]" {...fade(0.3)}>
-            On-Call Astrology Consultation
+
+          <motion.p data-motion className="mt-8 max-w-[44ch] text-[1.06rem] leading-[1.75] text-brown/80" {...up(0.5)}>
+            Request a personal on-call consultation with Astro Raj — the online astrology consultancy started by{" "}
+            {SITE.founder}. Tell us what you need guidance on and when suits you; we call to confirm a time.
           </motion.p>
-          <motion.p data-motion className="mt-4 max-w-[46ch] text-[1.02rem] leading-[1.75] text-muted" {...fade(0.4)}>
-            Request a personal consultation for whatever you need guidance on, at a time you prefer. Astro Raj will
-            contact you to confirm availability.
-          </motion.p>
-          <motion.div data-motion className="mt-8 flex flex-wrap gap-3" {...fade(0.5)}>
-            <Link href="/request-consultation" className="btn-primary group">
-              Request On-Call Consultation
+
+          <motion.div data-motion className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4" {...up(0.62)} data-track-location="hero">
+            <Link href="/request-consultation" className="btn-primary group !px-7 !py-3.5 text-[0.95rem]">
+              Request a Consultation
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
             </Link>
-            <Link href="/services" className="btn-ghost">Explore Services</Link>
-          </motion.div>
-          <motion.div data-motion data-track-location="hero" className="mt-4 flex flex-wrap gap-x-6 gap-y-2" {...fade(0.6)}>
-            <a href={`tel:${SITE.primaryTel}`} className="inline-flex items-center gap-2 py-1 text-sm font-medium text-brown transition-colors hover:text-terracotta">
-              <Phone className="size-4 text-terracotta" aria-hidden /> Call Now · {SITE.primaryDisplay}
+            <a href={`tel:${SITE.primaryTel}`} className="link-underline inline-flex items-center gap-2 py-1 text-[0.95rem] font-medium text-brown">
+              <Phone className="size-4 text-terracotta" aria-hidden /> Call Now
             </a>
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 py-1 text-sm font-medium text-brown transition-colors hover:text-olive">
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="link-underline inline-flex items-center gap-2 py-1 text-[0.95rem] font-medium text-brown">
               <MessageCircle className="size-4 text-olive" aria-hidden /> WhatsApp Now
             </a>
           </motion.div>
+          <motion.p data-motion className="mt-5 text-[0.85rem] text-muted" {...up(0.72)}>
+            {SITE.primaryDisplay} · <Link href="/services" className="link-underline">Explore services</Link>
+          </motion.p>
         </div>
 
-        <div ref={media} className="relative mx-auto w-full max-w-[520px]">
-          <Ornament className="absolute -inset-[14%] text-gold/40" />
+        {/* Portrait: arch mask reveal, offset sandstone frame, hairline gold arch drawn in */}
+        <div ref={media} className="relative col-span-12 mx-auto w-full max-w-[440px] sm:max-w-[480px] lg:col-span-5 lg:max-w-none lg:self-center">
+          <div data-frame aria-hidden className="absolute inset-0 translate-x-4 translate-y-5 rounded-t-[999px] bg-sand-deep/70 sm:translate-x-6 sm:translate-y-7" />
           <motion.div
             data-motion
-            className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[32px] border border-gold/30 bg-sand shadow-lift"
-            initial={reduce ? false : { clipPath: "inset(100% 0% 0% 0% round 999px 999px 32px 32px)" }}
-            animate={{ clipPath: "inset(0% 0% 0% 0% round 999px 999px 32px 32px)" }}
-            transition={{ duration: 1.4, delay: 0.15, ease: EASE }}
+            className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] bg-sand"
+            initial={reduce ? false : { clipPath: "inset(100% 0% 0% 0% round 999px 999px 0 0)" }}
+            animate={{ clipPath: "inset(0% 0% 0% 0% round 999px 999px 0 0)" }}
+            transition={{ duration: 1.5, delay: 0.2, ease: EASE }}
           >
-            <div data-parallax className="absolute inset-0">
-              <Image src="/media/astrologer-rajesh-agarwal-9c627b.jpg" alt="Astrologer in Jaipur Rajesh Agarwal" fill priority sizes="(min-width: 1024px) 520px, 90vw" className="object-cover object-[50%_30%]" />
-            </div>
+            <motion.div data-parallax className="absolute -inset-y-[6%] inset-x-0" initial={reduce ? false : { scale: 1.12 }} animate={{ scale: 1 }} transition={{ duration: 2.2, delay: 0.2, ease: EASE }}>
+              <Image
+                src="/media/astrologer-rajesh-agarwal-9c627b.jpg"
+                alt={`${SITE.founder}, known as Astro-Raj, at his desk`}
+                fill
+                priority
+                sizes="(min-width: 1024px) 34vw, (min-width: 640px) 480px, 90vw"
+                className="object-cover object-[50%_28%]"
+              />
+            </motion.div>
           </motion.div>
-          <motion.div
-            data-motion
-            className="card absolute -bottom-6 left-4 right-4 flex items-center gap-4 p-4 sm:left-auto sm:right-[-6%] sm:w-72"
-            initial={reduce ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.9, ease: EASE }}
-          >
-            <span className="grid grid-cols-1 size-11 shrink-0 place-items-center rounded-full bg-sand font-display text-xl text-terracotta" aria-hidden>✦</span>
-            <span>
-              <span className="block font-display text-[1.25rem] leading-tight">{SITE.founder}</span>
-              <span className="text-xs text-muted">Renowned as Astro-Raj</span>
-            </span>
-          </motion.div>
+          <svg aria-hidden viewBox="0 0 400 500" className="pointer-events-none absolute -inset-3 h-[calc(100%+1.5rem)] w-[calc(100%+1.5rem)] text-gold sm:-inset-4 sm:h-[calc(100%+2rem)] sm:w-[calc(100%+2rem)]" fill="none" preserveAspectRatio="none">
+            <motion.path
+              d="M2 498 V200 A198 198 0 0 1 398 200 V498"
+              stroke="currentColor"
+              strokeWidth="1"
+              vectorEffect="non-scaling-stroke"
+              pathLength={1}
+              strokeDasharray="1"
+              initial={reduce ? false : { strokeDashoffset: 1 }}
+              animate={{ strokeDashoffset: 0 }}
+              transition={{ duration: 2.2, delay: 0.6, ease: EASE }}
+            />
+          </svg>
+          <motion.figure data-motion className="absolute -bottom-7 left-0 bg-ivory py-3 pr-5 sm:-left-6 sm:pl-6" {...up(1.0)}>
+            <figcaption>
+              <span className="block font-display text-[1.35rem] leading-tight text-brown">{SITE.founder}</span>
+              <span className="text-[0.82rem] text-muted">Founder · renowned as Astro-Raj</span>
+            </figcaption>
+          </motion.figure>
         </div>
       </div>
     </section>

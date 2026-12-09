@@ -1,193 +1,298 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Hero } from "@/components/home/Hero";
-import { TestimonialCarousel } from "@/components/content/Testimonials";
+import { FeedbackQuotes } from "@/components/home/FeedbackQuotes";
+import { ServiceIndex, type IndexItem } from "@/components/home/ServiceIndex";
+import { ProcessLine } from "@/components/home/ProcessLine";
 import { EnquiryForm } from "@/components/enquiry/EnquiryForm";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion/Motion";
-import { Ornament } from "@/components/decor/Ornament";
-import { STEPS } from "@/lib/forms/steps";
-import { excerpt, firstImage, pageByRoute, testimonials, type Block } from "@/lib/content";
+import { Reveal } from "@/components/motion/Motion";
+import { SectionLabel } from "@/components/decor/SectionLabel";
+import { pageByRoute, testimonials } from "@/lib/content";
+import { PAY_ITEMS } from "@/lib/payments/catalog";
 import { SITE, whatsappLink } from "@/lib/site";
-import { enquirableServices } from "@/lib/forms/services";
 
-const home = pageByRoute("/")!;
-const txt = (b: Block) => ("text" in b ? b.text : "");
+// Four grouped categories, each with its own existing page. One-line descriptions are shortened from
+// each page's own text on astro-raj.com (meaning unchanged). The full list stays on /services.
+const SERVICES: IndexItem[] = [
+  {
+    route: "/services/indian-astrology",
+    title: "Indian Astrology",
+    text: "Answers from Indian astrology and your horoscope for the questions and hurdles life brings.",
+  },
+  {
+    route: "/services/vastu-consultancy",
+    title: "Vastu Consultancy",
+    text: "Placing home, office and factory spaces to benefit from the five elements — space, air, fire, water and earth.",
+  },
+  {
+    route: "/services/career-astrology",
+    title: "Career Astrology",
+    text: "Guidance on choosing the right career path, by analysing your career horoscope.",
+  },
+  {
+    route: "/services/relationship-solutions",
+    title: "Relationship Solutions",
+    text: "Guidance and traditional remedies for love, marriage and family issues.",
+  },
+].map((s) => {
+  const p = pageByRoute(s.route);
+  const img = p?.blocks.find((b) => b.type === "img") as { src: string; alt: string } | undefined;
+  return { ...s, image: img ? { src: img.src, alt: img.alt || s.title } : undefined };
+});
 
-// Hero rotating words, from the index.php headline ("Raise your" + Stars! / Business! / Career! / Love!)
-const heroWords = home.blocks.filter((b) => b.type === "li").map(txt);
-
-// Four high-level categories, each with its own page. The full list lives on /services.
-const FEATURED = ["/services/indian-astrology", "/services/vastu-consultancy", "/services/career-astrology", "/services/relationship-solutions"];
-
-const prashna = pageByRoute("/free-services/prashna-kundali")!;
-const prashnaIntro = txt(prashna.blocks.find((b) => b.type === "p" && txt(b).startsWith("Astro-Raj provides"))!);
-const prashnaWhat = txt(prashna.blocks.find((b) => b.type === "p" && txt(b).startsWith("The Prashna Kundali"))!);
+const fee = PAY_ITEMS.find((i) => i.id === "consultation")!;
 
 export default function HomePage() {
-  const featured = FEATURED.map((r) => pageByRoute(r)!).filter(Boolean);
-
   return (
     <>
-      {/* 1 — Hero */}
-      <Hero words={heroWords} />
+      {/* 1 — Introduction */}
+      <Hero />
 
-      {/* 2 — On-call consultation: the primary conversion section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-sand/0 via-sand to-sand/0 py-24" aria-labelledby="consult">
-        <Ornament className="pointer-events-none absolute -right-40 top-1/2 size-[520px] -translate-y-1/2 text-gold/20" />
-        <div className="container-x relative grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
-          <Reveal>
-            <h2 id="consult" className="display text-[2.6rem] leading-[1.05] sm:text-[3.2rem]">
-              On-call astrology consultation
-            </h2>
-            <p className="mt-6 max-w-[46ch] text-[1.05rem] leading-[1.8] text-brown/85">
-              Request a personal consultation for the matter you need guidance on, at a time that suits you. Astro Raj
-              contacts you to confirm whether that time is available — nothing is booked until you have spoken.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/request-consultation" className="btn-primary group">
-                Request On-Call Consultation
+      {/* 2 — About Astro Raj: who provides the service (source: about-us.php, index.php) */}
+      <section className="relative border-t border-line py-24 sm:py-32" aria-labelledby="about">
+        <div className="container-x grid grid-cols-12 gap-y-12 lg:gap-x-10">
+          <Reveal className="col-span-12 lg:col-span-4">
+            <SectionLabel n="01">About Astro Raj</SectionLabel>
+            <div className="relative mt-10 hidden aspect-square w-[min(100%,300px)] lg:block">
+              <span aria-hidden className="absolute -inset-3 rounded-full border border-gold/45" />
+              <Image src="/media/astro-raj-portrait-phone.png" alt={`${SITE.founder} on a consultation call`} width={760} height={760} sizes="300px" className="relative h-full w-full rounded-full object-cover" />
+            </div>
+          </Reveal>
+          <div className="col-span-12 lg:col-span-8">
+            <Reveal>
+              <h2 id="about" className="display text-[2.35rem] leading-[1.08] sm:text-[3.2rem]">
+                An online astrology consultancy started by <em className="font-medium italic text-terracotta">{SITE.founder}</em>, known as Astro-Raj.
+              </h2>
+            </Reveal>
+            <Reveal delay={0.08} className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-12">
+              <p className="text-[1.02rem] leading-[1.8] text-brown/85">
+                Astro Raj uses the fundamentals of ancient Vedic astrology to offer guidance on the problems people bring,
+                based on the relationship between the movements of celestial bodies and our lives.
+              </p>
+              <div className="flex items-start gap-5 sm:block">
+                <Image src="/media/astro-raj-portrait-phone.png" alt="" width={760} height={760} sizes="88px" className="size-[88px] shrink-0 rounded-full object-cover lg:hidden" />
+                <dl className="space-y-4 text-[0.95rem]">
+                  <div>
+                    <dt className="text-[0.78rem] uppercase tracking-[0.16em] text-muted">Practice</dt>
+                    <dd className="mt-1 text-brown">{SITE.tagline}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-[0.78rem] uppercase tracking-[0.16em] text-muted">Office</dt>
+                    <dd className="mt-1 text-brown">{SITE.india.street}, {SITE.india.city} {SITE.india.postalCode}</dd>
+                  </div>
+                </dl>
+              </div>
+            </Reveal>
+            <Reveal delay={0.12} className="mt-10">
+              <Link href="/about" className="link-underline group inline-flex items-center gap-2 text-[0.95rem] font-semibold text-brown">
+                Read about Astro Raj
                 <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
               </Link>
-              <a href={`tel:${SITE.primaryTel}`} className="btn-ghost">
-                <Phone className="size-4" aria-hidden /> Call Now
-              </a>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <ol className="relative space-y-6 border-l border-gold/35 pl-7">
-              {STEPS.map((s, i) => (
-                <li key={s.title} className="relative">
-                  <span aria-hidden className="absolute -left-[37px] top-1 grid size-[26px] place-items-center rounded-full border border-gold/40 bg-ivory font-display text-[0.8rem] text-terracotta">
-                    {i + 1}
-                  </span>
-                  <p className="font-display text-[1.3rem] leading-tight text-brown">{s.title}</p>
-                  <p className="mt-1 text-[0.95rem] leading-relaxed text-muted">{s.text}</p>
-                </li>
-              ))}
-            </ol>
-          </Reveal>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* 3 — Other services: four categories only, full list on /services */}
-      <section className="container-x py-24" aria-labelledby="services">
-        <Reveal className="flex flex-wrap items-end justify-between gap-6">
-          <h2 id="services" className="display text-[2.6rem] sm:text-5xl">Other services</h2>
-          <Link href="/services" className="btn-ghost group">
-            View All Services
-            <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
-          </Link>
-        </Reveal>
-        <Stagger as="ul" className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {featured.map((p) => {
-            const img = firstImage(p);
-            return (
-              <StaggerItem as="li" key={p.route} className="card group relative flex h-full flex-col p-3 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-gold/55 hover:shadow-lift">
-                <Link href={p.route} className="flex flex-1 flex-col" aria-label={`${p.label} — explore`}>
-                  <span className="relative block aspect-[16/10] overflow-hidden rounded-[2px] bg-sand">
-                    {img && (
-                      <Image
-                        src={img.src}
-                        alt={img.alt || p.label}
-                        fill
-                        sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
-                        className="object-cover [filter:saturate(0.88)_contrast(1.02)] transition-transform duration-[900ms] ease-[var(--ease-out-soft)] group-hover:scale-[1.05]"
-                      />
-                    )}
-                  </span>
-                  <span className="flex flex-1 flex-col px-3 pb-2 pt-5">
-                    <h3 className="display text-[1.35rem] leading-snug transition-colors group-hover:text-terracotta">{p.label}</h3>
-                    <p className="mt-2 line-clamp-2 text-[0.9rem] leading-relaxed text-muted">{excerpt(p, 95)}</p>
-                  </span>
-                </Link>
-                <span className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 px-3 pb-2 pt-5 text-sm font-semibold">
-                  <Link href={p.route} className="group/x inline-flex items-center gap-1.5 text-brown hover:text-terracotta">
-                    Explore Services
-                    <ArrowRight className="size-4 transition-transform duration-300 group-hover/x:translate-x-1" aria-hidden />
-                  </Link>
-                  <Link href={`${p.route}#enquire`} className="text-terracotta underline-offset-4 hover:underline">Enquire Now</Link>
-                </span>
-              </StaggerItem>
-            );
-          })}
-        </Stagger>
-      </section>
-
-      {/* 4 — Prashna Kundli spotlight */}
-      <section className="bg-brown py-24 text-warm" aria-labelledby="prashna">
-        <div className="container-x grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-          <Reveal>
-            <p className="text-sm font-semibold text-gold">Free service</p>
-            <h2 id="prashna" className="mt-3 font-display text-[2.6rem] font-semibold leading-[1.05] sm:text-5xl">Prashna Kundali</h2>
-            <p className="mt-6 max-w-[48ch] leading-[1.8] text-warm/80">{prashnaIntro}</p>
-            <p className="mt-4 max-w-[48ch] text-[0.95rem] leading-[1.8] text-warm/60">{prashnaWhat}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/free-services/prashna-kundali" className="btn bg-warm text-brown hover:bg-ivory">
-                Ask your free question
-                <ArrowRight className="size-4" aria-hidden />
-              </Link>
-              <Link href="/request-consultation" className="btn border border-warm/40 text-warm hover:bg-warm/10">
-                Enquire about a consultation
-              </Link>
-            </div>
-          </Reveal>
-          <Reveal delay={0.1} className="relative mx-auto w-full max-w-[460px]">
-            <span className="block overflow-hidden rounded-[3px] border border-warm/15">
-              <Image
-                src="/media/free-prashna-kundali-new3-36295a.jpg"
-                alt="Free Prashna Kundali"
-                width={476}
-                height={376}
-                sizes="(min-width: 1024px) 460px, 90vw"
-                className="h-auto w-full [filter:saturate(0.8)]"
-              />
-            </span>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 5 — Customer reviews */}
-      <section className="py-24" aria-labelledby="feedback">
-        <Reveal className="container-x mb-10">
-          <h2 id="feedback" className="display text-[2.6rem] sm:text-5xl">Customer feedback</h2>
-        </Reveal>
+      {/* 3 — How a consultation works: three stages, and the fee stated on astro-raj.com */}
+      <section className="relative overflow-hidden bg-sand py-24 sm:py-32" aria-labelledby="process">
         <div className="container-x">
-          <TestimonialCarousel items={testimonials} />
-        </div>
-        <div className="container-x mt-8">
-          <Link href="/reviews" className="btn-ghost group">
-            Read all feedback
-            <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
-          </Link>
+          <div className="grid grid-cols-12 gap-y-8 lg:gap-x-10">
+            <Reveal className="col-span-12 lg:col-span-4">
+              <SectionLabel n="02">On-call consultation</SectionLabel>
+            </Reveal>
+            <Reveal className="col-span-12 lg:col-span-8">
+              <h2 id="process" className="display text-[2.35rem] leading-[1.08] sm:text-[3.2rem]">
+                How a consultation works
+              </h2>
+              <p className="mt-5 max-w-[52ch] text-[1.02rem] leading-[1.8] text-brown/80">
+                Sending a request does not book an appointment. A time is confirmed only when Astro Raj has spoken to you.
+              </p>
+            </Reveal>
+          </div>
+
+          <ProcessLine
+            steps={[
+              { title: "Submit your request", text: "Your name, mobile number, the concern you need guidance on, and a preferred time if you have one." },
+              { title: "Confirm availability", text: "Astro Raj calls you back to agree a time that is actually available." },
+              { title: "Connect by phone", text: "At the agreed time, your consultation takes place on the call." },
+            ]}
+          />
+
+          <Reveal className="mt-16 grid grid-cols-1 gap-8 border-t border-brown/15 pt-10 md:grid-cols-[1fr_auto] md:items-end">
+            <dl className="grid grid-cols-1 gap-6 text-[0.95rem] sm:grid-cols-3 sm:gap-10">
+              <div>
+                <dt className="text-[0.78rem] uppercase tracking-[0.16em] text-muted">Fee</dt>
+                <dd className="mt-1.5 text-brown">
+                  <span className="font-display text-[1.6rem] leading-none">INR {fee.unitAmountINR}</span> per consultancy session
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[0.78rem] uppercase tracking-[0.16em] text-muted">When you pay</dt>
+                <dd className="mt-1.5 text-brown">Before the session, as stated on astro-raj.com</dd>
+              </div>
+              <div>
+                <dt className="text-[0.78rem] uppercase tracking-[0.16em] text-muted">What we ask</dt>
+                <dd className="mt-1.5 text-brown">Name, mobile number and your concern. No birth details are needed to request.</dd>
+              </div>
+            </dl>
+            <Link href="/request-consultation" className="btn-primary group self-start md:self-auto">
+              Request a Consultation
+              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+            </Link>
+          </Reveal>
         </div>
       </section>
 
-      {/* 6 — Final contact */}
-      <section id="callback" className="container-x scroll-mt-28 pb-10" aria-labelledby="cta" data-track-location="home_callback">
-        <Reveal className="card grid grid-cols-1 gap-10 overflow-hidden p-7 sm:p-12 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
-          <div>
-            <h2 id="cta" className="display text-[2.4rem] leading-tight sm:text-[2.9rem]">Request a call back</h2>
-            <p className="mt-4 max-w-[42ch] leading-relaxed text-muted">
-              Leave your number with a line about your concern, and Astro Raj will call you back.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href={`tel:${SITE.primaryTel}`} className="btn-primary">
-                <Phone className="size-4" aria-hidden /> Call Now
-              </a>
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-ghost">
-                <MessageCircle className="size-4" aria-hidden /> WhatsApp Now
-              </a>
-            </div>
-            <p className="mt-8 text-sm text-muted">
-              <a href={`mailto:${SITE.email}`} className="transition-colors hover:text-terracotta">{SITE.email}</a>
-            </p>
+      {/* 4 — Core services: four categories as an editorial index */}
+      <section className="py-24 sm:py-32" aria-labelledby="services">
+        <div className="container-x">
+          <div className="grid grid-cols-12 gap-y-8 lg:gap-x-10">
+            <Reveal className="col-span-12 lg:col-span-4">
+              <SectionLabel n="03">Services</SectionLabel>
+            </Reveal>
+            <Reveal className="col-span-12 flex flex-wrap items-end justify-between gap-6 lg:col-span-8">
+              <h2 id="services" className="display max-w-[16ch] text-[2.35rem] leading-[1.08] sm:text-[3.2rem]">What people consult Astro Raj about</h2>
+            </Reveal>
           </div>
-          <div className="lg:border-l lg:border-line lg:pl-14">
-            <EnquiryForm kind="callback" compact idPrefix="cb" serviceOptions={enquirableServices()} concernLabel="What would you like guidance on?" concernRequired={false} withMessage={false} submitLabel="Request a call back" formName="home_callback" />
+          <ServiceIndex items={SERVICES} />
+          <Reveal className="mt-10 flex justify-end">
+            <Link href="/services" className="btn-ghost group">
+              View All Services
+              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 5 — Free services: Prashna Kundli spotlight with its published conditions */}
+      <section className="relative overflow-hidden border-y border-line bg-warm py-24 sm:py-32" aria-labelledby="prashna">
+        <span aria-hidden className="pointer-events-none absolute -right-[0.08em] -top-[0.18em] select-none font-display text-[22rem] italic leading-none text-sand sm:text-[30rem]">?</span>
+        <div className="container-x relative grid grid-cols-12 gap-y-12 lg:gap-x-10">
+          <Reveal className="col-span-12 lg:col-span-4">
+            <SectionLabel n="04">Free services</SectionLabel>
+          </Reveal>
+          <div className="col-span-12 lg:col-span-8">
+            <Reveal>
+              <h2 id="prashna" className="display text-[2.6rem] leading-[1.02] sm:text-[3.8rem]">
+                Prashna Kundli — <em className="font-medium italic text-terracotta">one question, free, every day.</em>
+              </h2>
+              <p className="mt-6 max-w-[54ch] text-[1.02rem] leading-[1.8] text-brown/80">
+                Prashna means question and Kundali means horoscope. Ask one question of your choice each day; it is
+                answered from the minimal details you give, and the reply is sent to your email.
+              </p>
+            </Reveal>
+            <Reveal delay={0.08} className="mt-10 grid grid-cols-1 gap-x-10 gap-y-6 border-t border-line pt-8 sm:grid-cols-3">
+              {[
+                ["Cost", "Free — no payment asked"],
+                ["Limit", "One question per day"],
+                ["Reply", "Sent to your email address"],
+              ].map(([k, v]) => (
+                <div key={k}>
+                  <p className="text-[0.78rem] uppercase tracking-[0.16em] text-muted">{k}</p>
+                  <p className="mt-1.5 text-brown">{v}</p>
+                </div>
+              ))}
+            </Reveal>
+            <Reveal delay={0.12} className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <Link href="/free-services/prashna-kundali#enquire" className="btn-primary group">
+                Ask Your Free Question
+                <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+              </Link>
+              <Link href="/request-consultation" className="link-underline text-[0.95rem] font-medium text-brown">
+                Need more than one answer? Request a consultation
+              </Link>
+            </Reveal>
+            <Reveal delay={0.16} className="mt-14">
+              <p className="text-[0.78rem] uppercase tracking-[0.16em] text-muted">Also offered</p>
+              <ul className="mt-3 divide-y divide-line border-y border-line">
+                {[
+                  { href: "/free-services/tarot-card-reading", title: "Tarot Card Reading", note: "Request free; astro-raj.com lists INR 500 per card" },
+                  { href: "/free-services/daily-horoscope", title: "Daily Horoscope", note: "Prepared on your zodiac sign" },
+                ].map((f) => (
+                  <li key={f.href}>
+                    <Link href={f.href} className="group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4">
+                      <span className="font-display text-[1.45rem] text-brown transition-colors group-hover:text-terracotta">{f.title}</span>
+                      <span className="flex items-center gap-2 text-[0.88rem] text-muted">
+                        {f.note}
+                        <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           </div>
-        </Reveal>
+        </div>
+      </section>
+
+      {/* 6 — Customer feedback (all published feedback is about predictions) */}
+      <section className="py-24 sm:py-32" aria-labelledby="feedback">
+        <div className="container-x grid grid-cols-12 gap-y-10 lg:gap-x-10">
+          <Reveal className="col-span-12 lg:col-span-4">
+            <SectionLabel n="05">Customer feedback</SectionLabel>
+            <h2 id="feedback" className="display mt-6 text-[2rem] leading-[1.1] sm:text-[2.4rem]">From prediction customers</h2>
+            <p className="mt-3 max-w-[34ch] text-[0.92rem] leading-relaxed text-muted">
+              Feedback as published on astro-raj.com, shown word for word. All of it is about Astro Raj&apos;s predictions.
+            </p>
+          </Reveal>
+          <div className="col-span-12 lg:col-span-8">
+            <FeedbackQuotes items={testimonials} />
+            <Link href="/reviews" className="link-underline mt-8 inline-flex items-center gap-2 text-[0.92rem] font-medium text-brown">
+              Read all feedback <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 7 — Callback and contact */}
+      <section id="callback" className="scroll-mt-28 bg-brown py-24 text-warm sm:py-32" aria-labelledby="cta" data-track-location="home_callback">
+        <div className="container-x grid grid-cols-12 gap-y-14 lg:gap-x-16">
+          <Reveal className="col-span-12 lg:col-span-5">
+            <SectionLabel n="06" tone="light">Contact</SectionLabel>
+            <h2 id="cta" className="mt-8 font-display text-[2.6rem] font-semibold leading-[1.04] sm:text-[3.4rem]">Request a callback</h2>
+            <p className="mt-5 max-w-[40ch] text-[1.02rem] leading-[1.8] text-warm/75">
+              Leave your name, number and a line about your concern. Astro Raj will call you back. Or reach us directly:
+            </p>
+            <ul className="mt-10 space-y-5 text-[1rem]">
+              <li>
+                <a href={`tel:${SITE.primaryTel}`} className="group flex items-center gap-4">
+                  <span className="grid size-11 place-items-center rounded-full border border-warm/25 transition-colors group-hover:border-gold group-hover:bg-warm/5"><Phone className="size-4" aria-hidden /></span>
+                  <span><span className="block text-[0.78rem] uppercase tracking-[0.16em] text-warm/55">Call</span>{SITE.primaryDisplay}</span>
+                </a>
+              </li>
+              <li>
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4">
+                  <span className="grid size-11 place-items-center rounded-full border border-warm/25 transition-colors group-hover:border-gold group-hover:bg-warm/5"><MessageCircle className="size-4" aria-hidden /></span>
+                  <span><span className="block text-[0.78rem] uppercase tracking-[0.16em] text-warm/55">WhatsApp</span>{SITE.primaryDisplay}</span>
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${SITE.email}`} className="group flex items-center gap-4">
+                  <span className="grid size-11 place-items-center rounded-full border border-warm/25 transition-colors group-hover:border-gold group-hover:bg-warm/5"><Mail className="size-4" aria-hidden /></span>
+                  <span><span className="block text-[0.78rem] uppercase tracking-[0.16em] text-warm/55">Email</span>{SITE.email}</span>
+                </a>
+              </li>
+              <li className="flex items-center gap-4 text-warm/75">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full border border-warm/25"><MapPin className="size-4" aria-hidden /></span>
+                <span>{SITE.india.street}, {SITE.india.city} {SITE.india.postalCode}</span>
+              </li>
+            </ul>
+          </Reveal>
+          <Reveal delay={0.08} className="col-span-12 rounded-[6px] bg-ivory p-6 text-brown sm:p-10 lg:col-span-7">
+            <EnquiryForm
+              kind="callback"
+              idPrefix="cb"
+              serviceChips={SERVICES.map((s) => s.title === "Indian Astrology" ? "Indian Astrology Services" : s.title)}
+              callTime
+              concernLabel="Your concern or topic"
+              concernRequired
+              withMessage={false}
+              submitLabel="Request Callback"
+              formName="home_callback"
+            />
+          </Reveal>
+        </div>
       </section>
     </>
   );

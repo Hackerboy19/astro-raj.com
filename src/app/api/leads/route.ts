@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
+import { createHash } from "node:crypto";
+import { getDocStore } from "@/lib/store/docs";
+import { clientIp, looksAutomated, rateLimited } from "@/lib/security";
 
-// Receives newsletter sign-ups and "call me back" requests.
-// Delivery is pending: set LEADS_WEBHOOK_URL (e.g. a CRM, Zapier or email service endpoint) to enable it.
-// Without it, the API answers 503 honestly instead of pretending the request was saved.
+// Newsletter sign-ups. Stored privately (subscribers/<hash>.json) and optionally copied to LEADS_WEBHOOK_URL.
+// If neither storage nor a webhook is configured, the API answers 503 instead of pretending it was saved.
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -24,18 +26,26 @@ export async function POST(req: Request) {
     return NextResponse.json({ message: "Unknown form." }, { status: 400 });
   }
 
+  if (looksAutomated(body) || rateLimited(`nl:${clientIp(req)}`)) return NextResponse.json({ message: "Please try again later." }, { status: 429 });
+
+  const email = String(body.email).trim().toLowerCase();
+  const at = new Date().toISOString();
+  const docs = getDocStore();
   const hook = process.env.LEADS_WEBHOOK_URL;
-  if (!hook) {
-    return NextResponse.json({ message: "Online submissions are not connected yet." }, { status: 503 });
-  }
+  if (!docs && !hook) return NextResponse.json({ message: "Online submissions are not connected yet." }, { status: 503 });
 
-  const payload = { kind, email: String(body.email).trim() };
   try {
-    const res = await fetch(hook, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...payload, receivedAt: new Date().toISOString() }) });
-    if (!res.ok) throw new Error(String(res.status));
+    if (docs) {
+      const key = `subscribers/${createHash("sha256").update(email).digest("hex").slice(0, 32)}.json`;
+      await docs.put(key, { email, subscribedAt: at, source: "website footer" });
+    }
+    if (hook) {
+      const res = await fetch(hook, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind, email, receivedAt: at }) });
+      if (!res.ok && !docs) throw new Error(String(res.status));
+    }
   } catch {
-    return NextResponse.json({ message: "We couldn't send your request right now." }, { status: 502 });
+    return NextResponse.json({ message: "We couldn't save your email right now." }, { status: 502 });
   }
 
-  return NextResponse.json({ message: "Thank you for subscribing." });
+  return NextResponse.json({ message: "Thank you — you're subscribed." });
 }

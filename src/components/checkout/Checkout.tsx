@@ -56,7 +56,8 @@ function AnimatedPrice({ value }: { value: number }) {
   return <motion.span aria-live="polite">{text}</motion.span>;
 }
 
-export function Checkout() {
+/** `online` is decided on the server: true only when a payment gateway is configured. */
+export function Checkout({ online = false }: { online?: boolean }) {
   const params = useSearchParams();
   const initialItem = PAY_ITEMS.find((i) => i.id === params.get("item")) ?? PAY_ITEMS[0];
   const initialQty = Math.max(1, Math.min(initialItem.maxQty ?? 1, Number(params.get("qty")) || 1));
@@ -68,7 +69,7 @@ export function Checkout() {
   const [custom, setCustom] = useState("");
   const [billing, setBilling] = useState<BillingDetails>({ fullName: "", address: "", city: "", zip: "", country: "India", state: "", mobile: "", email: "" });
   const [errors, setErrors] = useState<Partial<Record<keyof BillingDetails | "amount", string>>>({});
-  const [method, setMethod] = useState<"online" | "bank">("online");
+  const [method, setMethod] = useState<"online" | "bank">(online ? "online" : "bank");
   const [submit, setSubmit] = useState<{ state: "idle" | "loading" | "error"; message?: string }>({ state: "idle" });
 
   const total = useMemo(() => (item.unitAmountINR !== null ? item.unitAmountINR * qty : Number(custom) || 0), [item, qty, custom]);
@@ -239,15 +240,16 @@ export function Checkout() {
                 <h3 className="mt-8 font-display text-xl text-brown">How would you like to pay?</h3>
                 <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {([
-                    { id: "online", label: "Online payment", icon: CreditCard, note: "Payment gateway" },
+                    { id: "online", label: "Online payment", icon: CreditCard, note: online ? "Payment gateway — confirmed by the provider before it shows as paid" : "Not available yet" },
                     { id: "bank", label: "Bank transfer / NEFT / Paytm", icon: Building2, note: "Direct bank transfer" },
                   ] as const).map((m) => (
                     <button
                       key={m.id}
                       type="button"
                       aria-pressed={method === m.id}
+                      disabled={m.id === "online" && !online}
                       onClick={() => { setMethod(m.id); setSubmit({ state: "idle" }); }}
-                      className={clsx("flex items-start gap-3 rounded-2xl border p-5 text-left transition-[border-color,background] duration-300", method === m.id ? "border-terracotta/60 bg-sand/60" : "border-brown/10 hover:border-brown/25")}
+                      className={clsx("flex items-start gap-3 rounded-2xl border p-5 text-left transition-[border-color,background] duration-300 disabled:cursor-not-allowed disabled:opacity-55", method === m.id ? "border-terracotta/60 bg-sand/60" : "border-brown/10 hover:border-brown/25")}
                     >
                       <m.icon className="mt-0.5 size-5 text-terracotta" aria-hidden />
                       <span>

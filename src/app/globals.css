@@ -150,3 +150,16 @@ body {
   .floating-stack { bottom: calc(56px + env(safe-area-inset-bottom) + 12px); }
   .floating-desktop { display: none !important; } /* the tab bar already has Call and WhatsApp */
 }
+
+/* Text link with a hairline underline that draws in from the left on hover/focus. */
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.45s var(--ease-out-soft), color 0.3s;
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}

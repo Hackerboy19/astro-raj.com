@@ -91,8 +91,9 @@ function Plate({ images, eager }: { images: Img[]; eager?: boolean }) {
   );
 }
 
-export function BlockRenderer({ blocks }: { blocks: Block[] }) {
-  const { body, topics } = toNodes(blocks);
+export function BlockRenderer({ blocks, skipImage }: { blocks: Block[]; skipImage?: string }) {
+  // The page's lead image is shown in the page hero, so it is not repeated in the body.
+  const { body, topics } = toNodes(skipImage ? blocks.filter((b) => !(b.type === "img" && b.src === skipImage)) : blocks);
   return (
     <div className="prose-vedic">
       {body.map((n, i) => {

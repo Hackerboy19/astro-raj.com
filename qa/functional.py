@@ -53,10 +53,13 @@ with sync_playwright() as p:
         expect(d.locator("form:has(#lead-newsletter) [role=alert]")).to_contain_text("valid email")
     check("Newsletter validation message", newsletter_invalid)
 
-    def newsletter_unconfigured():
-        d.fill("#lead-newsletter", "test@example.com"); d.click("form:has(#lead-newsletter) button[type=submit]")
-        expect(d.locator("form:has(#lead-newsletter) [role=alert]")).to_contain_text("not connected", timeout=5000)
-    check("Newsletter reports 'not connected' honestly (no webhook configured)", newsletter_unconfigured)
+    def newsletter_stored():
+        import hashlib, pathlib
+        d.fill("#lead-newsletter", "News.Letter@Example.com"); d.click("form:has(#lead-newsletter) button[type=submit]")
+        expect(d.locator("form:has(#lead-newsletter)")).to_contain_text("subscribed", timeout=5000)
+        h = hashlib.sha256(b"news.letter@example.com").hexdigest()[:32]
+        assert pathlib.Path(f"/tmp/astro-leads/subscribers/{h}.json").exists(), "subscription not stored"
+    check("Newsletter sign-up is stored before success is shown", newsletter_stored)
 
     # Checkout
     def checkout():
@@ -75,9 +78,9 @@ with sync_playwright() as p:
             d.fill(f"#{k}", v)
         d.click("text=Continue")
         expect(d.get_by_text("How would you like to pay?")).to_be_visible()
-        d.click("button:has-text('Pay ₹')")
-        expect(d.get_by_text("Online payment is not available yet.")).to_be_visible(timeout=8000)
-        d.click("text=Bank transfer / NEFT / Paytm")
+        # No gateway configured: online payment is shown as unavailable and bank transfer is preselected.
+        expect(d.locator("button[aria-pressed]:has-text('Online payment')")).to_be_disabled()
+        expect(d.get_by_text("Not available yet", exact=True)).to_be_visible()
         expect(d.locator("text=IDBI BANK")).to_be_visible()
         expect(d.locator("text=Available on request").first).to_be_visible()
     check("Checkout: selection, price transition, validation, unconfigured gateway, bank details", checkout)
@@ -161,15 +164,17 @@ with sync_playwright() as p:
 
     def carousel():
         d.goto(BASE + "/", wait_until="load"); d.wait_for_timeout(1200)
-        d.locator("ul[aria-label='Customer feedback']").scroll_into_view_if_needed()
-        before = d.evaluate("document.querySelector(\"ul[aria-label='Customer feedback']\").scrollLeft")
-        d.click("button[aria-label='Next feedback']"); d.wait_for_timeout(900)
-        after = d.evaluate("document.querySelector(\"ul[aria-label='Customer feedback']\").scrollLeft")
-        assert after > before, (before, after)
-        assert d.locator("button[aria-label^='Go to feedback']").count() >= 1
-        qs = d.eval_on_selector_all("ul[aria-label='Customer feedback'] blockquote", "e=>e.map(x=>x.innerText)")
-        assert len(qs) == len(set(qs)), "duplicate slides"
-    c2("Homepage carousel: next button scrolls, pagination present, no duplicate slides", carousel)
+        fig = d.locator("figure[aria-label='Customer feedback']")
+        fig.scroll_into_view_if_needed(); d.wait_for_timeout(600)
+        seen = []
+        for _ in range(4):
+            seen.append(fig.locator("blockquote").inner_text())
+            d.click("button[aria-label='Next feedback']"); d.wait_for_timeout(900)
+        assert len(set(seen)) == 4, seen
+        assert fig.locator("blockquote").inner_text() == seen[0], "does not wrap to the first quote"
+        d.click("button[aria-label='Previous feedback']"); d.wait_for_timeout(900)
+        assert fig.locator("blockquote").inner_text() == seen[3]
+    c2("Homepage feedback: next/previous cycle through 4 distinct published quotes", carousel)
 
     def health():
         d.goto(BASE + "/remedies/blood-pressure-problem-solutions", wait_until="load")
@@ -191,7 +196,7 @@ with sync_playwright() as p:
     def footer():
         d.goto(BASE + "/", wait_until="load")
         f = d.locator("footer").inner_text().lower()
-        for s in ["quick links", "services", "free services", "prediction and remedies", "disclaimer", "privacy policy", "shop", "reviews"]:
+        for s in ["explore", "help", "contact", "services", "free services", "predictions", "remedies", "disclaimer", "privacy policy", "shop", "customer feedback", "newsletter"]:
             assert s in f, s
         hrefs = d.eval_on_selector_all("footer a[href^='/']", "e=>[...new Set(e.map(x=>x.getAttribute('href')))]")
         for h in hrefs:
@@ -213,8 +218,8 @@ with sync_playwright() as p:
     def portrait():
         # The portrait moved to the About page when the homepage was cut to seven sections.
         d.goto(BASE + "/about", wait_until="load"); d.wait_for_timeout(1500)
-        src = d.locator("img[alt*='founder of Astro Raj']").first.get_attribute("src")
-        assert "astro-raj-portrait-phone" in src, src
+        src = d.locator("img[alt*='known as Astro-Raj']").first.get_attribute("src")
+        assert "astrologer-rajesh-agarwal" in src, src
         d.goto(BASE + "/", wait_until="load"); d.wait_for_timeout(800)
         assert d.locator("img[src*='about-us-7894e9']").count() == 0, "purple group graphic still on homepage"
     c3("About section uses a genuine portrait, purple graphic removed", portrait)
@@ -244,9 +249,9 @@ with sync_playwright() as p:
 
     def ctaarrow():
         d.goto(BASE + "/", wait_until="load"); d.wait_for_timeout(1200)
-        read = "() => { const a = [...document.querySelectorAll('main a')].find(x => x.textContent.trim().startsWith('Request On-Call Consultation')); return getComputedStyle(a.querySelector('svg')).translate; }"
+        read = "() => { const a = [...document.querySelectorAll('main a')].find(x => x.textContent.trim().startsWith('Request a Consultation')); return getComputedStyle(a.querySelector('svg')).translate; }"
         a = d.evaluate(read)
-        btn = d.get_by_role("link", name="Request On-Call Consultation").first
+        btn = d.get_by_role("link", name="Request a Consultation").first
         bx = btn.bounding_box(); d.mouse.move(bx["x"] + bx["width"] / 2, bx["y"] + bx["height"] / 2); d.wait_for_timeout(700)
         bb = d.evaluate(read)
         assert a != bb and bb not in ("none", ""), (a, bb)

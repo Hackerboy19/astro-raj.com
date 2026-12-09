@@ -1,89 +1,102 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
-import { FOOTER_FREE, FOOTER_MORE, FOOTER_QUICK, FOOTER_SERVICES } from "@/lib/nav";
-import { SITE } from "@/lib/site";
+import { ArrowUpRight } from "lucide-react";
+import { SITE, whatsappLink } from "@/lib/site";
 import { BrandMark } from "./Header";
-import { FooterNav } from "./FooterNav";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { Reveal } from "@/components/motion/Motion";
+import { SocialIcons } from "./SocialIcons";
 
+const EXPLORE = [
+  { label: "About Astro Raj", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Free Services", href: "/free-services" },
+  { label: "Predictions", href: "/predictions" },
+  { label: "Remedies", href: "/remedies" },
+  { label: "Shop", href: "/store" },
+  { label: "Customer feedback", href: "/reviews" },
+];
+const HELP = [
+  { label: "Request a consultation", href: "/request-consultation" },
+  { label: "Contact", href: "/contact" },
+  { label: "Payment", href: "/payment" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Disclaimer", href: "/disclaimer" },
+];
+
+function Group({ title, links }: { title: string; links: { label: string; href: string }[] }) {
+  return (
+    <nav aria-label={title}>
+      <h2 className="text-[0.8rem] font-medium uppercase tracking-[0.18em] text-muted">{title}</h2>
+      <ul className="mt-5 space-y-1">
+        {links.map((l) => (
+          <li key={l.href}>
+            <Link href={l.href} className="link-underline inline-block py-1.5 text-[0.95rem] text-brown">
+              {l.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+/** Four balanced groups: brand + newsletter, explore, help, contact. Separate copyright bar. */
 export function Footer() {
   return (
-    <footer className="relative mt-24 border-t border-line bg-sand">
-      {/*
-        Proportional columns rather than equal ones: the brand and contact blocks hold more
-        content than the link lists, and the longest labels ("Commodity Market Prediction")
-        need the extra width. The track count matches the number of children exactly, so
-        nothing wraps into a second row and leaves dead space.
-      */}
-      <Reveal
-        y={16}
-        className="container-x grid grid-cols-1 gap-x-8 gap-y-10 py-16 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-12 xl:grid-cols-[1.3fr_0.85fr_1.1fr_0.9fr_1.15fr_1.35fr] xl:gap-x-10"
-      >
-        <div className="max-sm:order-1 sm:col-span-2 lg:col-span-3 xl:col-span-1">
+    <footer className="relative mt-0 bg-sand">
+      <div aria-hidden className="h-px w-full bg-gradient-to-r from-transparent via-gold/60 to-transparent" />
+      <Reveal y={16} className="container-x grid grid-cols-1 gap-x-10 gap-y-12 py-20 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_0.9fr_1.1fr]">
+        <div className="sm:col-span-2 lg:col-span-1">
           <Link href="/" aria-label={`${SITE.name} — home`} className="inline-block rounded-lg">
             <BrandMark />
           </Link>
-          <div className="mt-7 max-w-sm">
-            <p className="font-display text-[1.45rem] leading-tight text-brown">Sign up to our newsletter</p>
-            <p className="mt-1.5 text-[0.92rem] text-muted">Can&apos;t get enough? Just subscribe to our newsletter</p>
-            <LeadForm kind="newsletter" className="mt-4" />
+          <p className="mt-6 max-w-[34ch] font-display text-[1.4rem] leading-snug text-brown">
+            Online astrology consultancy started by {SITE.founder}, {SITE.india.city}.
+          </p>
+          <div className="mt-8 max-w-sm">
+            <p className="text-[0.95rem] font-medium text-brown">Newsletter</p>
+            <p className="mt-1 text-[0.88rem] text-muted">Occasional updates from Astro Raj by email.</p>
+            <LeadForm kind="newsletter" className="mt-3" />
           </div>
-          <h2 className="mt-9 text-[0.95rem] font-semibold text-brown">Follow Astro Raj</h2>
-          <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1">
-            {SITE.social.map((s) => (
-              <li key={s.label}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex min-h-11 items-center gap-1.5 text-[0.92rem] text-brown/80 transition-colors hover:text-terracotta sm:min-h-0 sm:py-1"
-                >
-                  {s.label}
-                  <ArrowUpRight aria-hidden className="size-3.5 shrink-0 -translate-x-0.5 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
 
-        <FooterNav title="Quick links" links={FOOTER_QUICK} className="max-sm:order-3" />
-        <FooterNav title="Services" links={FOOTER_SERVICES} className="max-sm:order-4" />
-        <FooterNav title="Free services" links={FOOTER_FREE} className="max-sm:order-5" />
-        <FooterNav title="Prediction and remedies" links={FOOTER_MORE} className="max-sm:order-6" />
+        <Group title="Explore" links={EXPLORE} />
+        <Group title="Help" links={HELP} />
 
-        <div className="max-sm:order-2 sm:col-span-2 lg:col-span-1">
-          <h2 className="text-[0.95rem] font-semibold text-brown">Get in touch</h2>
-          <ul className="mt-4 space-y-3.5 text-[0.92rem] leading-relaxed text-brown/80">
-            <li className="flex gap-2.5">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-terracotta" aria-hidden />
-              <span>
-                {SITE.india.street}, {SITE.india.city} - {SITE.india.postalCode}
-              </span>
+        <div>
+          <h2 className="text-[0.8rem] font-medium uppercase tracking-[0.18em] text-muted">Contact</h2>
+          <ul className="mt-5 space-y-4 text-[0.95rem] text-brown">
+            <li>
+              <span className="block text-[0.8rem] text-muted">Call or WhatsApp</span>
+              <a href={`tel:${SITE.primaryTel}`} className="link-underline">{SITE.primaryDisplay}</a>
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="ml-3 inline-flex items-center gap-0.5 text-[0.85rem] text-olive hover:underline">
+                WhatsApp <ArrowUpRight className="size-3.5" aria-hidden />
+              </a>
             </li>
-            <li className="flex gap-2.5">
-              <Phone className="mt-0.5 size-4 shrink-0 text-terracotta" aria-hidden />
-              <span>
-                <a href="tel:+911413599706" className="transition-colors hover:text-terracotta">0141-3599706</a>
-                <br />
-                <a href={`tel:${SITE.primaryTel}`} className="transition-colors hover:text-terracotta">{SITE.primaryDisplay}</a>
-              </span>
+            <li>
+              <span className="block text-[0.8rem] text-muted">Office phone</span>
+              <a href="tel:+911413599706" className="link-underline">0141-3599706</a>
             </li>
-            <li className="flex gap-2.5">
-              <Mail className="mt-0.5 size-4 shrink-0 text-terracotta" aria-hidden />
-              <a href={`mailto:${SITE.email}`} className="break-words transition-colors hover:text-terracotta">{SITE.email}</a>
+            <li>
+              <span className="block text-[0.8rem] text-muted">Email</span>
+              <a href={`mailto:${SITE.email}`} className="link-underline break-words">{SITE.email}</a>
+            </li>
+            <li>
+              <span className="block text-[0.8rem] text-muted">Office</span>
+              <address className="not-italic leading-relaxed">{SITE.india.street}, {SITE.india.city} {SITE.india.postalCode}</address>
             </li>
           </ul>
-
+          <SocialIcons className="mt-7" />
         </div>
       </Reveal>
 
-      <div className="border-t border-line">
-        <div className="container-x flex flex-col gap-2 py-6 pb-[calc(1.5rem+68px+env(safe-area-inset-bottom))] text-[0.82rem] text-muted sm:flex-row sm:items-center sm:justify-between tabbar-pad">
-          <p>© {new Date().getFullYear()}, All rights reserved by: {SITE.copyright}</p>
-          <p className="flex gap-5">
-            <Link href="/disclaimer" className="transition-colors hover:text-terracotta">Disclaimer</Link>
-            <Link href="/privacy-policy" className="transition-colors hover:text-terracotta">Privacy Policy</Link>
+      <div className="border-t border-brown/10 bg-sand-deep/40">
+        <div className="container-x flex flex-col gap-2 py-6 text-[0.82rem] text-muted sm:flex-row sm:items-center sm:justify-between tabbar-pad">
+          <p>© {new Date().getFullYear()} {SITE.copyright}. All rights reserved.</p>
+          <p className="flex gap-6">
+            <Link href="/privacy-policy" className="hover:text-terracotta">Privacy Policy</Link>
+            <Link href="/disclaimer" className="hover:text-terracotta">Disclaimer</Link>
+            <Link href="/contact" className="hover:text-terracotta">Contact</Link>
           </p>
         </div>
       </div>

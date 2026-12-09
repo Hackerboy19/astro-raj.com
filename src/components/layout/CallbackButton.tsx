@@ -31,8 +31,8 @@ export function CallbackButton({ services }: { services: string[] }) {
     };
   }, [open]);
 
-  // Pages that already show a callback or consultation form don't need the floating trigger.
-  if (pathname.startsWith("/admin") || pathname === "/request-consultation") return null;
+  // Pages that already show a callback or consultation form (home, contact, request page) do not need it.
+  if (pathname.startsWith("/admin") || ["/", "/request-consultation", "/contact"].includes(pathname)) return null;
 
   return (
     <>
@@ -41,7 +41,7 @@ export function CallbackButton({ services }: { services: string[] }) {
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className="group inline-flex items-center gap-2 rounded-full bg-terracotta px-4 py-3 text-sm font-semibold text-warm shadow-lift transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-terracotta-dark"
+        className="group inline-flex items-center gap-2 rounded-full bg-terracotta px-4 py-3 lg:hidden text-sm font-semibold text-warm shadow-lift transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-terracotta-dark"
       >
         <PhoneIncoming className="size-4 transition-transform duration-300 group-hover:-rotate-12" aria-hidden />
         <span>Request a callback</span>

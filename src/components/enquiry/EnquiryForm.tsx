@@ -31,13 +31,19 @@ type Props = {
   formName?: string;
   /** Prefix for field ids, so two forms can share a page. */
   idPrefix?: string;
+  /** A few optional topics as selectable chips, instead of a long dropdown. */
+  serviceChips?: readonly string[];
+  /** Optional preferred time to call (a preference, not a booking). */
+  callTime?: boolean;
 };
 
+export const CALL_TIMES = ["Any time", "Morning", "Afternoon", "Evening"] as const;
+
 type Fields = {
-  name: string; phone: string; email: string; service: string; concern: string; category: string; cards: string;
+  name: string; phone: string; email: string; service: string; concern: string; category: string; cards: string; callTime: string;
   preferredDate: string; preferredTime: string; message: string; consent: boolean; website: string;
 };
-const EMPTY: Fields = { name: "", phone: "", email: "", service: "", concern: "", category: "", cards: "1", preferredDate: "", preferredTime: "", message: "", consent: false, website: "" };
+const EMPTY: Fields = { name: "", phone: "", email: "", service: "", concern: "", category: "", cards: "1", callTime: "", preferredDate: "", preferredTime: "", message: "", consent: false, website: "" };
 type Errors = Partial<Record<keyof Fields | "cards" | "category", string>>;
 
 const SUCCESS_EVENT: Record<LeadKind, AnalyticsEvent> = {
@@ -63,6 +69,8 @@ export function EnquiryForm({
   compact = false,
   formName,
   idPrefix = "eq",
+  serviceChips,
+  callTime = false,
 }: Props) {
   const resolvedKind: LeadKind = kind ?? (service ? "service" : "consultation");
   const form = formName ?? resolvedKind;
@@ -113,7 +121,7 @@ export function EnquiryForm({
           phone: f.phone,
           email: f.email,
           concern: f.concern,
-          details: extra === "prashna" ? { category: f.category } : extra === "tarot" ? { cards: f.cards } : undefined,
+          details: extra === "prashna" ? { category: f.category } : extra === "tarot" ? { cards: f.cards } : callTime && f.callTime ? { callTime: f.callTime } : undefined,
           preferredDate: f.preferredDate,
           preferredTime: f.preferredTime,
           message: f.message,
@@ -230,6 +238,36 @@ export function EnquiryForm({
             options={serviceOptions}
             className={wide}
           />
+        )}
+        {serviceChips && (
+          <fieldset className={wide}>
+            <legend className="text-sm font-medium text-brown">
+              Topic <span className="ml-1 font-normal text-muted">(Optional)</span>
+            </legend>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {serviceChips.map((c) => {
+                const on = f.service === c;
+                return (
+                  <button
+                    key={c}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => { touch(); setF((p) => ({ ...p, service: on ? "" : c })); }}
+                    className={clsx(
+                      "rounded-full border px-4 py-2 text-[0.85rem] transition-[background-color,border-color,color,box-shadow] duration-300",
+                      on ? "border-terracotta bg-terracotta text-warm shadow-soft" : "border-brown/15 bg-warm text-brown hover:border-terracotta/50",
+                    )}
+                  >
+                    {on && <Check className="-ml-1 mr-1 inline size-3.5" aria-hidden />}
+                    {c}
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+        )}
+        {callTime && (
+          <Select id={`${idPrefix}-calltime`} label="Preferred time to call" hint="Optional" value={f.callTime} onChange={set("callTime")} options={CALL_TIMES} className={wide} />
         )}
         {extra === "prashna" && (
           <Select id={`${idPrefix}-category`} label="Question related to ?" required value={f.category} onChange={set("category")} error={errors.category} options={PRASHNA_CATEGORIES} className={wide} />
@@ -371,7 +409,7 @@ function Select({
     <div className={className}>
       <Label id={id} label={label} required={required} hint={hint} />
       <select id={id} value={value} onChange={onChange} aria-invalid={!!error} aria-describedby={error ? `${id}-err` : undefined} className={clsx(control(error), "appearance-auto")}>
-        {!id.endsWith("-cards") && <option value="">{required ? "Please choose" : "Not sure / general"}</option>}
+        {!id.endsWith("-cards") && <option value="">{required ? "Please choose" : id.endsWith("-calltime") ? "No preference" : "Not sure / general"}</option>}
         {options.map((o) => (
           <option key={o} value={o}>{o}</option>
         ))}
