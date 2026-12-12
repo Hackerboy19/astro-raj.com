@@ -18,9 +18,9 @@ export function BrandMark({ compact = false }: { compact?: boolean }) {
         <Image src="/brand-emblem.png" alt="" width={170} height={144} className="h-9 w-auto" priority />
       </span>
       <span className="leading-none">
-        <span className="block font-display text-[1.55rem] font-semibold tracking-tight text-brown">{SITE.name}</span>
+        <span className="block font-display text-display-8 font-semibold tracking-tight text-brown">{SITE.name}</span>
         {!compact && (
-          <span className="mt-1 hidden text-[0.72rem] font-medium text-muted sm:block">{SITE.tagline}</span>
+          <span className="mt-1 hidden text-xs font-medium text-muted sm:block">{SITE.tagline}</span>
         )}
       </span>
     </span>
@@ -29,12 +29,13 @@ export function BrandMark({ compact = false }: { compact?: boolean }) {
 
 /** Three bars that morph into a cross. Transforms only, so reduced motion simply snaps. */
 function MenuIcon({ open }: { open: boolean }) {
-  const bar = "absolute left-1/2 h-px w-5 -translate-x-1/2 bg-current transition-[translate,rotate,opacity,top] duration-300 ease-[var(--ease-out-soft)]";
+  const bar =
+    "absolute left-1/2 top-1/2 h-px w-5 -translate-x-1/2 bg-current transition-[translate,rotate,opacity] duration-300";
   return (
     <span aria-hidden className="relative block size-5">
-      <span className={clsx(bar, open ? "top-1/2 rotate-45" : "top-[6px]")} />
-      <span className={clsx(bar, "top-1/2", open && "opacity-0")} />
-      <span className={clsx(bar, open ? "top-1/2 -rotate-45" : "top-[13px]")} />
+      <span className={clsx(bar, open ? "translate-y-0 rotate-45" : "-translate-y-[4px]")} />
+      <span className={clsx(bar, "translate-y-0", open && "opacity-0")} />
+      <span className={clsx(bar, open ? "translate-y-0 -rotate-45" : "translate-y-[4px]")} />
     </span>
   );
 }
@@ -105,7 +106,7 @@ export function Header({ nav }: { nav: NavGroup[] }) {
                   <div className="flex items-center">
                     <Link
                       href={item.href}
-                      className={clsx("relative px-3 py-2 text-[0.88rem] font-medium transition-colors", active ? "text-terracotta" : "text-brown hover:text-terracotta")}
+                      className={clsx("relative px-3 py-2 text-sm font-medium transition-colors", active ? "text-terracotta" : "text-brown hover:text-terracotta")}
                     >
                       {item.label}
                       {active && (
@@ -132,7 +133,7 @@ export function Header({ nav }: { nav: NavGroup[] }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/request-consultation" className="btn-primary hidden !px-5 !py-2.5 text-[0.84rem] sm:inline-flex">
+          <Link href="/request-consultation" className="btn-primary hidden !px-5 !py-2.5 text-sm sm:inline-flex">
             <Phone className="size-4" aria-hidden /> Request Consultation
           </Link>
           <button

@@ -14,7 +14,7 @@ export default async function AdminLeadsPage({ searchParams }: { searchParams: P
   return (
     <div className="container-x py-14">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
-        <h1 className="display text-[2.4rem]">Consultation enquiries</h1>
+        <h1 className="display text-display-5">Consultation enquiries</h1>
         {signedIn && (
           <form action="/api/admin/session" method="post">
             <input type="hidden" name="signout" value="1" />

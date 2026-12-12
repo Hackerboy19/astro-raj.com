@@ -65,7 +65,7 @@ with sync_playwright() as p:
         d.click("text=Tarot card reading")
         d.click("button[aria-label=More]"); d.click("button[aria-label=More]")
         d.wait_for_timeout(900)
-        expect(d.locator("aside .font-display.text-5xl")).to_have_text("₹1,500")
+        expect(d.locator("aside .font-display.text-display-4")).to_have_text("₹1,500")
         d.click("text=Other amount"); d.click("text=Continue")
         expect(d.locator("#amount-err")).to_be_visible()
         d.fill("#amount", "750"); d.click("text=Continue")
@@ -211,12 +211,12 @@ with sync_playwright() as p:
         except Exception as e: r3.append(("FAIL", name, (str(e) or repr(e)).replace(chr(10)," ")[:160]))
 
     def portrait():
-        d.goto(BASE + "/", wait_until="load"); d.wait_for_timeout(1500)
-        d.get_by_role("heading", name="Mr. Rajesh Agarwal").first.scroll_into_view_if_needed(); d.wait_for_timeout(900)
-        src = d.locator("img[alt*='founder of Astro Raj']").get_attribute("src")
+        d.goto(BASE + "/about", wait_until="load"); d.wait_for_timeout(1500)
+        src = d.locator("img[alt*='founder of Astro Raj']").first.get_attribute("src")
         assert "astro-raj-portrait-phone" in src, src
+        d.goto(BASE + "/", wait_until="load"); d.wait_for_timeout(800)
         assert d.locator("img[src*='about-us-7894e9']").count() == 0, "purple group graphic still on homepage"
-    c3("About section uses a genuine portrait, purple graphic removed", portrait)
+    c3("/about uses the genuine portrait; purple graphic off the homepage", portrait)
 
     def arrows():
         d.goto(BASE + "/services", wait_until="load"); d.wait_for_timeout(1500)
@@ -243,9 +243,9 @@ with sync_playwright() as p:
 
     def ctaarrow():
         d.goto(BASE + "/", wait_until="load"); d.wait_for_timeout(1200)
-        read = "() => { const a = [...document.querySelectorAll('a')].find(x => x.textContent.trim().startsWith('See the services')); return getComputedStyle(a.querySelector('svg')).translate; }"
+        read = "() => { const a = [...document.querySelectorAll('a')].find(x => x.textContent.trim().startsWith('Request an On-Call Consultation')); return getComputedStyle(a.querySelector('svg')).translate; }"
         a = d.evaluate(read)
-        btn = d.get_by_role("link", name="See the services")
+        btn = d.get_by_role("link", name="Request an On-Call Consultation").first
         bx = btn.bounding_box(); d.mouse.move(bx["x"] + bx["width"] / 2, bx["y"] + bx["height"] / 2); d.wait_for_timeout(700)
         bb = d.evaluate(read)
         assert a != bb and bb not in ("none", ""), (a, bb)

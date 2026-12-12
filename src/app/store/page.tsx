@@ -33,7 +33,7 @@ export default function StorePage() {
               <span className="grid grid-cols-1 size-11 place-items-center rounded-full bg-sand text-terracotta" aria-hidden>
                 <Icon className="size-5" />
               </span>
-              <p className="display text-xl capitalize leading-snug">{name}</p>
+              <p className="display text-display-9 capitalize leading-snug">{name}</p>
               <span className="mt-auto text-xs text-muted">No products listed yet</span>
             </StaggerItem>
           ))}

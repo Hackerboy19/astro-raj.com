@@ -66,7 +66,7 @@ export function ContentPage({ page, crumbs, related, portrait }: { page: SourceP
         <aside className="lg:sticky lg:top-[calc(var(--header-h)+24px)] lg:self-start">
           <Reveal className="card overflow-hidden">
             <div className="bg-brown px-6 py-5 text-warm">
-              <p className="font-display text-[1.7rem] leading-tight">Book your appointment</p>
+              <p className="font-display text-display-7 leading-tight">Book your appointment</p>
               <p className="mt-1.5 text-sm text-warm/70">Astro Raj answers on the phone and on WhatsApp.</p>
             </div>
             <div className="space-y-2 p-4">
@@ -133,7 +133,7 @@ export function PendingContent({ note }: { note?: string }) {
   return (
     <div className="rounded-2xl border border-dashed border-brown/20 bg-warm p-10 text-center">
       <Clock3 className="mx-auto size-8 text-gold" aria-hidden />
-      <p className="display mt-4 text-2xl">Content coming soon</p>
+      <p className="display mt-4 text-display-8">Content coming soon</p>
       <p className="mx-auto mt-2 max-w-md text-sm text-muted">{note || "Details for this page are being prepared. For information, please call or WhatsApp us."}</p>
       <a href={`tel:${SITE.primaryTel}`} className="btn-primary mt-6">
         <Phone className="size-4" aria-hidden /> {SITE.primaryDisplay}

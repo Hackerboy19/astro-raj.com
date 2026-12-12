@@ -7,7 +7,7 @@ export type Crumb = { name: string; path: string };
 
 export function PageHero({ title, crumbs, intro }: { title: string; crumbs: Crumb[]; intro?: string }) {
   return (
-    <section className="relative overflow-hidden border-b border-line bg-gradient-to-b from-sand/70 to-ivory">
+    <section className="relative overflow-hidden border-b border-line bg-sand/60">
       <Ornament className="pointer-events-none absolute -right-24 -top-24 size-[420px] text-gold/25" />
       <div className="container-x relative py-14 sm:py-20">
         <nav aria-label="Breadcrumb">
@@ -24,7 +24,7 @@ export function PageHero({ title, crumbs, intro }: { title: string; crumbs: Crum
             ))}
           </ol>
         </nav>
-        <SplitHeading text={title} className="display mt-7 max-w-4xl text-[2.6rem] leading-[1.02] sm:text-[3.5rem] lg:text-[4.1rem]" />
+        <SplitHeading text={title} className="display mt-7 max-w-4xl text-display-5 leading-[1.02] sm:text-display-3 lg:text-display-2" />
         {intro && (
           <Reveal delay={0.25}>
             <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-muted">{intro}</p>

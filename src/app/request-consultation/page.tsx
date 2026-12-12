@@ -40,14 +40,14 @@ export default function RequestConsultationPage() {
 
         <aside className="lg:sticky lg:top-[calc(var(--header-h)+24px)] lg:self-start">
           <Reveal delay={0.1} className="card p-6">
-            <h2 className="font-display text-[1.5rem] leading-tight text-brown">How it works</h2>
+            <h2 className="font-display text-display-8 leading-tight text-brown">How it works</h2>
             <ol className="mt-5 space-y-5">
               {STEPS.map((s, i) => (
                 <li key={s.title} className="flex gap-3.5">
                   <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-sand font-display text-sm text-terracotta">{i + 1}</span>
                   <span>
                     <span className="block text-sm font-semibold text-brown">{s.title}</span>
-                    <span className="mt-0.5 block text-[0.86rem] leading-relaxed text-muted">{s.text}</span>
+                    <span className="mt-0.5 block text-sm leading-relaxed text-muted">{s.text}</span>
                   </span>
                 </li>
               ))}

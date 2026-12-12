@@ -34,13 +34,13 @@ export function FooterNav({ title, links, className }: { title: string; links: N
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
           aria-controls={id}
-          className="flex min-h-11 w-full items-center justify-between gap-3 text-left text-[0.95rem] font-semibold text-brown"
+          className="flex min-h-11 w-full items-center justify-between gap-3 text-left text-sm font-semibold text-brown"
         >
           {title}
           <ChevronDown className={clsx("size-4 text-muted transition-transform duration-300", open && "rotate-180")} aria-hidden />
         </button>
       ) : (
-        <h2 className="text-[0.95rem] font-semibold text-brown">{title}</h2>
+        <h2 className="text-sm font-semibold text-brown">{title}</h2>
       )}
       <ul
         id={id}
@@ -51,9 +51,9 @@ export function FooterNav({ title, links, className }: { title: string; links: N
           <li key={l.href}>
             <Link
               href={l.href}
-              className="group inline-flex items-center gap-2 py-1 text-[0.92rem] leading-snug text-brown/80 transition-colors hover:text-terracotta max-sm:min-h-11 max-sm:py-2"
+              className="group inline-flex items-center gap-2 py-1 text-sm leading-snug text-brown/80 transition-colors hover:text-terracotta max-sm:min-h-11 max-sm:py-2"
             >
-              <span aria-hidden className="h-px w-0 bg-terracotta transition-all duration-300 group-hover:w-3" />
+              <span aria-hidden className="h-px w-3 shrink-0 -translate-x-1 bg-terracotta opacity-0 transition-[translate,opacity] duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
               {l.label}
             </Link>
           </li>

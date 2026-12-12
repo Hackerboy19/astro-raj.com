@@ -65,7 +65,7 @@ export function LeadTable({ initial }: { initial: Lead[] }) {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <code className="font-mono text-sm tracking-wider text-terracotta-dark">{l.id}</code>
-                  <p className="mt-1 font-display text-[1.35rem] leading-tight text-brown">{l.name}</p>
+                  <p className="mt-1 font-display text-display-9 leading-tight text-brown">{l.name}</p>
                   <p className="text-sm text-muted">
                     <a href={`tel:${l.phone.replace(/\s/g, "")}`} className="hover:text-terracotta">{l.phone}</a>
                     {" · "}
@@ -75,8 +75,8 @@ export function LeadTable({ initial }: { initial: Lead[] }) {
                 <span className={clsx("rounded-full border px-3 py-1 text-xs font-semibold", TONE[l.status])}>{l.status}</span>
               </div>
 
-              <p className="mt-4 whitespace-pre-line text-[0.95rem] leading-relaxed text-brown/85">{l.concern}</p>
-              {l.message && <p className="mt-2 whitespace-pre-line text-[0.9rem] leading-relaxed text-muted">{l.message}</p>}
+              <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-brown/85">{l.concern}</p>
+              {l.message && <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-muted">{l.message}</p>}
 
               <dl className="mt-4 flex flex-wrap gap-x-7 gap-y-1 text-xs text-muted">
                 <div><dt className="inline">Submitted: </dt><dd className="inline">{new Date(l.createdAt).toLocaleString("en-IN")}</dd></div>
@@ -87,7 +87,7 @@ export function LeadTable({ initial }: { initial: Lead[] }) {
               {l.notes.length > 0 && (
                 <ul className="mt-4 space-y-2 border-l-2 border-gold/40 pl-4">
                   {l.notes.map((n, i) => (
-                    <li key={i} className="text-[0.88rem] leading-relaxed text-brown/85">
+                    <li key={i} className="text-sm leading-relaxed text-brown/85">
                       <span className="text-muted">{new Date(n.at).toLocaleString("en-IN")} — </span>
                       {n.text}
                     </li>

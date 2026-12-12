@@ -20,7 +20,7 @@ export function MobileTabBar() {
   const isRequest = pathname === "/request-consultation";
   const isContact = pathname === "/contact";
 
-  const tab = "flex min-h-[56px] flex-1 flex-col items-center justify-center gap-1 px-1 pt-1.5 text-[0.68rem] font-medium transition-colors";
+  const tab = "flex min-h-[56px] flex-1 flex-col items-center justify-center gap-1 px-1 pt-1.5 text-xs font-medium transition-colors";
   const on = "text-terracotta";
   const off = "text-muted hover:text-brown";
 

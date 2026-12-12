@@ -63,7 +63,7 @@ export function SectionIndex({ section, groups }: { section: S; groups?: string[
         {sets.map((set) => (
           <section key={set.title} className="mb-16 last:mb-0" aria-labelledby={set.title ? `g-${set.title}` : undefined}>
             {set.title && (
-              <h2 id={`g-${set.title}`} className="display mb-8 border-t border-line pt-6 text-[1.9rem]">
+              <h2 id={`g-${set.title}`} className="display mb-8 border-t border-line pt-6 text-display-7">
                 {set.title}
               </h2>
             )}
@@ -108,10 +108,10 @@ export function ServiceCard({ page }: { page: SourcePage }) {
       </span>
       <span className="flex flex-1 flex-col px-3 pb-2 pt-5">
         <span className="flex items-start justify-between gap-3">
-          <h3 className="display text-[1.4rem] leading-snug transition-colors group-hover:text-terracotta">{page.label}</h3>
-          <ArrowRight aria-hidden className="mt-1.5 size-4 shrink-0 -translate-x-1 text-terracotta opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
+          <h3 className="display text-display-8 leading-snug transition-colors group-hover:text-terracotta">{page.label}</h3>
+          <ArrowRight aria-hidden className="mt-1.5 size-4 shrink-0 -translate-x-1 text-terracotta opacity-0 transition-[translate,opacity] duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
         </span>
-        {text && <p className="mt-2 line-clamp-3 text-[0.92rem] leading-relaxed text-muted">{text}</p>}
+        {text && <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{text}</p>}
       </span>
     </Link>
   );

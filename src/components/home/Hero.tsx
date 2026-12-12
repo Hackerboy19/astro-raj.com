@@ -45,16 +45,15 @@ export function Hero({ words }: { words: string[] }) {
 
   return (
     <section className="relative overflow-hidden">
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_60%_at_85%_20%,rgb(243_235_221)_0%,transparent_70%)]" />
       <div className="container-x relative grid grid-cols-1 items-center gap-12 pb-20 pt-10 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-28">
         <div>
-          <h1 className="display text-[3.1rem] leading-[0.98] sm:text-[4.4rem] lg:text-[5.4rem]">
+          <h1 className="display max-w-[680px] text-display-4 leading-[0.98] sm:text-display-2 lg:text-display-1">
             <span className="block overflow-hidden pb-1">
               <motion.span data-motion className="block" initial={reduce ? false : { y: "100%" }} animate={{ y: 0 }} transition={{ duration: 1, delay: 0.1, ease: EASE }}>
                 Raise your
               </motion.span>
             </span>
-            <span className="relative block h-[1.08em] overflow-hidden italic text-terracotta">
+            <span className="relative block h-[1.08em] overflow-hidden text-terracotta">
               <span className="sr-only">{words.join(" ")}</span>
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
@@ -71,10 +70,10 @@ export function Hero({ words }: { words: string[] }) {
               </AnimatePresence>
             </span>
           </h1>
-          <motion.p data-motion className="mt-7 font-display text-[1.6rem] leading-snug text-terracotta-dark sm:text-[1.8rem]" {...fade(0.3)}>
+          <motion.p data-motion className="mt-7 max-w-[680px] font-display text-display-8 leading-snug text-terracotta-dark sm:text-display-7" {...fade(0.3)}>
             On-Call Astrology Consultation
           </motion.p>
-          <motion.p data-motion className="mt-4 max-w-[46ch] text-[1.02rem] leading-[1.75] text-muted" {...fade(0.4)}>
+          <motion.p data-motion className="mt-4 max-w-[46ch] text-base leading-[1.75] text-muted" {...fade(0.4)}>
             Request a personal consultation for whatever you need guidance on, at a time you prefer. Astro Raj will
             contact you to confirm availability.
           </motion.p>
@@ -115,9 +114,9 @@ export function Hero({ words }: { words: string[] }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.9, ease: EASE }}
           >
-            <span className="grid grid-cols-1 size-11 shrink-0 place-items-center rounded-full bg-sand font-display text-xl text-terracotta" aria-hidden>✦</span>
+            <span className="grid grid-cols-1 size-11 shrink-0 place-items-center rounded-full bg-sand font-display text-display-9 text-terracotta" aria-hidden>✦</span>
             <span>
-              <span className="block font-display text-[1.25rem] leading-tight">{SITE.founder}</span>
+              <span className="block font-display text-display-9 leading-tight">{SITE.founder}</span>
               <span className="text-xs text-muted">Renowned as Astro-Raj</span>
             </span>
           </motion.div>

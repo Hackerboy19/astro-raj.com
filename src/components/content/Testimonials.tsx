@@ -92,7 +92,7 @@ export function TestimonialCarousel({ items }: { items: string[] }) {
           <li key={i} className="w-[min(86vw,360px)] shrink-0 snap-start">
             <figure className="card flex h-full min-h-[11rem] flex-col p-7">
               <Quote className="size-5 text-gold" aria-hidden />
-              <blockquote className="mt-4 font-display text-[1.25rem] leading-[1.45] text-brown">{t}</blockquote>
+              <blockquote className="mt-4 font-display text-display-9 leading-[1.45] text-brown">{t}</blockquote>
             </figure>
           </li>
         ))}
@@ -107,7 +107,7 @@ export function TestimonialCarousel({ items }: { items: string[] }) {
               onClick={() => goTo(i)}
               aria-label={`Go to feedback ${i + 1} of ${pages}`}
               aria-current={i === index ? "true" : undefined}
-              className={clsx("h-1.5 rounded-full transition-all duration-300", i === index ? "w-7 bg-terracotta" : "w-3 bg-brown/20 hover:bg-brown/40")}
+              className={clsx("h-1.5 w-7 rounded-full transition-[scale,background-color] duration-300", i === index ? "scale-x-100 bg-terracotta" : "scale-x-[0.43] bg-brown/20 hover:bg-brown/40")}
             />
           ))}
         </div>
@@ -122,7 +122,7 @@ export function TestimonialGrid({ items }: { items: string[] }) {
       {items.map((t, i) => (
         <li key={i} className="card mb-5 break-inside-avoid p-6">
           <Quote className="size-5 text-gold" aria-hidden />
-          <blockquote className="mt-4 font-display text-[1.3rem] leading-[1.45] text-brown">{t}</blockquote>
+          <blockquote className="mt-4 font-display text-display-9 leading-[1.45] text-brown">{t}</blockquote>
         </li>
       ))}
     </ul>

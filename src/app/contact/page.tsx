@@ -23,8 +23,8 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Reveal className="card p-7 sm:p-9">
             <p className="text-sm font-semibold text-terracotta">{india.label}</p>
-            <h2 className="display mt-2 text-[2rem]">{SITE.name}</h2>
-            <dl className="mt-6 space-y-4 text-[0.95rem]">
+            <h2 className="display mt-2 text-display-6">{SITE.name}</h2>
+            <dl className="mt-6 space-y-4 text-sm">
               <Row icon={<MapPin className="size-4" />} label="Contact Person">{india.contactPerson}</Row>
               <Row icon={<MapPin className="size-4" />} label="Address">
                 {india.street}, {india.city} - {india.postalCode}
@@ -46,8 +46,8 @@ export default function ContactPage() {
 
           <Reveal delay={0.1} className="card p-7 sm:p-9">
             <p className="text-sm font-semibold text-terracotta">{usa.label}</p>
-            <h2 className="display mt-2 text-[2rem]">{SITE.name}</h2>
-            <dl className="mt-6 space-y-4 text-[0.95rem]">
+            <h2 className="display mt-2 text-display-6">{SITE.name}</h2>
+            <dl className="mt-6 space-y-4 text-sm">
               <Row icon={<MapPin className="size-4" />} label="Contact Person">{usa.contactPerson}</Row>
               <Row icon={<MapPin className="size-4" />} label="Address">
                 {usa.street}, {usa.city} {usa.region} {usa.postalCode} USA
@@ -76,7 +76,7 @@ export default function ContactPage() {
             />
           </Reveal>
           <Reveal delay={0.1} className="card flex flex-col justify-center p-7 sm:p-9">
-            <h2 className="display text-2xl">Submit Your Phone No. and We will Call You</h2>
+            <h2 className="display text-display-8">Submit Your Phone No. and We will Call You</h2>
             <LeadForm kind="callback" className="mt-5" />
           </Reveal>
         </div>

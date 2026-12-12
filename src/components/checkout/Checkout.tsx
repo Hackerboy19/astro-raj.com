@@ -98,7 +98,7 @@ export function Checkout() {
           <motion.div key={step} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.3 }}>
             {step === 0 && (
               <fieldset>
-                <legend className="display text-2xl">What are you paying for?</legend>
+                <legend className="display text-display-8">What are you paying for?</legend>
                 <div className="mt-6 grid grid-cols-1 gap-3">
                   {PAY_ITEMS.map((it) => {
                     const selected = it.id === item.id;
@@ -117,7 +117,7 @@ export function Checkout() {
                         <span className="flex-1">
                           <span className="flex flex-wrap items-baseline justify-between gap-2">
                             <span className="font-semibold text-brown">{it.label}</span>
-                            <span className="font-display text-xl text-terracotta-dark">{it.unitAmountINR !== null ? `${inr(it.unitAmountINR)}${it.unitLabel ? ` ${it.unitLabel}` : ""}` : "Enter amount"}</span>
+                            <span className="font-display text-display-9 text-terracotta-dark">{it.unitAmountINR !== null ? `${inr(it.unitAmountINR)}${it.unitLabel ? ` ${it.unitLabel}` : ""}` : "Enter amount"}</span>
                           </span>
                           <span className="mt-1 block text-xs leading-relaxed text-muted">{it.sourceText}</span>
                         </span>
@@ -149,7 +149,7 @@ export function Checkout() {
 
             {step === 1 && (
               <fieldset>
-                <legend className="display text-2xl">Fill your billing information</legend>
+                <legend className="display text-display-8">Fill your billing information</legend>
                 <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {FIELDS.map((f) => (
                     <div key={f.key} className={f.wide ? "sm:col-span-2" : undefined}>
@@ -173,7 +173,7 @@ export function Checkout() {
 
             {step === 2 && (
               <div>
-                <h2 className="display text-2xl">How would you like to pay?</h2>
+                <h2 className="display text-display-8">How would you like to pay?</h2>
                 <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {([
                     { id: "online", label: "Online payment", icon: CreditCard, note: "Payment gateway" },
@@ -235,7 +235,7 @@ export function Checkout() {
         <div className="card overflow-hidden">
           <div className="bg-brown p-6 text-warm">
             <p className="text-sm text-warm/60">Total</p>
-            <p className="mt-1 font-display text-5xl"><AnimatedPrice value={total} /></p>
+            <p className="mt-1 font-display text-display-4"><AnimatedPrice value={total} /></p>
           </div>
           <dl className="space-y-3 p-6 text-sm">
             <div className="flex justify-between gap-4"><dt className="text-muted">Item</dt><dd className="text-right font-medium">{item.label}</dd></div>

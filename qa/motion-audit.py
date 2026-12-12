@@ -198,10 +198,17 @@ with sync_playwright() as p:
         link=d.locator("footer a[href='/about']").first
         rule=link.locator("span").first
         a=rule.evaluate("e=>getComputedStyle(e).width")
+        a_opacity=rule.evaluate("e=>getComputedStyle(e).opacity")
+        t_b=rule.evaluate("e=>getComputedStyle(e).translate")
         link.hover(); d.wait_for_timeout(600)
         c=rule.evaluate("e=>getComputedStyle(e).width")
-        assert a!=c, f"link hover static ({a})"
-        return f"gold rule grows {a} -> {c}"
+        # The rule now holds a fixed width (so the label never reflows on hover) and
+        # reveals with opacity and translate instead. Measure those.
+        o_b, o_a = a_opacity, rule.evaluate("e=>getComputedStyle(e).opacity")
+        t_a = rule.evaluate("e=>getComputedStyle(e).translate")
+        assert o_b != o_a, f"link hover static (opacity {o_b})"
+        assert a == c, f"link hover reflows the label ({a} -> {c})"
+        return f"gold rule fades in {o_b} -> {o_a}, translate {t_b} -> {t_a}, no reflow ({c})"
     check("Footer","Link hover effect",footer_hover)
 
     def social_hover():

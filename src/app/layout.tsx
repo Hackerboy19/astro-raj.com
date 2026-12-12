@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource/cormorant-garamond/500.css";
 import "@fontsource/cormorant-garamond/600.css";
-import "@fontsource/cormorant-garamond/600-italic.css";
 import "@fontsource-variable/inter";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";

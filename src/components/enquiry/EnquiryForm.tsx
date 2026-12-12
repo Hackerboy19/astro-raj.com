@@ -63,7 +63,7 @@ export function EnquiryForm({ service, withSchedule = false, concernLabel, submi
   if (state === "done") {
     return (
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="rounded-xl border border-olive/30 bg-olive/[0.07] p-6">
-        <p className="flex items-center gap-2 font-display text-[1.5rem] text-brown">
+        <p className="flex items-center gap-2 font-display text-display-8 text-brown">
           <Check className="size-5 text-olive" aria-hidden /> Request received
         </p>
         <p className="mt-2 text-sm leading-relaxed text-brown/85">{result?.message}</p>
@@ -71,7 +71,7 @@ export function EnquiryForm({ service, withSchedule = false, concernLabel, submi
           <div className="mt-4">
             <p className="text-xs text-muted">Your enquiry number</p>
             <div className="mt-1 flex items-center gap-2">
-              <code className="rounded-md bg-warm px-3 py-2 font-mono text-[1.05rem] tracking-wider text-brown">{result.id}</code>
+              <code className="rounded-md bg-warm px-3 py-2 font-mono text-base tracking-wider text-brown">{result.id}</code>
               <button
                 type="button"
                 onClick={() => {
@@ -103,7 +103,7 @@ export function EnquiryForm({ service, withSchedule = false, concernLabel, submi
       {service && (
         <div className="mb-5 rounded-lg border border-line bg-sand/60 px-4 py-3">
           <p className="text-xs text-muted">Enquiry about</p>
-          <p className="font-display text-[1.2rem] leading-tight text-brown">{service}</p>
+          <p className="font-display text-display-9 leading-tight text-brown">{service}</p>
         </div>
       )}
 

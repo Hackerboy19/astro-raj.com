@@ -25,11 +25,11 @@ export function Footer() {
             <BrandMark />
           </Link>
           <div className="mt-7 max-w-sm">
-            <p className="font-display text-[1.45rem] leading-tight text-brown">Sign up to our newsletter</p>
-            <p className="mt-1.5 text-[0.92rem] text-muted">Can&apos;t get enough? Just subscribe to our newsletter</p>
+            <p className="font-display text-display-8 leading-tight text-brown">Sign up to our newsletter</p>
+            <p className="mt-1.5 text-sm text-muted">Can&apos;t get enough? Just subscribe to our newsletter</p>
             <LeadForm kind="newsletter" className="mt-4" />
           </div>
-          <h2 className="mt-9 text-[0.95rem] font-semibold text-brown">Follow Astro Raj</h2>
+          <h2 className="mt-9 text-sm font-semibold text-brown">Follow Astro Raj</h2>
           <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1">
             {SITE.social.map((s) => (
               <li key={s.label}>
@@ -37,10 +37,10 @@ export function Footer() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex min-h-11 items-center gap-1.5 text-[0.92rem] text-brown/80 transition-colors hover:text-terracotta sm:min-h-0 sm:py-1"
+                  className="group inline-flex min-h-11 items-center gap-1.5 text-sm text-brown/80 transition-colors hover:text-terracotta sm:min-h-0 sm:py-1"
                 >
                   {s.label}
-                  <ArrowUpRight aria-hidden className="size-3.5 shrink-0 -translate-x-0.5 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
+                  <ArrowUpRight aria-hidden className="size-3.5 shrink-0 -translate-x-0.5 opacity-0 transition-[translate,opacity] duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
                 </a>
               </li>
             ))}
@@ -53,8 +53,8 @@ export function Footer() {
         <FooterNav title="Prediction and remedies" links={FOOTER_MORE} className="max-sm:order-6" />
 
         <div className="max-sm:order-2 sm:col-span-2 lg:col-span-1">
-          <h2 className="text-[0.95rem] font-semibold text-brown">Get in touch</h2>
-          <ul className="mt-4 space-y-3.5 text-[0.92rem] leading-relaxed text-brown/80">
+          <h2 className="text-sm font-semibold text-brown">Get in touch</h2>
+          <ul className="mt-4 space-y-3.5 text-sm leading-relaxed text-brown/80">
             <li className="flex gap-2.5">
               <MapPin className="mt-0.5 size-4 shrink-0 text-terracotta" aria-hidden />
               <span>
@@ -79,7 +79,7 @@ export function Footer() {
       </Reveal>
 
       <div className="border-t border-line">
-        <div className="container-x flex flex-col gap-2 py-6 pb-[calc(1.5rem+68px+env(safe-area-inset-bottom))] text-[0.82rem] text-muted sm:flex-row sm:items-center sm:justify-between md:pb-6">
+        <div className="container-x flex flex-col gap-2 py-6 pb-[calc(1.5rem+68px+env(safe-area-inset-bottom))] text-sm text-muted sm:flex-row sm:items-center sm:justify-between md:pb-6">
           <p>© {new Date().getFullYear()}, All rights reserved by: {SITE.copyright}</p>
           <p className="flex gap-5">
             <Link href="/disclaimer" className="transition-colors hover:text-terracotta">Disclaimer</Link>

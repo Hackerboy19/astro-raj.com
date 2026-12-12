@@ -106,12 +106,12 @@ export function BlockRenderer({ blocks }: { blocks: Block[] }) {
           case "heading": {
             if (n.level === 2) {
               return (
-                <h2 key={i} className="display mt-16 border-t border-line pt-7 text-[2.1rem] leading-[1.15]">
+                <h2 key={i} className="display mt-16 border-t border-line pt-7 text-display-6 leading-[1.15]">
                   {n.text}
                 </h2>
               );
             }
-            const cls = n.level === 3 ? "display mt-11 text-[1.55rem] leading-snug" : "mt-8 text-[1.05rem] font-semibold text-brown";
+            const cls = n.level === 3 ? "display mt-11 text-display-8 leading-snug" : "mt-8 text-base font-semibold text-brown";
             const Tag = `h${n.level}` as "h3" | "h4";
             return (
               <Tag key={i} className={cls}>
@@ -122,7 +122,7 @@ export function BlockRenderer({ blocks }: { blocks: Block[] }) {
           case "lead":
             // The source writes these as the reader's own question or worry, so set them apart.
             return (
-              <h3 key={i} className="mt-12 border-l-2 border-gold pl-5 font-display text-[1.6rem] italic leading-snug text-terracotta-dark">
+              <h3 key={i} className="mt-12 border-l-2 border-gold pl-5 font-display text-display-8 leading-snug text-terracotta-dark">
                 {n.text}
               </h3>
             );
@@ -130,7 +130,7 @@ export function BlockRenderer({ blocks }: { blocks: Block[] }) {
             return (
               <ul key={i} className="my-7 grid grid-cols-1 gap-x-10 sm:grid-cols-2">
                 {n.items.map((it, j) => (
-                  <li key={j} className="flex gap-3 border-b border-line py-2.5 text-[0.97rem] leading-relaxed">
+                  <li key={j} className="flex gap-3 border-b border-line py-2.5 text-sm leading-relaxed">
                     <span aria-hidden className="mt-[0.62em] size-1 shrink-0 rotate-45 bg-gold" />
                     <span>{it}</span>
                   </li>
@@ -139,7 +139,7 @@ export function BlockRenderer({ blocks }: { blocks: Block[] }) {
             );
           case "quote":
             return (
-              <blockquote key={i} className="my-9 border-l-2 border-gold pl-6 font-display text-xl italic text-brown">
+              <blockquote key={i} className="my-9 border-l-2 border-gold pl-6 font-display text-display-9 text-brown">
                 {n.text}
               </blockquote>
             );

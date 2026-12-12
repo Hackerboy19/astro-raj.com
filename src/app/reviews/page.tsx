@@ -19,7 +19,7 @@ export default function ReviewsPage() {
       <PageHero title={page.h1} crumbs={crumbs} intro={heading && "text" in heading ? heading.text : undefined} />
       <div className="container-x py-14">
         <Reveal>
-          <h2 className="display mb-8 border-t border-line pt-7 text-[2rem]">Customer feedback</h2>
+          <h2 className="display mb-8 border-t border-line pt-7 text-display-6">Customer feedback</h2>
         </Reveal>
         <TestimonialGrid items={testimonials} />
       </div>

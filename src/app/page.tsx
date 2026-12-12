@@ -5,6 +5,7 @@ import { Hero } from "@/components/home/Hero";
 import { TestimonialCarousel } from "@/components/content/Testimonials";
 import { EnquiryForm } from "@/components/enquiry/EnquiryForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Motion";
+import { TaglineReveal } from "@/components/motion/TaglineReveal";
 import { Ornament } from "@/components/decor/Ornament";
 import { STEPS } from "@/app/request-consultation/page";
 import { excerpt, firstImage, pageByRoute, testimonials, type Block } from "@/lib/content";
@@ -32,14 +33,14 @@ export default function HomePage() {
       <Hero words={heroWords} />
 
       {/* 2 — On-call consultation: the primary conversion section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-sand/0 via-sand to-sand/0 py-24" aria-labelledby="consult">
+      <section className="relative overflow-hidden bg-sand py-24" aria-labelledby="consult">
         <Ornament className="pointer-events-none absolute -right-40 top-1/2 size-[520px] -translate-y-1/2 text-gold/20" />
         <div className="container-x relative grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
           <Reveal>
-            <h2 id="consult" className="display text-[2.6rem] leading-[1.05] sm:text-[3.2rem]">
+            <h2 id="consult" className="display text-display-5 leading-[1.05] sm:text-display-4">
               On-call astrology consultation
             </h2>
-            <p className="mt-6 max-w-[46ch] text-[1.05rem] leading-[1.8] text-brown/85">
+            <p className="mt-6 max-w-[46ch] text-base leading-[1.8] text-brown/85">
               Request a personal consultation for the matter you need guidance on, at a time that suits you. Astro Raj
               contacts you to confirm whether that time is available — nothing is booked until you have spoken.
             </p>
@@ -58,11 +59,11 @@ export default function HomePage() {
             <ol className="relative space-y-6 border-l border-gold/35 pl-7">
               {STEPS.map((s, i) => (
                 <li key={s.title} className="relative">
-                  <span aria-hidden className="absolute -left-[37px] top-1 grid size-[26px] place-items-center rounded-full border border-gold/40 bg-ivory font-display text-[0.8rem] text-terracotta">
+                  <span aria-hidden className="absolute -left-[37px] top-1 grid size-[26px] place-items-center rounded-full border border-gold/40 bg-ivory font-display text-sm text-terracotta">
                     {i + 1}
                   </span>
-                  <p className="font-display text-[1.3rem] leading-tight text-brown">{s.title}</p>
-                  <p className="mt-1 text-[0.95rem] leading-relaxed text-muted">{s.text}</p>
+                  <p className="font-display text-display-9 leading-tight text-brown">{s.title}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">{s.text}</p>
                 </li>
               ))}
             </ol>
@@ -73,7 +74,7 @@ export default function HomePage() {
       {/* 3 — Other services: four categories only, full list on /services */}
       <section className="container-x py-24" aria-labelledby="services">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
-          <h2 id="services" className="display text-[2.6rem] sm:text-5xl">Other services</h2>
+          <h2 id="services" className="display text-display-5 sm:text-display-4">Other services</h2>
           <Link href="/services" className="btn-ghost group">
             View All Services
             <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
@@ -97,8 +98,8 @@ export default function HomePage() {
                     )}
                   </span>
                   <span className="flex flex-1 flex-col px-3 pb-2 pt-5">
-                    <h3 className="display text-[1.35rem] leading-snug transition-colors group-hover:text-terracotta">{p.label}</h3>
-                    <p className="mt-2 line-clamp-2 text-[0.9rem] leading-relaxed text-muted">{excerpt(p, 95)}</p>
+                    <h3 className="display text-display-9 leading-snug transition-colors group-hover:text-terracotta">{p.label}</h3>
+                    <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{excerpt(p, 95)}</p>
                     <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-terracotta">
                       Book / Enquire
                       <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
@@ -116,9 +117,9 @@ export default function HomePage() {
         <div className="container-x grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <Reveal>
             <p className="text-sm font-semibold text-gold">Free service</p>
-            <h2 id="prashna" className="mt-3 font-display text-[2.6rem] font-semibold leading-[1.05] sm:text-5xl">Prashna Kundali</h2>
+            <h2 id="prashna" className="mt-3 font-display text-display-5 font-semibold leading-[1.05] sm:text-display-4">Prashna Kundali</h2>
             <p className="mt-6 max-w-[48ch] leading-[1.8] text-warm/80">{prashnaIntro}</p>
-            <p className="mt-4 max-w-[48ch] text-[0.95rem] leading-[1.8] text-warm/60">{prashnaWhat}</p>
+            <p className="mt-4 max-w-[48ch] text-sm leading-[1.8] text-warm/60">{prashnaWhat}</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/free-services/prashna-kundali" className="btn bg-warm text-brown hover:bg-ivory">
                 Ask your free question
@@ -147,7 +148,7 @@ export default function HomePage() {
       {/* 5 — Customer reviews */}
       <section className="py-24" aria-labelledby="feedback">
         <Reveal className="container-x mb-10">
-          <h2 id="feedback" className="display text-[2.6rem] sm:text-5xl">Customer feedback</h2>
+          <h2 id="feedback" className="display text-display-5 sm:text-display-4">Customer feedback</h2>
         </Reveal>
         <div className="container-x">
           <TestimonialCarousel items={testimonials} />
@@ -160,11 +161,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6 — Final contact */}
+      {/* 6 — Final contact. Opens with the large-type statement of intent, quoted verbatim
+             from the Astro-Raj Group profile on the About page, then the call-back card. */}
       <section className="container-x pb-10" aria-labelledby="cta">
+        <TaglineReveal
+          className="mb-16 border-t border-line pt-14"
+          lines={["His motive is to make people able", "to live a better life."]}
+          cite="From the Astro-Raj Group profile"
+        />
         <Reveal className="card grid grid-cols-1 gap-10 overflow-hidden p-7 sm:p-12 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
           <div>
-            <h2 id="cta" className="display text-[2.4rem] leading-tight sm:text-[2.9rem]">Request a call back</h2>
+            <h2 id="cta" className="display text-display-5 leading-tight sm:text-display-4">Request a call back</h2>
             <p className="mt-4 max-w-[42ch] leading-relaxed text-muted">
               Leave your number with a line about your concern, and Astro Raj will call you back.
             </p>
