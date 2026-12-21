@@ -47,6 +47,18 @@ body {
   overflow-x: hidden;
 }
 
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+input,
+select,
+textarea {
+  accent-color: var(--color-terracotta);
+}
+
 ::selection {
   background: rgb(181 123 53 / 0.25);
 }
@@ -70,7 +82,7 @@ body {
   font-variant-numeric: lining-nums;
 }
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-[background,color,box-shadow,transform] duration-300 ease-[var(--ease-out-soft)];
+  @apply inline-flex items-center justify-center gap-2 min-h-12 rounded-full px-6 py-3 text-sm font-semibold transition-[background,color,box-shadow,transform] duration-300 ease-[var(--ease-out-soft)];
 }
 @utility btn-primary {
   @apply btn bg-terracotta text-warm shadow-soft hover:bg-terracotta-dark hover:shadow-lift;

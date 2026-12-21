@@ -56,14 +56,14 @@ export function Hero() {
       <div className="container-x relative grid grid-cols-12 items-end gap-y-12 pb-16 pt-8 sm:pt-14 lg:min-h-[calc(100svh-var(--header-h))] lg:pb-20">
         {/* Text column */}
         <div className="relative z-10 col-span-12 lg:col-span-7 lg:self-center">
-          <motion.p data-motion className="flex items-center gap-3 text-[0.8rem] font-medium uppercase tracking-[0.22em] text-muted" {...up(0)}>
+          <motion.p data-motion className="flex items-center gap-3 text-[0.8rem] font-medium text-muted" {...up(0)}>
             <span className="h-px w-8 bg-gold" aria-hidden />
             {SITE.name}<span className="hidden sm:inline"> · {SITE.tagline}</span> · {SITE.india.city}
           </motion.p>
 
           <h1 id="hero-title" className="display mt-7 text-[3.05rem] leading-[0.95] sm:text-[4.6rem] lg:text-[4.9rem] xl:text-[5.7rem]">
             {line("Vedic astrology", 0.12)}
-            {line(<>guidance, <em className="font-medium italic text-terracotta">on a call.</em></>, 0.24)}
+            {line(<>guidance, on a call.</>, 0.24)}
           </h1>
 
           <motion.p data-motion className="mt-8 max-w-[44ch] text-[1.06rem] leading-[1.75] text-brown/80" {...up(0.5)}>
@@ -76,16 +76,13 @@ export function Hero() {
               Request a Consultation
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
             </Link>
-            <a href={`tel:${SITE.primaryTel}`} className="link-underline inline-flex items-center gap-2 py-1 text-[0.95rem] font-medium text-brown">
-              <Phone className="size-4 text-terracotta" aria-hidden /> Call Now
-            </a>
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="link-underline inline-flex items-center gap-2 py-1 text-[0.95rem] font-medium text-brown">
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-ghost !px-7 !py-3.5 text-[0.95rem]">
               <MessageCircle className="size-4 text-olive" aria-hidden /> WhatsApp Now
             </a>
+            <a href={`tel:${SITE.primaryTel}`} className="link-underline inline-flex items-center gap-2 py-1 text-[0.95rem] font-medium text-brown">
+              <Phone className="size-4 text-terracotta" aria-hidden /> {SITE.primaryDisplay}
+            </a>
           </motion.div>
-          <motion.p data-motion className="mt-5 text-[0.85rem] text-muted" {...up(0.72)}>
-            {SITE.primaryDisplay} · <Link href="/services" className="link-underline">Explore services</Link>
-          </motion.p>
         </div>
 
         {/* Portrait: arch mask reveal, offset sandstone frame, hairline gold arch drawn in */}

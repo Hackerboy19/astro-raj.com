@@ -61,7 +61,7 @@ export default function RequestConsultationPage() {
             <dl className="mt-5 divide-y divide-line border-y border-line">
               {BEFORE.map(([k, v]) => (
                 <div key={k} className="py-4">
-                  <dt className="text-[0.75rem] font-medium uppercase tracking-[0.16em] text-muted">{k}</dt>
+                  <dt className="text-[0.75rem] font-medium text-muted">{k}</dt>
                   <dd className="mt-1.5 text-[0.92rem] leading-relaxed text-brown/85">{v}</dd>
                 </div>
               ))}

@@ -81,7 +81,7 @@ export function DetailHero({
   );
 
   const Kicker = (
-    <motion.p data-motion className="mt-9 flex items-center gap-3 text-[0.78rem] font-medium uppercase tracking-[0.2em] text-muted" {...up(0.05)}>
+    <motion.p data-motion className="mt-9 flex items-center gap-3 text-[0.78rem] font-medium text-muted" {...up(0.05)}>
       <span className="h-px w-8 bg-gold" aria-hidden />
       {crumbs[1]?.name}
     </motion.p>
@@ -171,7 +171,7 @@ export function DetailHero({
           <motion.dl data-motion className="col-span-12 self-end border-t border-brown/15 lg:col-span-4" {...up(0.5)}>
             {terms.map(([k, v]) => (
               <div key={k} className="grid grid-cols-[110px_1fr] gap-4 border-b border-brown/15 py-3.5 text-[0.92rem]">
-                <dt className="text-[0.75rem] uppercase tracking-[0.16em] text-muted">{k}</dt>
+                <dt className="text-[0.75rem] text-muted">{k}</dt>
                 <dd className="text-brown">{v}</dd>
               </div>
             ))}

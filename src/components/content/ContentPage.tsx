@@ -181,7 +181,7 @@ function HowItWorks({ page }: { page: SourcePage }) {
       <dl className="mt-6 divide-y divide-line border-y border-line">
         {rows.map(([k, v]) => (
           <div key={k} className="grid grid-cols-1 gap-1 py-5 sm:grid-cols-[180px_1fr] sm:gap-6">
-            <dt className="text-[0.78rem] font-medium uppercase tracking-[0.16em] text-muted">{k}</dt>
+            <dt className="text-[0.78rem] font-medium text-muted">{k}</dt>
             <dd className="text-[0.98rem] leading-relaxed text-brown/90">{v}</dd>
           </div>
         ))}

@@ -26,7 +26,7 @@ const HELP = [
 function Group({ title, links }: { title: string; links: { label: string; href: string }[] }) {
   return (
     <nav aria-label={title}>
-      <h2 className="text-[0.8rem] font-medium uppercase tracking-[0.18em] text-muted">{title}</h2>
+      <h2 className="text-[0.8rem] font-medium text-muted">{title}</h2>
       <ul className="mt-5 space-y-1">
         {links.map((l) => (
           <li key={l.href}>
@@ -64,7 +64,7 @@ export function Footer() {
         <Group title="Help" links={HELP} />
 
         <div>
-          <h2 className="text-[0.8rem] font-medium uppercase tracking-[0.18em] text-muted">Contact</h2>
+          <h2 className="text-[0.8rem] font-medium text-muted">Contact</h2>
           <ul className="mt-5 space-y-4 text-[0.95rem] text-brown">
             <li>
               <span className="block text-[0.8rem] text-muted">Call or WhatsApp</span>

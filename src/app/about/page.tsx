@@ -44,13 +44,13 @@ export default function AboutPage() {
           </Reveal>
           <div className="col-span-12 lg:col-span-7">
             <Reveal>
-              <SectionLabel n="01">The founder</SectionLabel>
+              <SectionLabel>The founder</SectionLabel>
               <h2 id="founder" className="display mt-8 text-[2.3rem] leading-[1.1] sm:text-[3rem]">
                 An online astrology consultancy initiated by {SITE.founder}.
               </h2>
             </Reveal>
             <Reveal delay={0.08}>
-              <p className="mt-8 text-[0.78rem] font-medium uppercase tracking-[0.16em] text-muted">In Astro Raj&apos;s own words, from astro-raj.com</p>
+              <p className="mt-8 text-[0.78rem] font-medium text-muted">In Astro Raj&apos;s own words, from astro-raj.com</p>
               <blockquote className="mt-3 border-l-2 border-gold/60 pl-6 text-[1.06rem] leading-[1.85] text-brown/85">{main}</blockquote>
             </Reveal>
             <Reveal delay={0.12} className="mt-12 grid grid-cols-1 gap-x-10 gap-y-6 border-t border-line pt-8 sm:grid-cols-2">
@@ -61,7 +61,7 @@ export default function AboutPage() {
                 ["Email", SITE.email],
               ].map(([k, v]) => (
                 <div key={k}>
-                  <p className="text-[0.78rem] uppercase tracking-[0.16em] text-muted">{k}</p>
+                  <p className="text-[0.78rem] text-muted">{k}</p>
                   <p className="mt-1.5 text-brown">{v}</p>
                 </div>
               ))}
@@ -80,7 +80,7 @@ export default function AboutPage() {
       <section className="border-t border-line bg-warm py-20 sm:py-28" aria-labelledby="group">
         <div className="container-x grid grid-cols-12 gap-y-10 lg:gap-x-16">
           <Reveal className="col-span-12 lg:col-span-5">
-            <SectionLabel n="02">Astro-Raj Groups</SectionLabel>
+            <SectionLabel>Astro-Raj Groups</SectionLabel>
             <h2 id="group" className="display mt-8 text-[2.1rem] leading-[1.12] sm:text-[2.6rem]">Other work of the Astro-Raj group</h2>
             <p className="mt-5 max-w-[42ch] leading-[1.8] text-brown/80">{groupsIntro}</p>
           </Reveal>
