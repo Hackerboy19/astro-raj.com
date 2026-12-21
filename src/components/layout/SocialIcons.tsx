@@ -29,7 +29,7 @@ export function SocialIcons({ className = "" }: { className?: string }) {
                   <path d={icon.path} />
                 </svg>
               ) : (
-                <span aria-hidden className="font-sans text-[0.85rem] font-bold leading-none">{icon?.text ?? s.label[0]}</span>
+                <span aria-hidden className="font-sans text-small font-bold leading-none">{icon?.text ?? s.label[0]}</span>
               )}
             </a>
           </li>

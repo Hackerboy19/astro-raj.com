@@ -57,8 +57,8 @@ export default function HomePage() {
             [`Office in ${SITE.india.city}`, SITE.india.street],
           ].map(([k, v]) => (
             <div key={k}>
-              <dt className="font-display text-[1.5rem] leading-tight">{k}</dt>
-              <dd className="mt-1 text-[0.9rem] text-warm/75">{v}</dd>
+              <dt className="font-display text-title-sm leading-tight">{k}</dt>
+              <dd className="mt-1 text-small text-warm/75">{v}</dd>
             </div>
           ))}
         </div>
@@ -76,31 +76,31 @@ export default function HomePage() {
           </Reveal>
           <div className="col-span-12 lg:col-span-8">
             <Reveal>
-              <h2 id="about" className="display text-[2.35rem] leading-[1.08] sm:text-[3.2rem]">
+              <h2 id="about" className="display text-title leading-[1.08] sm:text-headline-lg">
                 An online astrology consultancy started by {SITE.founder}, known as Astro-Raj.
               </h2>
             </Reveal>
             <Reveal delay={0.08} className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-12">
-              <p className="text-[1.02rem] leading-[1.8] text-brown/85">
+              <p className="text-body leading-[1.8] text-brown/85">
                 Astro Raj uses the fundamentals of ancient Vedic astrology to offer guidance on the problems people bring,
                 based on the relationship between the movements of celestial bodies and our lives.
               </p>
               <div className="flex items-start gap-5 sm:block">
                 <Image src="/media/astro-raj-portrait-phone.png" alt="" width={760} height={760} sizes="88px" className="size-[88px] shrink-0 rounded-full object-cover lg:hidden" />
-                <dl className="space-y-4 text-[0.95rem]">
+                <dl className="space-y-4 text-body">
                   <div>
-                    <dt className="text-[0.78rem] text-muted">Practice</dt>
+                    <dt className="text-label text-muted">Practice</dt>
                     <dd className="mt-1 text-brown">{SITE.tagline}</dd>
                   </div>
                   <div>
-                    <dt className="text-[0.78rem] text-muted">Office</dt>
+                    <dt className="text-label text-muted">Office</dt>
                     <dd className="mt-1 text-brown">{SITE.india.street}, {SITE.india.city} {SITE.india.postalCode}</dd>
                   </div>
                 </dl>
               </div>
             </Reveal>
             <Reveal delay={0.12} className="mt-10">
-              <Link href="/about" className="link-underline group inline-flex items-center gap-2 text-[0.95rem] font-semibold text-brown">
+              <Link href="/about" className="link-underline group inline-flex items-center gap-2 text-body font-semibold text-brown">
                 Read about Astro Raj
                 <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
               </Link>
@@ -117,10 +117,10 @@ export default function HomePage() {
               <SectionLabel>On-call consultation</SectionLabel>
             </Reveal>
             <Reveal className="col-span-12 lg:col-span-8">
-              <h2 id="process" className="display text-[2.35rem] leading-[1.08] sm:text-[3.2rem]">
+              <h2 id="process" className="display text-title leading-[1.08] sm:text-headline-lg">
                 How a consultation works
               </h2>
-              <p className="mt-5 max-w-[52ch] text-[1.02rem] leading-[1.8] text-brown/80">
+              <p className="mt-5 max-w-[52ch] text-body leading-[1.8] text-brown/80">
                 Sending a request does not book an appointment. A time is confirmed only when Astro Raj has spoken to you.
               </p>
             </Reveal>
@@ -135,19 +135,19 @@ export default function HomePage() {
           />
 
           <Reveal className="mt-16 grid grid-cols-1 gap-8 border-t border-brown/15 pt-10 md:grid-cols-[1fr_auto] md:items-end">
-            <dl className="grid grid-cols-1 gap-6 text-[0.95rem] sm:grid-cols-3 sm:gap-10">
+            <dl className="grid grid-cols-1 gap-6 text-body sm:grid-cols-3 sm:gap-10">
               <div>
-                <dt className="text-[0.78rem] text-muted">Fee</dt>
+                <dt className="text-label text-muted">Fee</dt>
                 <dd className="mt-1.5 text-brown">
-                  <span className="font-display text-[1.6rem] leading-none">INR {fee.unitAmountINR}</span> per consultancy session
+                  <span className="font-display text-title-sm leading-none">INR {fee.unitAmountINR}</span> per consultancy session
                 </dd>
               </div>
               <div>
-                <dt className="text-[0.78rem] text-muted">When you pay</dt>
+                <dt className="text-label text-muted">When you pay</dt>
                 <dd className="mt-1.5 text-brown">Before the session, as stated on astro-raj.com</dd>
               </div>
               <div>
-                <dt className="text-[0.78rem] text-muted">What we ask</dt>
+                <dt className="text-label text-muted">What we ask</dt>
                 <dd className="mt-1.5 text-brown">Name, mobile number and your concern. No birth details are needed to request.</dd>
               </div>
             </dl>
@@ -167,7 +167,7 @@ export default function HomePage() {
               <SectionLabel>Services</SectionLabel>
             </Reveal>
             <Reveal className="col-span-12 flex flex-wrap items-end justify-between gap-6 lg:col-span-8">
-              <h2 id="services" className="display max-w-[16ch] text-[2.35rem] leading-[1.08] sm:text-[3.2rem]">What people consult Astro Raj about</h2>
+              <h2 id="services" className="display max-w-[16ch] text-title leading-[1.08] sm:text-headline-lg">What people consult Astro Raj about</h2>
             </Reveal>
           </div>
           <ServiceIndex items={SERVICES} />
@@ -189,10 +189,10 @@ export default function HomePage() {
           </Reveal>
           <div className="col-span-12 lg:col-span-8">
             <Reveal>
-              <h2 id="prashna" className="display text-[2.6rem] leading-[1.02] sm:text-[3.8rem]">
+              <h2 id="prashna" className="display text-headline leading-[1.02] sm:text-headline-lg">
                 Prashna Kundli — one question, free, every day.
               </h2>
-              <p className="mt-6 max-w-[54ch] text-[1.02rem] leading-[1.8] text-brown/80">
+              <p className="mt-6 max-w-[54ch] text-body leading-[1.8] text-brown/80">
                 Prashna means question and Kundali means horoscope. Ask one question of your choice each day; it is
                 answered from the minimal details you give, and the reply is sent to your email.
               </p>
@@ -204,7 +204,7 @@ export default function HomePage() {
                 ["Reply", "Sent to your email address"],
               ].map(([k, v]) => (
                 <div key={k}>
-                  <p className="text-[0.78rem] text-muted">{k}</p>
+                  <p className="text-label text-muted">{k}</p>
                   <p className="mt-1.5 text-brown">{v}</p>
                 </div>
               ))}
@@ -214,12 +214,12 @@ export default function HomePage() {
                 Ask Your Free Question
                 <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
               </Link>
-              <Link href="/request-consultation" className="link-underline text-[0.95rem] font-medium text-brown">
+              <Link href="/request-consultation" className="link-underline text-body font-medium text-brown">
                 Need more than one answer? Request a consultation
               </Link>
             </Reveal>
             <Reveal delay={0.16} className="mt-14">
-              <p className="text-[0.78rem] text-muted">Also offered</p>
+              <p className="text-label text-muted">Also offered</p>
               <ul className="mt-3 divide-y divide-line border-y border-line">
                 {[
                   { href: "/free-services/tarot-card-reading", title: "Tarot Card Reading", note: "Request free; astro-raj.com lists INR 500 per card" },
@@ -227,8 +227,8 @@ export default function HomePage() {
                 ].map((f) => (
                   <li key={f.href}>
                     <Link href={f.href} className="group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4">
-                      <span className="font-display text-[1.45rem] text-brown transition-colors group-hover:text-terracotta">{f.title}</span>
-                      <span className="flex items-center gap-2 text-[0.88rem] text-muted">
+                      <span className="font-display text-title-sm text-brown transition-colors group-hover:text-terracotta">{f.title}</span>
+                      <span className="flex items-center gap-2 text-small text-muted">
                         {f.note}
                         <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
                       </span>
@@ -246,14 +246,14 @@ export default function HomePage() {
         <div className="container-x grid grid-cols-12 gap-y-10 lg:gap-x-10">
           <Reveal className="col-span-12 lg:col-span-4">
             <SectionLabel>Customer feedback</SectionLabel>
-            <h2 id="feedback" className="display mt-6 text-[2rem] leading-[1.1] sm:text-[2.4rem]">From prediction customers</h2>
-            <p className="mt-3 max-w-[34ch] text-[0.92rem] leading-relaxed text-muted">
+            <h2 id="feedback" className="display mt-6 text-title leading-[1.1] sm:text-headline">From prediction customers</h2>
+            <p className="mt-3 max-w-[34ch] text-small leading-relaxed text-muted">
               Feedback as published on astro-raj.com, shown word for word. All of it is about Astro Raj&apos;s predictions.
             </p>
           </Reveal>
           <div className="col-span-12 lg:col-span-8">
             <FeedbackQuotes items={testimonials} />
-            <Link href="/reviews" className="link-underline mt-8 inline-flex items-center gap-2 text-[0.92rem] font-medium text-brown">
+            <Link href="/reviews" className="link-underline mt-8 inline-flex items-center gap-2 text-small font-medium text-brown">
               Read all feedback <ArrowRight className="size-4" aria-hidden />
             </Link>
           </div>
@@ -265,27 +265,27 @@ export default function HomePage() {
         <div className="container-x grid grid-cols-12 gap-y-14 lg:gap-x-16">
           <Reveal className="col-span-12 lg:col-span-5">
             <SectionLabel tone="light">Contact</SectionLabel>
-            <h2 id="cta" className="mt-8 font-display text-[2.6rem] font-semibold leading-[1.04] sm:text-[3.4rem]">Request a callback</h2>
-            <p className="mt-5 max-w-[40ch] text-[1.02rem] leading-[1.8] text-warm/75">
+            <h2 id="cta" className="mt-8 font-display text-headline font-semibold leading-[1.04] sm:text-headline-lg">Request a callback</h2>
+            <p className="mt-5 max-w-[40ch] text-body leading-[1.8] text-warm/75">
               Leave your name, number and a line about your concern. Astro Raj will call you back. Or reach us directly:
             </p>
-            <ul className="mt-10 space-y-5 text-[1rem]">
+            <ul className="mt-10 space-y-5 text-body">
               <li>
                 <a href={`tel:${SITE.primaryTel}`} className="group flex items-center gap-4">
                   <span className="grid size-11 place-items-center rounded-full border border-warm/25 transition-colors group-hover:border-gold group-hover:bg-warm/5"><Phone className="size-4" aria-hidden /></span>
-                  <span><span className="block text-[0.78rem] text-warm/55">Call</span>{SITE.primaryDisplay}</span>
+                  <span><span className="block text-label text-warm/55">Call</span>{SITE.primaryDisplay}</span>
                 </a>
               </li>
               <li>
                 <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4">
                   <span className="grid size-11 place-items-center rounded-full border border-warm/25 transition-colors group-hover:border-gold group-hover:bg-warm/5"><MessageCircle className="size-4" aria-hidden /></span>
-                  <span><span className="block text-[0.78rem] text-warm/55">WhatsApp</span>{SITE.primaryDisplay}</span>
+                  <span><span className="block text-label text-warm/55">WhatsApp</span>{SITE.primaryDisplay}</span>
                 </a>
               </li>
               <li>
                 <a href={`mailto:${SITE.email}`} className="group flex items-center gap-4">
                   <span className="grid size-11 place-items-center rounded-full border border-warm/25 transition-colors group-hover:border-gold group-hover:bg-warm/5"><Mail className="size-4" aria-hidden /></span>
-                  <span><span className="block text-[0.78rem] text-warm/55">Email</span>{SITE.email}</span>
+                  <span><span className="block text-label text-warm/55">Email</span>{SITE.email}</span>
                 </a>
               </li>
               <li className="flex items-center gap-4 text-warm/75">
@@ -294,7 +294,7 @@ export default function HomePage() {
               </li>
             </ul>
           </Reveal>
-          <Reveal delay={0.08} className="col-span-12 rounded-[6px] bg-ivory p-6 text-brown sm:p-10 lg:col-span-7">
+          <Reveal delay={0.08} className="col-span-12 rounded-panel bg-ivory p-6 text-brown sm:p-10 lg:col-span-7">
             <EnquiryForm
               kind="callback"
               idPrefix="cb"

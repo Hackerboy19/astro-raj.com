@@ -153,7 +153,7 @@ export function EnquiryForm({
   if (state === "done") {
     return (
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="rounded-xl border border-olive/30 bg-olive/[0.07] p-6" role="status">
-        <p className="flex items-center gap-2 font-display text-[1.5rem] text-brown">
+        <p className="flex items-center gap-2 font-display text-title-sm text-brown">
           <Check className="size-5 text-olive" aria-hidden /> Request received
         </p>
         <p className="mt-2 text-sm leading-relaxed text-brown/85">{result?.message}</p>
@@ -161,7 +161,7 @@ export function EnquiryForm({
           <div className="mt-4">
             <p className="text-xs text-muted">Your enquiry number</p>
             <div className="mt-1 flex items-center gap-2">
-              <code data-enquiry-id className="rounded-md bg-warm px-3 py-2 font-mono text-[1.05rem] tracking-wider text-brown">{result.id}</code>
+              <code data-enquiry-id className="rounded-md bg-warm px-3 py-2 font-mono text-lead tracking-wider text-brown">{result.id}</code>
               <button
                 type="button"
                 onClick={() => {
@@ -254,7 +254,7 @@ export function EnquiryForm({
                     aria-pressed={on}
                     onClick={() => { touch(); setF((p) => ({ ...p, service: on ? "" : c })); }}
                     className={clsx(
-                      "rounded-full border px-4 py-2 text-[0.85rem] transition-[background-color,border-color,color,box-shadow] duration-300",
+                      "rounded-full border px-4 py-2 text-small transition-[background-color,border-color,color,box-shadow] duration-300",
                       on ? "border-terracotta bg-terracotta text-warm shadow-soft" : "border-brown/15 bg-warm text-brown hover:border-terracotta/50",
                     )}
                   >
@@ -310,7 +310,7 @@ export function EnquiryForm({
       </div>
 
       <div className="mt-5">
-        <label htmlFor={`${uid}-consent`} className="flex cursor-pointer items-start gap-3 text-[0.82rem] leading-relaxed text-brown/85">
+        <label htmlFor={`${uid}-consent`} className="flex cursor-pointer items-start gap-3 text-label leading-relaxed text-brown/85">
           <input
             id={`${uid}-consent`}
             name="consent"

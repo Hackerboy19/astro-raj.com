@@ -26,11 +26,11 @@ const HELP = [
 function Group({ title, links }: { title: string; links: { label: string; href: string }[] }) {
   return (
     <nav aria-label={title}>
-      <h2 className="text-[0.8rem] font-medium text-muted">{title}</h2>
+      <h2 className="text-label font-medium text-muted">{title}</h2>
       <ul className="mt-5 space-y-1">
         {links.map((l) => (
           <li key={l.href}>
-            <Link href={l.href} className="link-underline inline-block py-1.5 text-[0.95rem] text-brown">
+            <Link href={l.href} className="link-underline inline-block py-1.5 text-body text-brown">
               {l.label}
             </Link>
           </li>
@@ -54,8 +54,8 @@ export function Footer() {
             Online astrology consultancy started by {SITE.founder}, {SITE.india.city}.
           </p>
           <div className="mt-8 max-w-sm">
-            <p className="text-[0.95rem] font-medium text-brown">Newsletter</p>
-            <p className="mt-1 text-[0.88rem] text-muted">Occasional updates from Astro Raj by email.</p>
+            <p className="text-body font-medium text-brown">Newsletter</p>
+            <p className="mt-1 text-small text-muted">Occasional updates from Astro Raj by email.</p>
             <LeadForm kind="newsletter" className="mt-3" />
           </div>
         </div>
@@ -64,25 +64,25 @@ export function Footer() {
         <Group title="Help" links={HELP} />
 
         <div>
-          <h2 className="text-[0.8rem] font-medium text-muted">Contact</h2>
-          <ul className="mt-5 space-y-4 text-[0.95rem] text-brown">
+          <h2 className="text-label font-medium text-muted">Contact</h2>
+          <ul className="mt-5 space-y-4 text-body text-brown">
             <li>
-              <span className="block text-[0.8rem] text-muted">Call or WhatsApp</span>
+              <span className="block text-label text-muted">Call or WhatsApp</span>
               <a href={`tel:${SITE.primaryTel}`} className="link-underline">{SITE.primaryDisplay}</a>
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="ml-3 inline-flex items-center gap-0.5 text-[0.85rem] text-olive hover:underline">
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="ml-3 inline-flex items-center gap-0.5 text-small text-olive hover:underline">
                 WhatsApp <ArrowUpRight className="size-3.5" aria-hidden />
               </a>
             </li>
             <li>
-              <span className="block text-[0.8rem] text-muted">Office phone</span>
+              <span className="block text-label text-muted">Office phone</span>
               <a href="tel:+911413599706" className="link-underline">0141-3599706</a>
             </li>
             <li>
-              <span className="block text-[0.8rem] text-muted">Email</span>
+              <span className="block text-label text-muted">Email</span>
               <a href={`mailto:${SITE.email}`} className="link-underline break-words">{SITE.email}</a>
             </li>
             <li>
-              <span className="block text-[0.8rem] text-muted">Office</span>
+              <span className="block text-label text-muted">Office</span>
               <address className="not-italic leading-relaxed">{SITE.india.street}, {SITE.india.city} {SITE.india.postalCode}</address>
             </li>
           </ul>
@@ -91,7 +91,7 @@ export function Footer() {
       </Reveal>
 
       <div className="border-t border-brown/10 bg-sand-deep/40">
-        <div className="container-x flex flex-col gap-2 py-6 text-[0.82rem] text-muted sm:flex-row sm:items-center sm:justify-between tabbar-pad">
+        <div className="container-x flex flex-col gap-2 py-6 text-label text-muted sm:flex-row sm:items-center sm:justify-between tabbar-pad">
           <p>© {new Date().getFullYear()} {SITE.copyright}. All rights reserved.</p>
           <p className="flex gap-6">
             <Link href="/privacy-policy" className="hover:text-terracotta">Privacy Policy</Link>

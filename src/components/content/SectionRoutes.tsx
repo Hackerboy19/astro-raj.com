@@ -68,7 +68,7 @@ export function SectionIndex({ section, groups }: { section: S; groups?: string[
         {sets.map((set) => (
           <section key={set.title} className="mb-16 last:mb-0" aria-labelledby={set.title ? `g-${set.title}` : undefined}>
             {set.title && (
-              <h2 id={`g-${set.title}`} className="display mb-6 text-[1.9rem]">
+              <h2 id={`g-${set.title}`} className="display mb-6 text-title">
                 {set.title}
               </h2>
             )}
@@ -84,9 +84,9 @@ export function SectionIndex({ section, groups }: { section: S; groups?: string[
 /** Editorial list: framed original thumbnail, serif title, one line of the page's own text. */
 export function CardGrid({ pages }: { pages: SourcePage[] }) {
   return (
-    <Stagger as="ul" className="grid grid-cols-1 gap-x-14 border-t border-brown/15 md:grid-cols-2">
+    <Stagger as="ul" className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {pages.map((p) => (
-        <StaggerItem as="li" key={p.route} className="border-b border-brown/15">
+        <StaggerItem as="li" key={p.route}>
           <ServiceCard page={p} />
         </StaggerItem>
       ))}
@@ -98,11 +98,11 @@ export function ServiceCard({ page }: { page: SourcePage }) {
   const img = firstImage(page);
   const text = excerpt(page, 120);
   return (
-    <Link href={page.route} className="group grid grid-cols-[112px_1fr] items-center gap-5 py-6 sm:grid-cols-[150px_1fr] sm:gap-7">
+    <Link href={page.route} className="card group flex h-full flex-col gap-4 p-4 transition-shadow hover:shadow-lift">
       <span className="plate block overflow-hidden !p-1.5">
         <span className="relative block aspect-[4/3] overflow-hidden">
           {img ? (
-            <Image src={img.src} alt="" fill sizes="150px" className="plate-img h-full object-cover transition-transform duration-[900ms] ease-[var(--ease-out-soft)] group-hover:scale-[1.06]" />
+            <Image src={img.src} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw" className="plate-img h-full object-cover transition-transform duration-[900ms] ease-[var(--ease-out-soft)] group-hover:scale-[1.06]" />
           ) : (
             <span className="grid h-full place-items-center font-display text-3xl italic text-gold" aria-hidden>{page.label[0]}</span>
           )}
@@ -110,10 +110,10 @@ export function ServiceCard({ page }: { page: SourcePage }) {
       </span>
       <span className="min-w-0">
         <span className="flex items-start justify-between gap-3">
-          <h3 className="font-display text-[1.45rem] leading-tight text-brown transition-colors group-hover:text-terracotta sm:text-[1.65rem]">{page.label}</h3>
-          <ArrowRight aria-hidden className="mt-1.5 size-4 shrink-0 -translate-x-1 text-terracotta opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
+          <h3 className="font-display text-title-sm leading-tight text-brown transition-colors group-hover:text-terracotta sm:text-title-sm">{page.label}</h3>
+          <ArrowRight aria-hidden className="mt-1.5 size-4 shrink-0 text-terracotta transition-transform duration-300 group-hover:translate-x-1" />
         </span>
-        {text && <p className="mt-1.5 line-clamp-2 text-[0.9rem] leading-relaxed text-muted">{text}</p>}
+        {text && <p className="mt-1.5 line-clamp-2 text-small leading-relaxed text-muted">{text}</p>}
       </span>
     </Link>
   );

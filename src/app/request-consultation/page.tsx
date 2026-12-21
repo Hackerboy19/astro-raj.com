@@ -43,7 +43,7 @@ export default function RequestConsultationPage() {
       />
       <div className="container-x grid grid-cols-1 gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-16">
         <Reveal>
-          <div className="rounded-[6px] border border-line bg-warm p-6 sm:p-10">
+          <div className="rounded-panel border border-line bg-warm p-6 sm:p-10">
             <EnquiryForm
               kind="consultation"
               withSchedule
@@ -62,13 +62,13 @@ export default function RequestConsultationPage() {
               {BEFORE.map(([k, v]) => (
                 <div key={k} className="py-4">
                   <dt className="text-[0.75rem] font-medium text-muted">{k}</dt>
-                  <dd className="mt-1.5 text-[0.92rem] leading-relaxed text-brown/85">{v}</dd>
+                  <dd className="mt-1.5 text-small leading-relaxed text-brown/85">{v}</dd>
                 </div>
               ))}
             </dl>
           </Reveal>
 
-          <Reveal delay={0.15} className="mt-8 rounded-[6px] bg-sand p-6">
+          <Reveal delay={0.15} className="mt-8 rounded-panel bg-sand p-6">
             <p className="text-sm font-semibold text-brown">Prefer to speak now?</p>
             <div className="mt-4 flex flex-col gap-2.5">
               <a href={`tel:${SITE.primaryTel}`} className="btn-primary w-full">

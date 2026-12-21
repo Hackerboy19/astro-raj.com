@@ -56,12 +56,12 @@ export function ServiceIndex({ items }: { items: IndexItem[] }) {
               onFocus={() => setActive(i)}
             >
               <div>
-                <h3 className="font-display text-[1.9rem] font-medium leading-[1.05] text-brown transition-[color,transform] duration-500 ease-[var(--ease-out-soft)] group-hover:translate-x-1.5 group-hover:text-terracotta sm:text-[2.6rem]">
+                <h3 className="font-display text-title font-medium leading-[1.05] text-brown transition-[color,transform] duration-500 ease-[var(--ease-out-soft)] group-hover:translate-x-1.5 group-hover:text-terracotta sm:text-headline">
                   <Link href={s.route} className="after:absolute after:inset-0 after:content-['']">
                     {s.title}
                   </Link>
                 </h3>
-                <p className="mt-2 max-w-[52ch] text-[0.95rem] leading-relaxed text-muted">{s.text}</p>
+                <p className="mt-2 max-w-[52ch] text-body leading-relaxed text-muted">{s.text}</p>
               </div>
               <div className="relative z-10 hidden items-center gap-5 sm:flex">
                 <span className="grid size-12 place-items-center rounded-full border border-brown/20 text-brown transition-[background-color,border-color,color,transform] duration-500 ease-[var(--ease-out-soft)] group-hover:rotate-45 group-hover:border-terracotta group-hover:bg-terracotta group-hover:text-warm" aria-hidden>

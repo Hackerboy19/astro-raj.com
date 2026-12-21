@@ -81,7 +81,7 @@ export function ContentPage({
       <div className="container-x grid grid-cols-1 gap-14 py-16 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-20 lg:py-20">
         <article className="min-w-0">
           {showHealthNotice(page) && (
-            <aside className="mb-10 flex gap-3 border-l-2 border-olive/60 bg-olive/[0.06] px-5 py-4 text-[0.92rem] leading-relaxed text-brown/85">
+            <aside className="mb-10 flex gap-3 border-l-2 border-olive/60 bg-olive/[0.06] px-5 py-4 text-small leading-relaxed text-brown/85">
               <Stethoscope className="mt-0.5 size-4 shrink-0 text-olive" aria-hidden />
               <p>
                 Astro Raj offers astrological guidance and traditional remedies. This is not medical advice, diagnosis or
@@ -121,22 +121,22 @@ export function ContentPage({
         </article>
 
         <aside className="lg:sticky lg:top-[calc(var(--header-h)+24px)] lg:self-start">
-          <Reveal className="rounded-[6px] border border-line bg-warm" data-track-location="page_sidebar" data-service={page.label}>
+          <Reveal className="rounded-panel border border-line bg-warm" data-track-location="page_sidebar" data-service={page.label}>
             <div id="enquire" className="scroll-mt-28 p-6">
               {page.section === "free" ? (
                 <FreeServiceForm label={page.label} />
               ) : enquirable ? (
                 <>
-                  <p className="font-display text-[1.6rem] leading-tight text-brown">Enquire about {page.label}</p>
-                  <p className="mt-1.5 text-[0.85rem] leading-relaxed text-muted">Three short fields. Astro Raj will call you back.</p>
+                  <p className="font-display text-title-sm leading-tight text-brown">Enquire about {page.label}</p>
+                  <p className="mt-1.5 text-small leading-relaxed text-muted">Three short fields. Astro Raj will call you back.</p>
                   <div className="mt-5">
                     <EnquiryForm kind="service" service={page.label} compact submitLabel="Send enquiry" concernLabel="Your enquiry" withMessage={false} formName="service_page" />
                   </div>
                 </>
               ) : (
                 <>
-                  <p className="font-display text-[1.6rem] leading-tight text-brown">{legal ? "Questions?" : "Request a call back"}</p>
-                  <p className="mt-1.5 text-[0.85rem] leading-relaxed text-muted">Leave your number and Astro Raj will call you back.</p>
+                  <p className="font-display text-title-sm leading-tight text-brown">{legal ? "Questions?" : "Request a call back"}</p>
+                  <p className="mt-1.5 text-small leading-relaxed text-muted">Leave your number and Astro Raj will call you back.</p>
                   <div className="mt-5">
                     <EnquiryForm kind="callback" compact idPrefix="cb" concernLabel="What would you like guidance on?" concernRequired={false} withMessage={false} submitLabel="Request a call back" formName={legal ? "page_callback" : "prediction_callback"} />
                   </div>
@@ -177,11 +177,11 @@ function HowItWorks({ page }: { page: SourcePage }) {
       ];
   return (
     <section className="mt-16 border-t border-brown/15 pt-10" aria-labelledby="how-to-request">
-      <h2 id="how-to-request" className="display text-[2rem] leading-tight">How to request {page.label}</h2>
+      <h2 id="how-to-request" className="display text-title leading-tight">How to request {page.label}</h2>
       <dl className="mt-6 divide-y divide-line border-y border-line">
         {rows.map(([k, v]) => (
           <div key={k} className="grid grid-cols-1 gap-1 py-5 sm:grid-cols-[180px_1fr] sm:gap-6">
-            <dt className="text-[0.78rem] font-medium text-muted">{k}</dt>
+            <dt className="text-label font-medium text-muted">{k}</dt>
             <dd className="text-[0.98rem] leading-relaxed text-brown/90">{v}</dd>
           </div>
         ))}
@@ -196,9 +196,9 @@ function Related({ items, section }: { items: { label: string; href: string; ima
     <section className="border-t border-line bg-warm py-20" aria-labelledby="related">
       <div className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 id="related" className="display text-[2.2rem] sm:text-[2.6rem]">Related {section?.name.toLowerCase() ?? "pages"}</h2>
+          <h2 id="related" className="display text-[2.2rem] sm:text-headline">Related {section?.name.toLowerCase() ?? "pages"}</h2>
           {section && (
-            <Link href={section.path} className="link-underline text-[0.95rem] font-medium text-brown">
+            <Link href={section.path} className="link-underline text-body font-medium text-brown">
               View all {section.name.toLowerCase()}
             </Link>
           )}
@@ -220,7 +220,7 @@ function Related({ items, section }: { items: { label: string; href: string; ima
                   <span className="font-display text-[1.55rem] leading-tight text-brown transition-colors group-hover:text-terracotta">{r.label}</span>
                   <ArrowUpRight className="mt-1.5 size-5 shrink-0 text-terracotta transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
                 </span>
-                {r.text && <span className="mt-2 line-clamp-2 block text-[0.92rem] leading-relaxed text-muted">{r.text}</span>}
+                {r.text && <span className="mt-2 line-clamp-2 block text-small leading-relaxed text-muted">{r.text}</span>}
               </Link>
             </li>
           ))}
@@ -268,7 +268,7 @@ function FreeServiceForm({ label }: { label: string }) {
   if (label === PRASHNA) {
     return (
       <>
-        <p className="font-display text-[1.6rem] leading-tight text-brown">Ask your free question</p>
+        <p className="font-display text-title-sm leading-tight text-brown">Ask your free question</p>
         <p className="mt-1 text-xs leading-relaxed text-muted">One free question a day. The reply is sent to your email address.</p>
         <div className="mt-4">
           <EnquiryForm kind="free_service" service={label} extra="prashna" email="required" compact concernLabel="Your question" withMessage={false} submitLabel="Send my question" formName="prashna_kundli" />
@@ -279,7 +279,7 @@ function FreeServiceForm({ label }: { label: string }) {
   if (label === TAROT) {
     return (
       <>
-        <p className="font-display text-[1.6rem] leading-tight text-brown">Request a tarot reading</p>
+        <p className="font-display text-title-sm leading-tight text-brown">Request a tarot reading</p>
         <p className="mt-1 text-xs leading-relaxed text-muted">Free to send. astro-raj.com lists the reading at INR 500 per card; nothing is charged without your agreement.</p>
         <div className="mt-4">
           <EnquiryForm kind="free_service" service={label} extra="tarot" email="required" compact concernLabel="Your question" withMessage={false} submitLabel="Send my request" formName="tarot" />
@@ -289,7 +289,7 @@ function FreeServiceForm({ label }: { label: string }) {
   }
   return (
     <>
-      <p className="font-display text-[1.6rem] leading-tight text-brown">Request your {label.toLowerCase()}</p>
+      <p className="font-display text-title-sm leading-tight text-brown">Request your {label.toLowerCase()}</p>
       <p className="mt-1 text-xs leading-relaxed text-muted">Prepared on your zodiac sign and sent to your email address.</p>
       <div className="mt-4">
         <EnquiryForm kind="free_service" service={label} email="required" compact concernLabel="Your zodiac sign and question" withMessage={false} submitLabel="Send my request" formName="daily_horoscope" />
