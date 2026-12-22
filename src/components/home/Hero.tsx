@@ -53,6 +53,11 @@ export function Hero() {
       {/* Paper texture + one soft light source; no gradients beyond this */}
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(48%_60%_at_78%_38%,rgb(243_235_221/0.9)_0%,transparent_72%)]" />
 
+      <svg aria-hidden viewBox="-100 -100 200 200" className="pointer-events-none absolute -right-40 -top-40 size-[640px] text-gold opacity-25" fill="none" stroke="currentColor" strokeWidth="0.3">
+        <circle r="96" />
+        <circle r="74" />
+        {Array.from({ length: 12 }, (_, i) => <line key={i} y1="-96" y2="-74" transform={`rotate(${i * 30})`} />)}
+      </svg>
       <div className="container-x relative grid grid-cols-12 items-end gap-y-12 pb-16 pt-8 sm:pt-14 lg:min-h-[calc(100svh-var(--header-h))] lg:pb-20">
         {/* Text column */}
         <div className="relative z-10 col-span-12 lg:col-span-7 lg:self-center">

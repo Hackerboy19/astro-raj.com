@@ -23,6 +23,7 @@ Cormorant Garamond for headings, Inter for text.
 | `card` | Linked item with `rounded-panel`; the whole card is the link |
 | `PageHero` | Index and utility pages |
 | `DetailHero` | `split`/`band` with image, `free`/`notice` text only |
+| `HomeSections` | `Packages`, `WhyChoose`, `ReportsAndGuides`, `Faq` on the home page. Prices come from `PAY_ITEMS`; copy states only published facts |
 | `EnquiryForm` | The only enquiry form; fields styled by `control()` |
 
 ## Accessibility

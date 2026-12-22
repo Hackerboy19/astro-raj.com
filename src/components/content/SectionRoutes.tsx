@@ -111,7 +111,7 @@ export function ServiceCard({ page }: { page: SourcePage }) {
       <span className="min-w-0">
         <span className="flex items-start justify-between gap-3">
           <h3 className="font-display text-title-sm leading-tight text-brown transition-colors group-hover:text-terracotta sm:text-title-sm">{page.label}</h3>
-          <ArrowRight aria-hidden className="mt-1.5 size-4 shrink-0 text-terracotta transition-transform duration-300 group-hover:translate-x-1" />
+          <ArrowRight aria-hidden className="mt-1.5 size-4 shrink-0 -translate-x-1 text-terracotta opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
         </span>
         {text && <p className="mt-1.5 line-clamp-2 text-small leading-relaxed text-muted">{text}</p>}
       </span>

@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Faq, Packages, ReportsAndGuides, WhyChoose } from "@/components/home/HomeSections";
+import { JsonLd } from "@/lib/seo";
 import { Hero } from "@/components/home/Hero";
 import { FeedbackQuotes } from "@/components/home/FeedbackQuotes";
 import { ServiceIndex, type IndexItem } from "@/components/home/ServiceIndex";
@@ -47,6 +49,7 @@ export default function HomePage() {
   return (
     <>
       {/* 1 — Introduction */}
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "Person", name: "Rajesh Agarwal", alternateName: "Astro-Raj", jobTitle: SITE.tagline, worksFor: { "@type": "Organization", name: SITE.name } }} />
       <Hero />
 
       <dl className="bg-brown text-warm">
@@ -109,6 +112,29 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 4 — Core services: four categories as an editorial index */}
+      <section className="py-24 sm:py-32" aria-labelledby="services">
+        <div className="container-x">
+          <div className="grid grid-cols-12 gap-y-8 lg:gap-x-10">
+            <Reveal className="col-span-12 lg:col-span-4">
+              <SectionLabel>Services</SectionLabel>
+            </Reveal>
+            <Reveal className="col-span-12 flex flex-wrap items-end justify-between gap-6 lg:col-span-8">
+              <h2 id="services" className="display max-w-[16ch] text-title leading-[1.08] sm:text-headline-lg">What people consult Astro Raj about</h2>
+            </Reveal>
+          </div>
+          <ServiceIndex items={SERVICES} />
+          <Reveal className="mt-10 flex justify-end">
+            <Link href="/services" className="btn-ghost group">
+              View All Services
+              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      <Packages />
+
       {/* 3 — How a consultation works: three stages, and the fee stated on astro-raj.com */}
       <section className="relative overflow-hidden bg-sand py-24 sm:py-32" aria-labelledby="process">
         <div className="container-x">
@@ -153,27 +179,6 @@ export default function HomePage() {
             </dl>
             <Link href="/request-consultation" className="btn-primary group self-start md:self-auto">
               Request a Consultation
-              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 4 — Core services: four categories as an editorial index */}
-      <section className="py-24 sm:py-32" aria-labelledby="services">
-        <div className="container-x">
-          <div className="grid grid-cols-12 gap-y-8 lg:gap-x-10">
-            <Reveal className="col-span-12 lg:col-span-4">
-              <SectionLabel>Services</SectionLabel>
-            </Reveal>
-            <Reveal className="col-span-12 flex flex-wrap items-end justify-between gap-6 lg:col-span-8">
-              <h2 id="services" className="display max-w-[16ch] text-title leading-[1.08] sm:text-headline-lg">What people consult Astro Raj about</h2>
-            </Reveal>
-          </div>
-          <ServiceIndex items={SERVICES} />
-          <Reveal className="mt-10 flex justify-end">
-            <Link href="/services" className="btn-ghost group">
-              View All Services
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
             </Link>
           </Reveal>
@@ -241,6 +246,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      <WhyChoose />
+
       {/* 6 — Customer feedback (all published feedback is about predictions) */}
       <section className="py-24 sm:py-32" aria-labelledby="feedback">
         <div className="container-x grid grid-cols-12 gap-y-10 lg:gap-x-10">
@@ -259,6 +266,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <ReportsAndGuides />
+      <Faq />
 
       {/* 7 — Callback and contact */}
       <section id="callback" className="scroll-mt-28 bg-brown py-24 text-warm sm:py-32" aria-labelledby="cta" data-track-location="home_callback">

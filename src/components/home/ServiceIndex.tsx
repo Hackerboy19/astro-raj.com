@@ -62,6 +62,9 @@ export function ServiceIndex({ items }: { items: IndexItem[] }) {
                   </Link>
                 </h3>
                 <p className="mt-2 max-w-[52ch] text-body leading-relaxed text-muted">{s.text}</p>
+                <Link href={`${s.route}#enquire`} className="relative z-10 mt-3 inline-block py-1 text-small font-semibold text-terracotta hover:underline" aria-label={`Enquire Now about ${s.title}`}>
+                  Enquire Now
+                </Link>
               </div>
               <div className="relative z-10 hidden items-center gap-5 sm:flex">
                 <span className="grid size-12 place-items-center rounded-full border border-brown/20 text-brown transition-[background-color,border-color,color,transform] duration-500 ease-[var(--ease-out-soft)] group-hover:rotate-45 group-hover:border-terracotta group-hover:bg-terracotta group-hover:text-warm" aria-hidden>
