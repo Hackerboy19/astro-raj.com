@@ -5,14 +5,14 @@ Tokens live in `src/app/globals.css` (`@theme`).
 ## Color
 | Token | Value | Use |
 |---|---|---|
-| terracotta / -dark | #a95732 / #8c4527 | Primary actions, links, hover |
-| gold | #b57b35 | Hairlines and frames, not body text |
-| brown | #38291f | Text, dark bands |
-| ivory / warm / sand | #faf7f0 / #fffdf9 / #f3ebdd | Page, card, tinted surface |
-| muted / line / olive | #78685a / #e6dccb / #68734f | Secondary text, borders, WhatsApp icon |
+| terracotta / -dark | #a65f48 / #874a36 | Primary actions, links, hover |
+| gold | #b89555 | Hairlines and frames, not body text |
+| brown | #211914 | Text, dark bands |
+| ivory / warm / sand | #f7f3eb / #fcfaf5 / #efe5d0 | Page, card, tinted surface |
+| muted / line / olive | #6f6256 / #ded1b6 / #68734f | Secondary text, borders, WhatsApp icon |
 
 ## Type
-Cormorant Garamond for headings, Inter for text.
+Cormorant Garamond for headings, Inter for text. Palette: ivory, espresso, antique gold, muted terracotta and champagne (`sand-deep`).
 `label` .8, `small` .9, `body` 1, `lead` 1.075, `title-sm` 1.5, `title` 2.1, `headline` 2.6, `headline-lg` 3.4, `display` 4.5 (rem)
 
 ## Components

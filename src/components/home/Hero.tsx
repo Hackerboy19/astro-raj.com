@@ -66,9 +66,9 @@ export function Hero() {
             {SITE.name}<span className="hidden sm:inline"> · {SITE.tagline}</span> · {SITE.india.city}
           </motion.p>
 
-          <h1 id="hero-title" className="display mt-7 text-headline-lg leading-[0.95] sm:text-display lg:text-display xl:text-display">
-            {line("Vedic astrology", 0.12)}
-            {line(<>guidance, on a call.</>, 0.24)}
+          <h1 id="hero-title" className="display mt-7 text-headline leading-[0.98] sm:text-headline-lg lg:text-headline-lg xl:text-display">
+            {line("Ancient Wisdom.", 0.12)}
+            {line("Personalised Guidance.", 0.24)}
           </h1>
 
           <motion.p data-motion className="mt-8 max-w-[44ch] text-lead leading-[1.75] text-brown/80" {...up(0.5)}>
@@ -78,11 +78,14 @@ export function Hero() {
 
           <motion.div data-motion className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4" {...up(0.62)} data-track-location="hero">
             <Link href="/request-consultation" className="btn-primary group !px-7 !py-3.5 text-body">
-              Request a Consultation
+              Book a Consultation
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
             </Link>
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-ghost !px-7 !py-3.5 text-body">
-              <MessageCircle className="size-4 text-olive" aria-hidden /> WhatsApp Now
+            <Link href="/services" className="btn-ghost !px-7 !py-3.5 text-body">
+              Explore Astrology Services
+            </Link>
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="link-underline inline-flex items-center gap-2 py-1 text-body font-medium text-brown">
+              <MessageCircle className="size-4 text-olive" aria-hidden /> WhatsApp
             </a>
             <a href={`tel:${SITE.primaryTel}`} className="link-underline inline-flex items-center gap-2 py-1 text-body font-medium text-brown">
               <Phone className="size-4 text-terracotta" aria-hidden /> {SITE.primaryDisplay}

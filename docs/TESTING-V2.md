@@ -15,3 +15,13 @@ Run locally on a production build with the settings in `docs/GROWTH-REPORT.md`.
 
 The Razorpay and growth tests need a stand-in mail server on port 3201 that records requests to `/tmp/resend-calls.log`.
 Screenshots: `screenshots/home-desktop.png` and `home-mobile.png`.
+
+## V3 re-run (palette, hero copy, five-step journey)
+| Check | Result |
+|---|---|
+| Build, `tsc --noEmit` | Pass |
+| Route crawl, 72 routes at 1440, 1366, 768, 390, 375, 360 | Only `/does-not-exist` returns 404. No broken links, images or overflow |
+| `qa/functional.py` | 26 pass. The hero button test now looks for "Book a Consultation" |
+| `qa/growth-test.py` | 31 of 31 |
+| `qa/razorpay-test.mjs` | 6 of 6 |
+| Lighthouse, animation frame-rate profiling | Not run |

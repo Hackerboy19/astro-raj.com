@@ -2,17 +2,17 @@
 
 /* Modern Vedic Luxury — approved light palette */
 @theme {
-  --color-ivory: #faf7f0;
-  --color-warm: #fffdf9;
-  --color-sand: #f3ebdd;
-  --color-sand-deep: #e8dcc6;
-  --color-terracotta: #a95732;
-  --color-terracotta-dark: #8c4527;
-  --color-gold: #b57b35;
-  --color-brown: #38291f;
-  --color-muted: #78685a;
+  --color-ivory: #f7f3eb;
+  --color-warm: #fcfaf5;
+  --color-sand: #efe5d0;
+  --color-sand-deep: #e8d9bc;
+  --color-terracotta: #a65f48;
+  --color-terracotta-dark: #874a36;
+  --color-gold: #b89555;
+  --color-brown: #211914;
+  --color-muted: #6f6256;
   --color-olive: #68734f;
-  --color-line: #e6dccb;
+  --color-line: #ded1b6;
 
   --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --font-sans: "Inter Variable", "Inter", "Lato", system-ui, sans-serif;
@@ -56,6 +56,12 @@ body {
 .font-display {
   font-variant-numeric: lining-nums;
   overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 h1,
