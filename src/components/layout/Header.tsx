@@ -101,7 +101,7 @@ export function Header({ nav }: { nav: NavGroup[] }) {
             <li className="flex items-center">
               <Link
                 href="/"
-                className={clsx("relative whitespace-nowrap px-2.5 py-2 text-[0.88rem] font-medium transition-colors 2xl:px-3", pathname === "/" ? "text-terracotta" : "text-brown hover:text-terracotta")}
+                className={clsx("relative whitespace-nowrap px-2.5 py-2 text-small font-medium transition-colors 2xl:px-3", pathname === "/" ? "text-terracotta" : "text-brown hover:text-terracotta")}
               >
                 Home
                 {pathname === "/" && (
@@ -116,7 +116,7 @@ export function Header({ nav }: { nav: NavGroup[] }) {
                   <div className="flex items-center">
                     <Link
                       href={item.href}
-                      className={clsx("relative whitespace-nowrap px-2.5 py-2 text-[0.88rem] font-medium transition-colors 2xl:px-3", active ? "text-terracotta" : "text-brown hover:text-terracotta")}
+                      className={clsx("relative whitespace-nowrap px-2.5 py-2 text-small font-medium transition-colors 2xl:px-3", active ? "text-terracotta" : "text-brown hover:text-terracotta")}
                     >
                       {item.label}
                       {active && (

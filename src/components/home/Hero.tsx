@@ -53,39 +53,41 @@ export function Hero() {
       {/* Paper texture + one soft light source; no gradients beyond this */}
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(48%_60%_at_78%_38%,rgb(243_235_221/0.9)_0%,transparent_72%)]" />
 
+      <svg aria-hidden viewBox="-100 -100 200 200" className="pointer-events-none absolute -right-40 -top-40 size-[640px] text-gold opacity-25" fill="none" stroke="currentColor" strokeWidth="0.3">
+        <circle r="96" />
+        <circle r="74" />
+        {Array.from({ length: 12 }, (_, i) => <line key={i} y1="-96" y2="-74" transform={`rotate(${i * 30})`} />)}
+      </svg>
       <div className="container-x relative grid grid-cols-12 items-end gap-y-12 pb-16 pt-8 sm:pt-14 lg:min-h-[calc(100svh-var(--header-h))] lg:pb-20">
         {/* Text column */}
         <div className="relative z-10 col-span-12 lg:col-span-7 lg:self-center">
-          <motion.p data-motion className="flex items-center gap-3 text-[0.8rem] font-medium uppercase tracking-[0.22em] text-muted" {...up(0)}>
+          <motion.p data-motion className="flex items-center gap-3 text-label font-medium text-muted" {...up(0)}>
             <span className="h-px w-8 bg-gold" aria-hidden />
             {SITE.name}<span className="hidden sm:inline"> · {SITE.tagline}</span> · {SITE.india.city}
           </motion.p>
 
-          <h1 id="hero-title" className="display mt-7 text-[3.05rem] leading-[0.95] sm:text-[4.6rem] lg:text-[4.9rem] xl:text-[5.7rem]">
+          <h1 id="hero-title" className="display mt-7 text-headline-lg leading-[0.95] sm:text-display lg:text-display xl:text-display">
             {line("Vedic astrology", 0.12)}
-            {line(<>guidance, <em className="font-medium italic text-terracotta">on a call.</em></>, 0.24)}
+            {line(<>guidance, on a call.</>, 0.24)}
           </h1>
 
-          <motion.p data-motion className="mt-8 max-w-[44ch] text-[1.06rem] leading-[1.75] text-brown/80" {...up(0.5)}>
+          <motion.p data-motion className="mt-8 max-w-[44ch] text-lead leading-[1.75] text-brown/80" {...up(0.5)}>
             Request a personal on-call consultation with Astro Raj — the online astrology consultancy started by{" "}
             {SITE.founder}. Tell us what you need guidance on and when suits you; we call to confirm a time.
           </motion.p>
 
           <motion.div data-motion className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4" {...up(0.62)} data-track-location="hero">
-            <Link href="/request-consultation" className="btn-primary group !px-7 !py-3.5 text-[0.95rem]">
+            <Link href="/request-consultation" className="btn-primary group !px-7 !py-3.5 text-body">
               Request a Consultation
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
             </Link>
-            <a href={`tel:${SITE.primaryTel}`} className="link-underline inline-flex items-center gap-2 py-1 text-[0.95rem] font-medium text-brown">
-              <Phone className="size-4 text-terracotta" aria-hidden /> Call Now
-            </a>
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="link-underline inline-flex items-center gap-2 py-1 text-[0.95rem] font-medium text-brown">
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-ghost !px-7 !py-3.5 text-body">
               <MessageCircle className="size-4 text-olive" aria-hidden /> WhatsApp Now
             </a>
+            <a href={`tel:${SITE.primaryTel}`} className="link-underline inline-flex items-center gap-2 py-1 text-body font-medium text-brown">
+              <Phone className="size-4 text-terracotta" aria-hidden /> {SITE.primaryDisplay}
+            </a>
           </motion.div>
-          <motion.p data-motion className="mt-5 text-[0.85rem] text-muted" {...up(0.72)}>
-            {SITE.primaryDisplay} · <Link href="/services" className="link-underline">Explore services</Link>
-          </motion.p>
         </div>
 
         {/* Portrait: arch mask reveal, offset sandstone frame, hairline gold arch drawn in */}
@@ -124,8 +126,8 @@ export function Hero() {
           </svg>
           <motion.figure data-motion className="absolute -bottom-7 left-0 bg-ivory py-3 pr-5 sm:-left-6 sm:pl-6" {...up(1.0)}>
             <figcaption>
-              <span className="block font-display text-[1.35rem] leading-tight text-brown">{SITE.founder}</span>
-              <span className="text-[0.82rem] text-muted">Founder · renowned as Astro-Raj</span>
+              <span className="block font-display text-title-sm leading-tight text-brown">{SITE.founder}</span>
+              <span className="text-label text-muted">Founder · renowned as Astro-Raj</span>
             </figcaption>
           </motion.figure>
         </div>

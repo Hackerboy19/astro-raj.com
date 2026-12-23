@@ -10,7 +10,7 @@ export function PageHero({ title, crumbs, intro, kicker }: { title: string; crum
     <section className="relative overflow-hidden border-b border-line">
       <div className="container-x relative py-12 sm:py-16 lg:py-20">
         <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-1 text-[0.8rem] text-muted">
+          <ol className="flex flex-wrap items-center gap-1 text-label text-muted">
             {crumbs.map((c, i) => (
               <li key={c.path} className="flex items-center gap-1">
                 {i > 0 && <ChevronRight className="size-3" aria-hidden />}
@@ -23,14 +23,14 @@ export function PageHero({ title, crumbs, intro, kicker }: { title: string; crum
             ))}
           </ol>
         </nav>
-        <p className="mt-9 flex items-center gap-3 text-[0.78rem] font-medium uppercase tracking-[0.2em] text-muted">
+        {kicker && (<p className="mt-9 flex items-center gap-3 text-label font-medium text-muted">
           <span className="h-px w-8 bg-gold" aria-hidden />
-          {kicker ?? "Astro Raj"}
-        </p>
-        <SplitHeading text={title} className="display mt-5 max-w-5xl text-[2.6rem] leading-[1.02] sm:text-[3.8rem] lg:text-[4.6rem]" />
+          {kicker}
+        </p>)}
+        <SplitHeading text={title} className="display mt-8 max-w-5xl text-headline leading-[1.02] sm:text-headline-lg lg:text-display" />
         {intro && (
           <Reveal delay={0.25}>
-            <p className="mt-6 max-w-[52ch] text-[1.08rem] leading-relaxed text-brown/75">{intro}</p>
+            <p className="mt-6 max-w-[52ch] text-lead leading-relaxed text-brown/75">{intro}</p>
           </Reveal>
         )}
       </div>

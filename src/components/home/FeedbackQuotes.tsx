@@ -39,7 +39,7 @@ export function FeedbackQuotes({ items }: { items: string[] }) {
         <AnimatePresence mode="wait">
           <motion.blockquote
             key={i}
-            className={unique[i].length > 110 ? "font-display text-[1.45rem] leading-[1.32] text-brown sm:text-[1.85rem]" : "font-display text-[1.75rem] leading-[1.28] text-brown sm:text-[2.35rem]"}
+            className={unique[i].length > 110 ? "font-display text-title-sm leading-[1.32] text-brown sm:text-[1.85rem]" : "font-display text-[1.75rem] leading-[1.28] text-brown sm:text-title"}
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: 14, filter: "blur(4px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: -10, filter: "blur(4px)" }}
@@ -50,7 +50,7 @@ export function FeedbackQuotes({ items }: { items: string[] }) {
         </AnimatePresence>
       </div>
       <figcaption className="mt-8 flex items-center justify-between gap-6 border-t border-line pt-5">
-        <span className="text-[0.85rem] text-muted">
+        <span className="text-small text-muted">
           <span className="font-display text-[1.1rem] text-brown">{String(i + 1).padStart(2, "0")}</span> / {String(n).padStart(2, "0")} · Customer, astro-raj.com
         </span>
         <span className="flex gap-2">

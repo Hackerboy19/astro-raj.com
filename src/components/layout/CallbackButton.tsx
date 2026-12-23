@@ -64,7 +64,7 @@ export function CallbackButton({ services }: { services: string[] }) {
             >
               <div className="mb-5 flex items-start justify-between gap-4">
                 <div>
-                  <h2 id="callback-title" className="display text-[1.9rem] leading-tight">Request a callback</h2>
+                  <h2 id="callback-title" className="display text-title leading-tight">Request a callback</h2>
                   <p className="mt-1 text-sm text-muted">Leave your number and Astro Raj will call you back.</p>
                 </div>
                 <button ref={closeRef} type="button" onClick={() => setOpen(false)} aria-label="Close" className="grid size-9 shrink-0 place-items-center rounded-full border border-brown/15 hover:bg-sand">

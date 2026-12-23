@@ -33,7 +33,7 @@ export function ProcessLine({ steps }: { steps: { title: string; text: string }[
             transition={{ duration: 0.8, delay: 0.15 + i * 0.18, ease: EASE }}
           >
             {i < steps.length - 1 && <span aria-hidden className="absolute left-[27px] top-14 bottom-[-2.5rem] w-px bg-gold/50 md:hidden" />}
-            <span className="relative grid size-14 place-items-center rounded-full border border-gold/60 bg-sand font-display text-[1.5rem] italic text-terracotta">
+            <span className="relative grid size-14 place-items-center rounded-full border border-gold/60 bg-sand font-display text-title-sm italic text-terracotta">
               {i + 1}
             </span>
             <div className="md:mt-7">

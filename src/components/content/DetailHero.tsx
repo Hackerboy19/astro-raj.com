@@ -43,7 +43,7 @@ export function DetailHero({
   const words = title.split(" ");
 
   const Title = (
-    <h1 className="display text-[2.5rem] leading-[1.02] sm:text-[3.6rem] lg:text-[4.3rem]" aria-label={title}>
+    <h1 className="display text-headline leading-[1.02] sm:text-headline-lg lg:text-display" aria-label={title}>
       {words.map((w, i) => (
         <span key={i} aria-hidden className="inline-block overflow-hidden pb-[0.08em] align-bottom">
           <motion.span data-motion className="inline-block" initial={reduce ? false : { y: "105%" }} animate={{ y: 0 }} transition={{ duration: 0.95, delay: 0.08 + i * 0.05, ease: EASE }}>
@@ -57,7 +57,7 @@ export function DetailHero({
 
   const Crumbs = (
     <nav aria-label="Breadcrumb">
-      <ol className="flex flex-wrap items-center gap-1 text-[0.8rem] text-muted">
+      <ol className="flex flex-wrap items-center gap-1 text-label text-muted">
         {crumbs.map((c, i) => (
           <li key={c.path} className="flex items-center gap-1">
             {i > 0 && <ChevronRight className="size-3" aria-hidden />}
@@ -74,21 +74,14 @@ export function DetailHero({
         {ctaLabel}
         <ArrowDown className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden />
       </a>
-      <a href={`tel:${SITE.primaryTel}`} className="link-underline inline-flex items-center gap-2 py-1 text-[0.95rem] font-medium text-brown">
+      <a href={`tel:${SITE.primaryTel}`} className="btn-ghost">
         <Phone className="size-4 text-terracotta" aria-hidden /> Call {SITE.primaryDisplay}
       </a>
     </motion.div>
   );
 
-  const Kicker = (
-    <motion.p data-motion className="mt-9 flex items-center gap-3 text-[0.78rem] font-medium uppercase tracking-[0.2em] text-muted" {...up(0.05)}>
-      <span className="h-px w-8 bg-gold" aria-hidden />
-      {crumbs[1]?.name}
-    </motion.p>
-  );
-
   const Intro = intro ? (
-    <motion.p data-motion className="mt-6 max-w-[52ch] text-[1.05rem] leading-[1.75] text-brown/80" {...up(0.3)}>
+    <motion.p data-motion className="mt-6 max-w-[52ch] text-lead leading-[1.75] text-brown/80" {...up(0.3)}>
       {intro}
     </motion.p>
   ) : null;
@@ -112,13 +105,12 @@ export function DetailHero({
       </motion.div>
     );
 
-  if (variant === "split") {
+  if (variant === "split" || variant === "band") {
     return (
       <section className="relative overflow-hidden border-b border-line">
         <div className="container-x grid grid-cols-12 items-center gap-y-12 py-12 sm:py-16 lg:gap-x-12 lg:py-20">
           <div className="col-span-12 lg:col-span-7">
             {Crumbs}
-            {Kicker}
             <div className="mt-5">{Title}</div>
             {Intro}
             {Actions}
@@ -132,37 +124,12 @@ export function DetailHero({
     );
   }
 
-  if (variant === "band") {
-    return (
-      <section className="relative border-b border-line">
-        <div className="container-x pt-12 sm:pt-16">
-          {Crumbs}
-          <div className="mt-2 grid grid-cols-12 items-end gap-y-6 lg:gap-x-12">
-            <div className="col-span-12 lg:col-span-7">
-              {Kicker}
-              <div className="mt-5">{Title}</div>
-            </div>
-            <div className="col-span-12 lg:col-span-5 lg:pb-2">
-              {Intro}
-              {Actions}
-            </div>
-          </div>
-        </div>
-        <div className="container-x pb-12 pt-12 sm:pb-16">{plate("w-full", "(min-width: 1360px) 1280px, 94vw", "aspect-[16/7] sm:aspect-[21/7]")}</div>
-      </section>
-    );
-  }
-
   // free + notice: text-led compositions
   return (
     <section className={`relative overflow-hidden border-b border-line ${variant === "free" ? "bg-warm" : "bg-sand/60"}`}>
-      {variant === "free" && (
-        <span aria-hidden className="pointer-events-none absolute -right-[0.05em] -top-[0.2em] select-none font-display text-[18rem] italic leading-none text-sand sm:text-[26rem]">?</span>
-      )}
       <div className="container-x relative grid grid-cols-12 gap-y-10 py-12 sm:py-16 lg:gap-x-12 lg:py-20">
         <div className="col-span-12 lg:col-span-8">
           {Crumbs}
-          {Kicker}
           <div className="mt-5">{Title}</div>
           {Intro}
           {Actions}
@@ -170,8 +137,8 @@ export function DetailHero({
         {terms && terms.length > 0 && (
           <motion.dl data-motion className="col-span-12 self-end border-t border-brown/15 lg:col-span-4" {...up(0.5)}>
             {terms.map(([k, v]) => (
-              <div key={k} className="grid grid-cols-[110px_1fr] gap-4 border-b border-brown/15 py-3.5 text-[0.92rem]">
-                <dt className="text-[0.75rem] uppercase tracking-[0.16em] text-muted">{k}</dt>
+              <div key={k} className="grid grid-cols-[110px_1fr] gap-4 border-b border-brown/15 py-3.5 text-small">
+                <dt className="text-[0.75rem] text-muted">{k}</dt>
                 <dd className="text-brown">{v}</dd>
               </div>
             ))}

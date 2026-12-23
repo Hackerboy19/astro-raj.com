@@ -107,12 +107,12 @@ export function BlockRenderer({ blocks, skipImage }: { blocks: Block[]; skipImag
           case "heading": {
             if (n.level === 2) {
               return (
-                <h2 key={i} className="display mt-16 border-t border-line pt-7 text-[2.1rem] leading-[1.15]">
+                <h2 key={i} className="display mt-16 border-t border-line pt-7 text-title leading-[1.15]">
                   {n.text}
                 </h2>
               );
             }
-            const cls = n.level === 3 ? "display mt-11 text-[1.55rem] leading-snug" : "mt-8 text-[1.05rem] font-semibold text-brown";
+            const cls = n.level === 3 ? "display mt-11 text-[1.55rem] leading-snug" : "mt-8 text-lead font-semibold text-brown";
             const Tag = `h${n.level}` as "h3" | "h4";
             return (
               <Tag key={i} className={cls}>
@@ -123,7 +123,7 @@ export function BlockRenderer({ blocks, skipImage }: { blocks: Block[]; skipImag
           case "lead":
             // The source writes these as the reader's own question or worry, so set them apart.
             return (
-              <h3 key={i} className="mt-12 border-l-2 border-gold pl-5 font-display text-[1.6rem] italic leading-snug text-terracotta-dark">
+              <h3 key={i} className="mt-12 border-l-2 border-gold pl-5 font-display text-title-sm italic leading-snug text-terracotta-dark">
                 {n.text}
               </h3>
             );

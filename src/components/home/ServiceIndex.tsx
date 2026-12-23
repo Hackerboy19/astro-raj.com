@@ -11,7 +11,7 @@ export type IndexItem = { route: string; title: string; text: string; image?: { 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
- * Services as an editorial index rather than a card grid: large numbered rows divided by hairlines.
+ * Services as an editorial index rather than a card grid: large rows divided by hairlines.
  * On desktop the original astro-raj.com image for the hovered row appears in a framed plate.
  */
 export function ServiceIndex({ items }: { items: IndexItem[] }) {
@@ -51,29 +51,22 @@ export function ServiceIndex({ items }: { items: IndexItem[] }) {
             transition={{ duration: 0.7, delay: i * 0.07, ease: EASE }}
           >
             <div
-              className="group relative grid grid-cols-[2.5rem_1fr] items-start gap-x-4 py-7 sm:grid-cols-[3.5rem_1fr_auto] sm:items-center sm:gap-x-6 sm:py-9"
+              className="group relative grid grid-cols-1 items-start gap-x-4 py-7 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-x-6 sm:py-9"
               onMouseEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
             >
-              <span className="pt-1.5 font-display text-[1.05rem] italic text-terracotta sm:pt-0" aria-hidden>
-                {String(i + 1).padStart(2, "0")}
-              </span>
               <div>
-                <h3 className="font-display text-[1.9rem] font-medium leading-[1.05] text-brown transition-[color,transform] duration-500 ease-[var(--ease-out-soft)] group-hover:translate-x-1.5 group-hover:text-terracotta sm:text-[2.6rem]">
+                <h3 className="font-display text-title font-medium leading-[1.05] text-brown transition-[color,transform] duration-500 ease-[var(--ease-out-soft)] group-hover:translate-x-1.5 group-hover:text-terracotta sm:text-headline">
                   <Link href={s.route} className="after:absolute after:inset-0 after:content-['']">
                     {s.title}
                   </Link>
                 </h3>
-                <p className="mt-2 max-w-[52ch] text-[0.95rem] leading-relaxed text-muted">{s.text}</p>
-                <div className="relative z-10 mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[0.88rem] font-medium sm:hidden">
-                  <Link href={s.route} className="text-brown">Explore</Link>
-                  <Link href={`${s.route}#enquire`} className="text-terracotta">Enquire Now</Link>
-                </div>
-              </div>
-              <div className="relative z-10 hidden items-center gap-5 sm:flex">
-                <Link href={`${s.route}#enquire`} className="text-[0.88rem] font-medium text-terracotta opacity-70 transition-opacity hover:underline group-hover:opacity-100" aria-label={`Enquire Now about ${s.title}`}>
+                <p className="mt-2 max-w-[52ch] text-body leading-relaxed text-muted">{s.text}</p>
+                <Link href={`${s.route}#enquire`} className="relative z-10 mt-3 inline-block py-1 text-small font-semibold text-terracotta hover:underline" aria-label={`Enquire Now about ${s.title}`}>
                   Enquire Now
                 </Link>
+              </div>
+              <div className="relative z-10 hidden items-center gap-5 sm:flex">
                 <span className="grid size-12 place-items-center rounded-full border border-brown/20 text-brown transition-[background-color,border-color,color,transform] duration-500 ease-[var(--ease-out-soft)] group-hover:rotate-45 group-hover:border-terracotta group-hover:bg-terracotta group-hover:text-warm" aria-hidden>
                   <ArrowUpRight className="size-5" />
                 </span>
