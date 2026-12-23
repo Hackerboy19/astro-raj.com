@@ -154,9 +154,11 @@ export default function HomePage() {
 
           <ProcessLine
             steps={[
-              { title: "Submit your request", text: "Your name, mobile number, the concern you need guidance on, and a preferred time if you have one." },
-              { title: "Confirm availability", text: "Astro Raj calls you back to agree a time that is actually available." },
-              { title: "Connect by phone", text: "At the agreed time, your consultation takes place on the call." },
+              { title: "Choose a service", text: "Pick the area you want guidance on, such as astrology, Vastu or career." },
+              { title: "Send your enquiry", text: "Your name, mobile number, your concern and your consent to be contacted." },
+              { title: "Suggest a time", text: "Add a preferred date and time. It is a preference, not a booking." },
+              { title: "Hear back from Astro Raj", text: "We call to agree a time that is actually available." },
+              { title: "Consult by phone", text: "At the agreed time, your consultation takes place on the call." },
             ]}
           />
 

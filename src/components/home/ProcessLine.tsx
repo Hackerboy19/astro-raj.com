@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "motion/react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Three consultation stages joined by a hairline that draws across as the section enters. */
+/** Consultation stages joined by a hairline that draws across as the section enters. */
 export function ProcessLine({ steps }: { steps: { title: string; text: string }[] }) {
   const reduce = useReducedMotion();
   return (
@@ -21,7 +21,7 @@ export function ProcessLine({ steps }: { steps: { title: string; text: string }[
           transition={{ duration: 1.6, ease: EASE }}
         />
       </svg>
-      <ol className="relative grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-10">
+      <ol className="relative grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-10 lg:grid-cols-5 lg:gap-6">
         {steps.map((s, i) => (
           <motion.li
             key={s.title}
