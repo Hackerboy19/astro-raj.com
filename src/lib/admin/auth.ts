@@ -14,10 +14,10 @@ export const ADMIN_COOKIE = "ar_admin";
 export const ROLES = ["owner", "manager", "staff"] as const;
 export type Role = (typeof ROLES)[number];
 
-export type Permission = "leads:view" | "leads:edit" | "leads:export" | "report:view" | "payments:view" | "audit:view";
+export type Permission = "leads:view" | "leads:edit" | "leads:export" | "report:view" | "payments:view" | "audit:view" | "content:edit";
 const GRANTS: Record<Role, Permission[]> = {
-  owner: ["leads:view", "leads:edit", "leads:export", "report:view", "payments:view", "audit:view"],
-  manager: ["leads:view", "leads:edit", "leads:export", "report:view", "payments:view"],
+  owner: ["leads:view", "leads:edit", "leads:export", "report:view", "payments:view", "audit:view", "content:edit"],
+  manager: ["leads:view", "leads:edit", "leads:export", "report:view", "payments:view", "content:edit"],
   staff: ["leads:view", "leads:edit"],
 };
 

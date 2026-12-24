@@ -5,6 +5,7 @@ const TABS: { href: string; label: string; perm: Permission }[] = [
   { href: "/admin/leads", label: "Enquiries", perm: "leads:view" },
   { href: "/admin/report", label: "Performance", perm: "report:view" },
   { href: "/admin/payments", label: "Payments", perm: "payments:view" },
+  { href: "/admin/content", label: "Website content", perm: "content:edit" },
   { href: "/admin/activity", label: "Activity log", perm: "audit:view" },
 ];
 
