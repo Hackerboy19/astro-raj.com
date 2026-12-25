@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getPublishedFaqs } from "@/lib/cms/faqs";
 import { PAY_ITEMS } from "@/lib/payments/catalog";
 
 function Section({ id, title, tint, children }: { id: string; title: string; tint?: boolean; children: React.ReactNode }) {
@@ -88,19 +89,14 @@ export function ReportsAndGuides() {
   );
 }
 
-const FAQS = [
-  ["How much is a consultation?", "INR 500 per session, paid before the session."],
-  ["Is my time booked when I send a request?", "No. Astro Raj calls you to confirm an available time."],
-  ["Do I need birth details to request a call?", "No. Your name, mobile number and concern are enough to request."],
-  ["Is there a free option?", "You can ask one Prashna Kundli question each day. The reply is sent by email."],
-];
-
-export function Faq() {
+export async function Faq() {
+  const faqs = (await getPublishedFaqs()).filter((f) => f.enabled);
+  if (faqs.length === 0) return null;
   return (
     <Section id="faq" title="Common questions" tint>
       <div className="max-w-3xl divide-y divide-line border-y border-line">
-        {FAQS.map(([q, a]) => (
-          <details key={q}>
+        {faqs.map(({ id, q, a }) => (
+          <details key={id}>
             <summary className="cursor-pointer py-5 text-lead font-medium">{q}</summary>
             <p className="pb-5 text-muted">{a}</p>
           </details>
